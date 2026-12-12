@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#F6F4F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1212q">
+<link rel="stylesheet" href="assets/site.css?v=1213a">
 <link rel="stylesheet" href="assets/kit/tokens.css">
-<link rel="stylesheet" href="assets/line.css?v=1212q">
-<link rel="stylesheet" href="assets/agents.css?v=1212q">
-<link rel="stylesheet" href="assets/biz.css?v=1212q">
+<link rel="stylesheet" href="assets/line.css?v=1213a">
+<link rel="stylesheet" href="assets/agents.css?v=1213a">
+<link rel="stylesheet" href="assets/biz.css?v=1213a">
 <link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/kit/logo/apple-touch-icon-180.png">
-<link rel="stylesheet" href="assets/brand.css?v=1212q">
+<link rel="stylesheet" href="assets/brand.css?v=1213a">
 </head>
 <body data-page="home" class="line">
 
@@ -65,8 +65,8 @@
           <div class="prev">
             <div class="bar"><i></i><i></i><i></i><span data-url>mairamediterraneangrill.com</span></div>
             <div class="site2">
-              <div class="pb" data-s="3"><div class="shead"><b data-name>Maira Mediterranean Grill</b><span>Open now</span> <i>· Pickup in 20 min</i></div></div>
-              <img class="pb sfood" data-s="3" src="assets/food/kabob-plate.jpg" alt="">
+              <div class="pb" data-s="0"><div class="shead"><b data-name>Maira Mediterranean Grill</b><span>Open now</span> <i>· Pickup in 20 min</i></div></div>
+              <img class="pb sfood" data-s="1" src="assets/food/kabob-plate.jpg" alt="">
               <div class="pb chips" data-s="2"><span>Popular</span><span>Kabobs</span><span>Shawarma</span></div>
               <div class="pb item" data-s="2"><img src="assets/food/kabob-plate.jpg" alt=""><div><b>Mixed grill kabob plate</b><span>Pickup or delivery</span></div><u>+</u></div>
               <div class="pb item" data-s="2"><img src="assets/food/shawarma.jpg" alt=""><div><b>Chicken shawarma plate</b><span>Pickup or delivery</span></div><u>+</u></div>
@@ -172,8 +172,8 @@
 </footer>
 
 
-<script src="assets/places-config.js?v=1212q"></script>
-<script src="assets/places.js?v=1212q"></script>
+<script src="assets/places-config.js?v=1213a"></script>
+<script src="assets/places.js?v=1213a"></script>
 <script>
 // Antler AI sample run
 const aiBox=document.querySelector('.ai'),steps=[...document.querySelectorAll('.run li')],site=document.querySelector('.site2'),urlEl=document.querySelector('[data-url]');let runId=0;
@@ -181,8 +181,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function reveal(i){document.querySelectorAll('.ai [data-s="'+i+'"]').forEach(e=>e.classList.add('show'))}
 async function runAI(fast){const id=++runId;aiBox.classList.remove('done');steps.forEach(l=>l.classList.remove('go','ok'));document.querySelectorAll('.ai [data-s]').forEach(e=>e.classList.remove('show'));
   if(fast){steps.forEach((l,i)=>{l.classList.add('ok');reveal(i)});aiBox.classList.add('done');return}
-  site.classList.add('working');await wait(500);
-  for(let i=0;i<steps.length;i++){if(id!==runId)return;steps[i].classList.add('go');await wait(i===3?1500:1050);if(id!==runId)return;steps[i].classList.remove('go');steps[i].classList.add('ok');reveal(i)}
+  site.classList.add('working');await wait(150);
+  for(let i=0;i<steps.length;i++){if(id!==runId)return;steps[i].classList.add('go');site.querySelectorAll('.pb[data-s="'+i+'"]').forEach(e=>e.classList.add('show'));await wait(i===3?1500:1050);if(id!==runId)return;steps[i].classList.remove('go');steps[i].classList.add('ok');reveal(i)}
   site.classList.remove('working');aiBox.classList.add('done');return true}
 function slug(v){return (v.toLowerCase().replace(/[^a-z0-9]+/g,'')||'mairamediterraneangrill')+'.com'}
 document.getElementById('name').addEventListener('input',e=>{urlEl.textContent=slug(e.target.value.trim())});
@@ -237,8 +237,8 @@ const r=document.getElementById('sales'), f=n=>'$'+Math.round(n).toLocaleString(
 function calc(){const v=+r.value;document.getElementById('o-sales').textContent=f(v);document.getElementById('o-month').textContent=f(v*.3);document.getElementById('o-year').textContent=f(v*.3*12);r.style.setProperty('--p',((v-r.min)/(r.max-r.min)*100)+'%')}
 r.addEventListener('input',calc);calc();
 </script>
-<script src="assets/site.js?v=1212q"></script>
-<script src="assets/line.js?v=1212q"></script>
+<script src="assets/site.js?v=1213a"></script>
+<script src="assets/line.js?v=1213a"></script>
 <script>/* feature and owner cards build as they come into view (also when swiped sideways on a phone) */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{threshold:.3});
