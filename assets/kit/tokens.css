@@ -11,6 +11,8 @@
 @font-face{font-family:"Hanken Grotesk";src:url("fonts/HankenGrotesk-Latin-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
+  /* kit v2 pops and tints */
+  --pop-tomato:#FF5A36; --pop-tomato-deep:#C8381A; --pop-saffron:#FFB627; --pop-basil:#1F9D6B; --pop-basil-deep:#157A52; --tint-peach:#FFE3D6; --tint-butter:#FFF1C9; --tint-mint:#DDF4EA;
   /* Neutrals */
   --canvas:#F6F4F0;      /* page background */
   --canvas-2:#EEEBE5;    /* recessed panels on canvas */
