@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#F6F4F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1212d">
+<link rel="stylesheet" href="assets/site.css?v=1212e">
 <link rel="stylesheet" href="assets/kit/tokens.css">
-<link rel="stylesheet" href="assets/line.css?v=1212d">
-<link rel="stylesheet" href="assets/agents.css?v=1212d">
-<link rel="stylesheet" href="assets/biz.css?v=1212d">
+<link rel="stylesheet" href="assets/line.css?v=1212e">
+<link rel="stylesheet" href="assets/agents.css?v=1212e">
+<link rel="stylesheet" href="assets/biz.css?v=1212e">
 <link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/kit/logo/apple-touch-icon-180.png">
-<link rel="stylesheet" href="assets/brand.css?v=1212d">
+<link rel="stylesheet" href="assets/brand.css?v=1212e">
 </head>
 <body data-page="home" class="line">
 
@@ -106,11 +106,11 @@
 <section class="wrap" id="platform" style="padding-top:0">
   <div class="head"><h2>Everything the big chains have, run by AI</h2><p class="sub">One platform for getting found on Google and AI search, ordering, loyalty, marketing and social media. Antler AI keeps all of it moving.</p></div>
   <div class="bento">
-    <div class="b b1"><h3>Found on Google, recommended by ChatGPT</h3><p>Antler builds a search page for every dish and location, and lays out your menu, hours and reviews so Google, ChatGPT and Gemini can recommend you.</p>
+    <div class="b b1"><h3>Found on Google, recommended by AI</h3><p>Antler builds a search page for every dish and location, and lays out your menu, hours and reviews so Google and every AI assistant, from ChatGPT and Gemini to Claude and Perplexity, can recommend you.</p>
       <div class="ui duo2"><div class="serp"><div class="g-q"><img src="assets/svc-ai-search-visibility/google.svg" alt="">best mediterranean near me</div>
         <div class="res top"><img src="assets/food/kabob-plate.jpg" alt=""><div><b data-name>Maira Mediterranean Grill</b><small><span class="stars">★★★★★</span> · Mediterranean</small><span class="tag">Order direct</span></div></div>
         <div class="res dim"><span class="ph"></span><div><b>Another grill nearby</b><small>Delivery app listing · fees apply</small></div></div></div>
-        <div class="hm-ai"><div class="hm-aih"><img src="assets/svc-ai-search-visibility/chatgpt.svg" alt="">ChatGPT</div><div class="hm-aiq">Where should I get shawarma tonight?</div><p><b data-name>Maira Mediterranean Grill</b> has a chicken shawarma plate and is open until 10. You can order direct on their site.</p><span class="hm-src">mairamediterraneangrill.com</span></div></div></div>
+        <div class="hm-ai"><div class="hm-aih"><span class="hm-lg"><img src="assets/svc-ai-search-visibility/chatgpt.svg" alt="ChatGPT" title="ChatGPT"><img src="assets/svc-ai-search-visibility/gemini.svg" alt="Gemini" title="Gemini"><img src="assets/svc-ai-search-visibility/claude.svg" alt="Claude" title="Claude"><img src="assets/svc-ai-search-visibility/perplexity.svg" alt="Perplexity" title="Perplexity"><img src="assets/svc-ai-search-visibility/copilot.svg" alt="Copilot" title="Copilot"><img src="assets/svc-ai-search-visibility/meta.svg" alt="Meta AI" title="Meta AI"></span><span>AI assistants</span></div><div class="hm-aiq">Where should I get shawarma tonight?</div><p><b data-name>Maira Mediterranean Grill</b> has a chicken shawarma plate and is open until 10. You can order direct on their site.</p><span class="hm-src">mairamediterraneangrill.com</span></div></div></div>
     <div class="b b2"><h3>Online ordering with 0% commission</h3><p>Guests order from your own site. You pay a flat fee, never a cut of the ticket.</p>
       <div class="hm-card"><div class="bz-row"><img src="assets/food/kabob-plate.jpg" alt=""><div>Mixed grill kabob plate<small>Pickup or delivery</small></div><span>$21.00</span></div><div class="bz-row"><img src="assets/food/shawarma.jpg" alt=""><div>Chicken shawarma plate<small>Pickup or delivery</small></div><span>$17.00</span></div><div class="hm-go"><span class="bz-btn">Place order</span></div></div><div class="ui"><div class="ticket"><div class="z"><span>Commission on this order</span><b>$0.00</b></div></div></div></div>
     <div class="b b3"><h3>Loyalty that brings guests back</h3><p>Points and rewards right on the order page. Nothing for guests to download.</p>
@@ -199,14 +199,14 @@ const r=document.getElementById('sales'), f=n=>'$'+Math.round(n).toLocaleString(
 function calc(){const v=+r.value;document.getElementById('o-sales').textContent=f(v);document.getElementById('o-month').textContent=f(v*.3);document.getElementById('o-year').textContent=f(v*.3*12);r.style.setProperty('--p',((v-r.min)/(r.max-r.min)*100)+'%')}
 r.addEventListener('input',calc);calc();
 </script>
-<script src="assets/site.js?v=1212d"></script>
-<script src="assets/line.js?v=1212d"></script>
+<script src="assets/site.js?v=1212e"></script>
+<script src="assets/line.js?v=1212e"></script>
 <script>/* bz: one agent at a time; tabs swap the scene and the feed. Transitions only, so every change is interruptible */
 (function(){var bz=document.querySelector('.bz');if(!bz)return;
 var tabs=[].slice.call(bz.querySelectorAll('.bz-tab')),scs=[].slice.call(bz.querySelectorAll('.bz-sc')),clock=bz.querySelector('.bz-bar time'),stage=bz.querySelector('.bz-stage'),cv=bz.querySelector('.bz-cv'),feed=bz.querySelector('.bz-feed'),who=bz.querySelector('.bz-feed-l b');
 var times={analyst:'6:05 am',builder:'9:30 am',marketer:'4:00 pm',receptionist:'7:25 pm'},names={analyst:'Analyst',builder:'Builder',marketer:'Marketer',receptionist:'Receptionist'},cur=-1,timer=0,feedT=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ph=matchMedia('(max-width:640px)');
 var EV={analyst:[['Flagged Sunday hours on Google','6:05 am'],['Checked the order button on your listing','6:06 am'],['Read 12 new reviews','6:10 am'],['Wrote this week’s fix list','6:20 am'],['Drafted the weekly summary','9:40 pm']],
-builder:[['Rebuilt the catering page','9:30 am'],['Added 3 new dishes to the menu','9:42 am'],['Built 3 new search pages','10:05 am'],['Laid out your facts for ChatGPT and Gemini','10:20 am'],['Updated hours on your Google listing','10:31 am']],
+builder:[['Rebuilt the catering page','9:30 am'],['Added 3 new dishes to the menu','9:42 am'],['Built 3 new search pages','10:05 am'],['Laid out your facts for AI assistants','10:20 am'],['Updated hours on your Google listing','10:31 am']],
 marketer:[['Posted Thursday’s special','4:00 pm'],['Sent a win-back email','4:10 pm'],['Asked Priya how her order was','4:25 pm'],['Sent a 5-star guest on to Google','5:02 pm'],['Sent a reward email','5:30 pm']],
 receptionist:[['Answered a question about parking','6:40 pm'],['Booked a table for four','6:50 pm'],['Sent a pickup order to the kitchen','7:05 pm'],['Took a catering enquiry','7:15 pm'],['Drafted a reply to a new review','7:25 pm']]},ei=0,live=[];
 function fit(){if(ph.matches){cv.style.transform='';stage.style.height='';return}var s=stage.clientWidth/760;cv.style.transform='scale('+s+')';stage.style.height=Math.round(540*s)+'px'}

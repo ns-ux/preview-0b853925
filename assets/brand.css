@@ -185,3 +185,8 @@ body .lg-eyebrow{color:#2456D6}
 .b6 .sp4 p{max-width:none}
 .b6 .sp4 .sp-l{padding-top:12cqh}
 .b6 .sp6 small{color:#fff}
+/* AI answer card: every assistant, not one */
+.hm-aih{justify-content:space-between;font-weight:500;font-size:13px;color:var(--ink3)}
+.hm-lg{display:flex;gap:6px}
+.hm-aih .hm-lg img{width:30px;height:30px;padding:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);object-fit:contain}
+@media(max-width:420px){.hm-aih>span:last-child{display:none}}
