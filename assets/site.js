@@ -102,7 +102,11 @@ var mn=document.querySelector('.mnav .mg .mpi');if(mn&&!mn.querySelector('.agm-a
 function fit(){document.querySelectorAll('input[placeholder]').forEach(function(i){var p=i.getAttribute('placeholder');if(p!==L&&p!==S)return;if(!i.clientWidth)return;var s=getComputedStyle(i);c.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;i.setAttribute('placeholder',c.measureText(L).width+6>i.clientWidth?S:L)})}
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 
-/* round 14: Stag Cloche icons only animate while they are on screen */
+/* rounds 14-14b: Stag Cloche icons. Pause off screen; first time in view play the entrance spin once, then start the icon's own move (neighbours sharing a move start half a cycle apart). */
 (function(){var m=document.querySelectorAll('.sc-m');if(!m.length||!('IntersectionObserver' in window))return;
-var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('sc-off',!e.isIntersecting)})},{rootMargin:'80px'});
-m.forEach(function(e){o.observe(e)})})();
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!rm)document.documentElement.classList.add('sc-js');
+function start(e){e.classList.remove('sc-ent');var o=parseFloat(e.getAttribute('data-o'))*1000;if(o&&e.getAnimations)requestAnimationFrame(function(){e.getAnimations({subtree:true}).forEach(function(a){try{a.currentTime=(a.currentTime||0)+o}catch(x){}})})}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){var e=x.target;e.classList.toggle('sc-off',!x.isIntersecting);
+  if(x.isIntersecting&&!e.classList.contains('sc-seen')){e.classList.add('sc-seen');if(rm||e.classList.contains('sc-st-shw'))return;
+    e.classList.add('sc-ent');var d=false,f=function(){if(d)return;d=true;start(e)};e.addEventListener('animationend',function(v){if(v.animationName==='m2-s')f()});setTimeout(f,1700)}})},{rootMargin:'0px'});
+m.forEach(function(e){io.observe(e)})})();
