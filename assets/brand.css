@@ -180,3 +180,8 @@ body .lg-eyebrow{color:#2456D6}
 .bz-srr small{display:block;margin-top:3px;font-size:11.5px;color:#6A7391}
 .bz-srr .bz-chip{margin-left:auto;flex:none}
 @media(max-width:640px){.bz-sc .bz-phone{display:none}}
+/* posts inside the feature card: keep their own text colours */
+.b6 .sp2 p{color:#fff;opacity:.9;max-width:none}
+.b6 .sp4 p{max-width:none}
+.b6 .sp4 .sp-l{padding-top:12cqh}
+.b6 .sp6 small{color:#fff}
