@@ -62,7 +62,6 @@
 .shw-dish small::before{content:"";width:6px;height:6px;border-radius:50%;background:#2456D6;flex:none}
 .shw-more{background:linear-gradient(150deg,#E9F0FF,#E9F0FF);border-radius:14px;padding:12px;display:grid;align-content:space-between;gap:8px;height:100%;color:#0A1230;font-weight:600;letter-spacing:-.015em}
 .shw-more small{font-weight:500;color:#535C70;font-size:11px}
-.shw-scan{position:absolute;left:0;right:0;top:0;height:80px;background:linear-gradient(180deg,transparent,rgba(109,59,216,.14));border-bottom:2px solid rgba(109,59,216,.5);opacity:0;pointer-events:none}
 .shw-src{position:absolute;z-index:3;right:18px;top:0;display:flex;align-items:center;gap:11px;padding:9px 16px 9px 9px;background:#fff;border-radius:18px;box-shadow:var(--sh2);font-size:13px;line-height:1.3;animation:pop .6s var(--ease) .7s backwards,bob 7s ease-in-out -2s infinite}
 .shw-src img{width:44px;height:44px;border-radius:11px;object-fit:cover;object-position:50% 20%}
 .shw-src b{display:block;font-weight:600;letter-spacing:-.015em}.shw-src small{color:var(--ink3);font-size:12px}
@@ -74,19 +73,6 @@
 .shw-log ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .shw-log li{position:relative;padding-left:27px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
 .shw-log li::before,.shw-ck::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.500-8'/%3E%3C/svg%3E") center/12px no-repeat}
-.shw-play .shw-slot{animation:shw-shim 1.3s linear 3}
-.shw-play .shw-g{animation:shw-in .7s var(--ease) backwards;animation-delay:calc(.5s + var(--d,0)*.55s)}
-.shw-play .shw-scan{animation:shw-scan 3.4s ease-in-out}
-.shw-play .shw-gen{animation:shw-out 3.5s linear}
-.shw-play .shw-live{animation:shw-in .5s var(--ease) 3.4s backwards}
-.shw-play .shw-log li{animation:shw-dim .4s linear backwards;animation-delay:calc(.9s + var(--d,0)*.7s)}
-.shw-play .shw-log li::before{animation:shw-ring .4s linear backwards;animation-delay:calc(.9s + var(--d,0)*.7s)}
-@keyframes shw-in{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(6px)}}
-@keyframes shw-shim{to{background-position:-150% 0}}
-@keyframes shw-scan{0%{opacity:1;transform:translateY(-80px)}90%{opacity:1}100%{opacity:0;transform:translateY(440px)}}
-@keyframes shw-out{0%,96%{opacity:1}100%{opacity:0}}
-@keyframes shw-dim{from{color:var(--ink3)}}
-@keyframes shw-ring{from{background-color:#fff;background-size:0;box-shadow:0 0 0 2px #D9DCE4 inset}}
 
 /* related */
 .shw-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -109,7 +95,6 @@
 .shw-live{background:var(--navy);color:#fff}
 .shw-dish small{color:var(--blue-700);font-size:12px}.shw-dish small::before{background:var(--blue-button)}
 .shw-more{background:var(--blue-100);color:var(--navy)}.shw-more small{color:var(--blue-700);font-size:12px}
-.shw-scan{background:linear-gradient(180deg,transparent,rgba(47,107,255,.14));border-bottom-color:rgba(47,107,255,.5)}
 .shw-replay{font-family:var(--font-text);min-height:32px;position:relative}.shw-replay::before{content:"";position:absolute;inset:-6px 0}
 .shw-replay:hover{background:var(--blue-100);color:var(--blue-700)}
 .shw-shero small{font-size:12px}
@@ -117,27 +102,9 @@
 /* v2: scenes */
 .shw-av{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--blue-300)}
 .shw-av svg{width:13px;height:13px}
-.shw-gl{padding:0;overflow:hidden;flex:none}
-.shw-glph{display:block;width:100%;height:112px;object-fit:cover}
-.shw-glb{padding:12px}
-.shw-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.shw-thumbs img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:9px}
 .shw-tg{display:flex;flex-wrap:wrap;gap:6px}
 .shw-tg span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 7px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 13px/1 var(--font-text);color:var(--ink)}
-.shw-tg span::before,.shw-okr>i{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:var(--blue-button) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/10px no-repeat}
-.shw-okr>i{width:22px;height:22px;background-size:13px;margin:0 4px}
-.agx-br .shw-okr{padding:11px 10px}
-.shw-look{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);font:600 13.5px/1 var(--font-text);color:var(--slate)}
-.shw-sw{display:flex;gap:9px}
-.shw-sw i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--line)}
-.shw-sw i.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue-button)}
-.shw-fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.shw-fonts span{display:grid;gap:3px;padding:10px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);font:500 13px/1.2 var(--font-text);color:var(--slate)}
-.shw-fonts b{font:500 26px/1 var(--font-display);color:var(--ink);letter-spacing:-.02em}
-.shw-fonts span:last-child b{font:600 23px/1.13 var(--font-text)}
-.shw-fonts .on{border-color:transparent;box-shadow:0 0 0 2px var(--blue-button)}
-.agx-st .shw-prev{height:auto;flex:1;min-height:110px}
-.agx-st .shw-prev b{font-size:21px;max-width:240px}
+.shw-tg span::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:var(--blue-button) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/10px no-repeat}
 
 /* v2: sample pages */
 .shw-pgs figure>.shw-t{aspect-ratio:1;border-radius:22px;box-shadow:var(--sh-2)}
@@ -214,7 +181,6 @@
 .shw-bl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;text-align:center;font:600 12px/1 var(--font-text);color:var(--slate)}
 .shw-ch .agp-smp{align-self:flex-start;margin:10px 0 0}
 .shw-v-fi{min-height:214px}
-.shw-h130{height:132px!important}
 
 @media (max-width:980px){
   .shw-hgrid{grid-template-columns:minmax(0,1fr)}
@@ -238,7 +204,8 @@
 
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=1213r14">
-<link rel="stylesheet" href="assets/getfound-cards.css?v=1213gf1">
+<link rel="stylesheet" href="assets/getfound-cards.css?v=1213gf2">
+<link rel="stylesheet" href="assets/getfound-hero.css?v=1213gf3">
 </head>
 <body class="line trim">
 
@@ -272,65 +239,45 @@
       <p class="fine"><b>Free AI audit</b> plus <b>a working demo of your new site</b>, before you pay anything.</p>
     </div>
 
-    <div class="shw-stage shw-play" id="shw-stage" aria-label="Antler AI generating a restaurant website">
+    <div class="shw-stage gfh" id="shw-stage" aria-label="Antler AI generating a restaurant website">
+      <div class="gfh-gl" aria-hidden="true">
+        <div class="gfh-glh"><span>Google listing</span><span class="gfh-rd"><em class="gfh-rd1">Reading</em><em class="gfh-rd2">Read</em></span></div>
+        <div class="gfh-ph"><img src="assets/food/dining-room.jpg" alt=""><img data-gfh-src="k" src="assets/food/kabob-plate.jpg" alt=""><img data-gfh-src="s" src="assets/food/shawarma.jpg" alt=""><img src="assets/food/falafel.jpg" alt=""></div>
+        <div class="gfh-gt"><b data-gfh-src="n" data-name>Maira Mediterranean Grill</b><i class="gfh-stars"></i><span>Mediterranean restaurant</span><span>Open today · 11 am to 9 pm</span></div>
+        <i class="gfh-scan"></i>
+      </div>
       <div class="shw-src"><img src="assets/live/maira.png" alt=""><span><b>Google listing found</b><small>Menu, photos and hours</small></span></div>
       <div class="shw-br">
         <div class="shw-bar"><i></i><i></i><i></i>
           <span class="shw-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span id="shw-url">mairamediterraneangrill.com</span></span>
-          <span class="shw-status"><em class="shw-gen">Generating</em><em class="shw-live">Live</em></span>
+          <span class="shw-status"><em class="shw-gen">Building</em><em class="shw-live">Live</em></span>
         </div>
         <div class="shw-site">
-          <div class="shw-slot"><div class="shw-snav shw-g" style="--d:0"><b data-name>Maira Mediterranean Grill</b><span>Menu</span><span>Locations</span><span>Catering</span><u>Order online</u></div></div>
-          <div class="shw-slot"><div class="shw-shero shw-g" style="--d:1"><img src="assets/food/kabob-plate.jpg" alt=""><div><small>Mediterranean grill · Pickup and delivery</small><strong>Kabobs off the grill, ready when you are</strong><span>Order direct</span></div></div></div>
+          <div class="shw-slot"><div class="shw-snav"><b data-name data-gfh-to="name">Maira Mediterranean Grill</b><span>Menu</span><span>Locations</span><span>Catering</span><u>Order online</u></div></div>
+          <div class="shw-slot"><div class="shw-shero" data-gfh-to="hero"><img src="assets/food/kabob-plate.jpg" alt=""><div><small>Mediterranean grill · Pickup and delivery</small><strong>Kabobs off the grill, ready when you are</strong><span>Order direct</span></div></div></div>
           <div class="shw-srow">
-            <div class="shw-slot"><div class="shw-dish shw-g" style="--d:2"><img src="assets/food/kabob-plate.jpg" alt=""><b>Mixed grill kabob plate</b><small>Dish page written</small></div></div>
-            <div class="shw-slot"><div class="shw-dish shw-g" style="--d:2.4"><img src="assets/food/shawarma.jpg" alt=""><b>Chicken shawarma plate</b><small>Dish page written</small></div></div>
-            <div class="shw-slot"><div class="shw-more shw-g" style="--d:2.8"><span>Full menu, locations and catering pages</span></div></div>
+            <div class="shw-slot"><div class="shw-dish gfh-d1"><img data-gfh-to="d1" src="assets/food/kabob-plate.jpg" alt=""><b>Mixed grill kabob plate</b><small>Dish page written</small></div></div>
+            <div class="shw-slot"><div class="shw-dish gfh-d2"><img data-gfh-to="d2" src="assets/food/shawarma.jpg" alt=""><b>Chicken shawarma plate</b><small>Dish page written</small></div></div>
+            <div class="shw-slot"><div class="shw-more"><span>Full menu, locations and catering pages</span></div></div>
           </div>
-          <div class="shw-scan" aria-hidden="true"></div>
         </div>
       </div>
+      <img class="gfh-fly" data-from="k" data-to="hero" src="assets/food/kabob-plate.jpg" alt="" aria-hidden="true"><img class="gfh-fly" data-from="k" data-to="d1" src="assets/food/kabob-plate.jpg" alt="" aria-hidden="true"><img class="gfh-fly" data-from="s" data-to="d2" src="assets/food/shawarma.jpg" alt="" aria-hidden="true"><span class="gfh-fly gfh-flyt" data-from="n" data-to="name" data-name aria-hidden="true">Maira Mediterranean Grill</span>
       <div class="shw-log">
         <div class="shw-logh"><i class="sc-m sc-s18 sc-st sc-st-shw" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" class="m5 sc-think"><g class="m5-mk"><path class="m5-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m5-dm"><path class="m5-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m5-an"><path class="m5-st" pathLength="1" d="M50 56V44"/><path class="m5-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m5-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m5-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m5-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 -18 126 126" class="m9 sc-done"><path class="m9-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><path class="m9-tk" pathLength="1" d="M32 66L45 79L68 51"/><g class="m9-dm"><path class="m9-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m9-an"><path class="m9-st" pathLength="1" d="M50 56V44"/><path class="m9-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m9-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m9-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m9-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></svg></i><b>Antler AI</b><button class="shw-replay" type="button" id="shw-replay">Replay</button></div>
         <ol>
-          <li style="--d:0">Read the Google listing</li>
-          <li style="--d:1">Wrote menu and dish pages</li>
-          <li style="--d:2">Wrote local search pages</li>
-          <li style="--d:3">Connected direct ordering</li>
+          <li style="--at:2.4s">Read the Google listing</li>
+          <li style="--at:7.5s">Wrote menu and dish pages</li>
+          <li style="--at:8.3s">Wrote local search pages</li>
+          <li style="--at:9s">Connected direct ordering</li>
         </ol>
       </div>
+      <i class="gfh-clock" aria-hidden="true"></i>
     </div>
   </div>
 </header>
 
-<section class="wrap" id="action">
-  <div class="head"><h2>From Google listing to live site, <em>while you watch</em></h2><p class="sub">Three steps of the build, replayed. Antler AI does the work; you review it and say go.</p></div>
-  <div class="agx">
-    <article class="agx-sc"><div class="agx-top"><span class="shw-av"><i class="sc-m sc-s15 sc-c" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" class="m5"><g class="m5-mk"><path class="m5-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m5-dm"><path class="m5-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m5-an"><path class="m5-st" pathLength="1" d="M50 56V44"/><path class="m5-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m5-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m5-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m5-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></svg></i></span><span><b>Antler AI</b> · reading your Google listing</span></div>
-      <div class="agx-st"><div class="agx-card agx-scan shw-gl"><img class="shw-glph" src="assets/food/dining-room.jpg" alt=""><div class="shw-glb"><div class="agx-t">Maira Mediterranean Grill</div><div class="agx-s">Google Business Profile · Mediterranean restaurant</div>
-          <div class="shw-thumbs"><img src="assets/food/kabob-plate.jpg" alt=""><img src="assets/food/shawarma.jpg" alt=""><img src="assets/food/falafel.jpg" alt=""><img src="assets/food/salad.jpg" alt=""></div></div></div>
-        <div class="shw-tg"><span class="agx-a agx-pop" style="--d:1.7">Menu</span><span class="agx-a agx-pop" style="--d:2">Photos</span><span class="agx-a agx-pop" style="--d:2.3">Hours</span><span class="agx-a agx-pop" style="--d:2.6">Cuisine</span></div>
-        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3">Reading the listing</span><span class="chip-status chip-positive agx-a" style="--d:3.2">Listing read</span><span class="chip-status chip-neutral agx-a" style="--d:3.6">Nothing to retype</span></div></div>
-      <div class="agx-cap"><h3>Tell us your restaurant’s name</h3><p>Antler AI reads your Google listing: menu, photos, hours and cuisine. Add your logo or a newer menu if you have one.</p></div></article>
-    <article class="agx-sc"><div class="agx-top"><span class="shw-av"><i class="sc-m sc-s15 sc-c" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" class="m5"><g class="m5-mk"><path class="m5-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m5-dm"><path class="m5-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m5-an"><path class="m5-st" pathLength="1" d="M50 56V44"/><path class="m5-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m5-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m5-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m5-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></svg></i></span><span><b>Antler AI</b> · proposing your look</span></div>
-      <div class="agx-st">
-        <div class="shw-look agx-a" style="--d:.3"><span>Colours</span><div class="shw-sw"><i style="--c:#0D1326" class="on"></i><i style="--c:#2F6BFF"></i><i style="--c:#8FB0FF"></i><i style="--c:#F4EFE6"></i></div></div>
-        <div class="shw-fonts agx-a" style="--d:.9"><span class="on"><b>Maira</b>Classic serif</span><span><b>Maira</b>Modern sans</span></div>
-        <div class="agx-card agx-br agx-a" style="--d:1.7"><div class="agx-hero shw-prev"><img src="assets/food/kabob-plate.jpg" alt=""><div><b>Kabobs off the grill, ready when you are</b><span><span class="agx-btn">Order direct</span></span></div></div></div>
-        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.6">Matching your logo and photos</span><span class="chip-status chip-positive agx-a" style="--d:2.8">Look ready for your OK</span></div></div>
-      <div class="agx-cap"><h3>Custom branding and design</h3><p>A look proposed from your logo and photos. Choose visuals, colours and fonts, or keep it minimal.</p></div></article>
-    <article class="agx-sc"><div class="agx-top"><span class="shw-av"><i class="sc-m sc-s15 sc-c" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" class="m5"><g class="m5-mk"><path class="m5-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m5-dm"><path class="m5-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m5-an"><path class="m5-st" pathLength="1" d="M50 56V44"/><path class="m5-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m5-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m5-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m5-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></svg></i></span><span><b>Antler AI</b> · putting the site live</span></div>
-      <div class="agx-st"><div class="agx-card agx-br"><div class="agx-url"><i></i><i></i><i></i><span>mairamediterraneangrill.com</span></div>
-          <div class="agx-hero shw-h130"><img src="assets/food/kabob-plate.jpg" alt=""><div><b>Maira Mediterranean Grill</b><span><span class="agx-btn">Order direct</span></span></div></div>
-          <div class="agx-a agx-row shw-okr" style="--d:.6"><i></i><div><div class="agx-t">Custom domain connected</div></div></div>
-          <div class="agx-a agx-row shw-okr" style="--d:1.3"><i></i><div><div class="agx-t">SSL certificate active</div></div></div>
-          <div class="agx-a agx-row shw-okr" style="--d:2"><i></i><div><div class="agx-t">Online ordering switched on</div></div></div></div>
-        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.8">Waiting for your OK</span><span class="chip-status chip-positive agx-a" style="--d:3">Live</span><span class="chip-status chip-neutral agx-a" style="--d:3.4">0% commission on direct orders</span></div></div>
-      <div class="agx-cap"><h3>You say go, it goes live</h3><p>Custom domain, SSL and ordering are all handled, with no technical headaches.</p></div></article>
-  </div>
-</section>
-
-<section class="wrap" id="does" style="padding-top:0">
+<section class="wrap" id="does">
   <div class="head"><h2>What it really does, <em>one job at a time</em></h2><p class="sub">Six everyday jobs, replayed. Antler does the work; you review it and say go.</p></div>
   <div class="agx gfc">
     <article class="agx-sc"><div class="agx-top"><span class="shw-av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.7 2.7 7.4 8 8-5.3.6-7.4 3.3-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>Antler</b> · building your holiday page</span></div>
@@ -430,13 +377,6 @@
 
 
 <script>
-(function(){
-var st=document.getElementById('shw-stage'),u=document.getElementById('shw-url'),n=document.getElementById('name');
-function play(){st.classList.remove('shw-play');void st.offsetWidth;st.classList.add('shw-play')}
-document.getElementById('shw-replay').addEventListener('click',play);
-document.getElementById('shw-run').addEventListener('submit',play);
-n.addEventListener('input',function(){u.textContent=(n.value.toLowerCase().replace(/[^a-z0-9]+/g,'')||'mairamediterraneangrill')+'.com'});
-})();
 (function(){var sc=document.querySelectorAll('.agx-sc');if(!sc.length)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){sc.forEach(function(s){s.classList.add('on')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;
@@ -453,6 +393,7 @@ n.addEventListener('input',function(){u.textContent=(n.value.toLowerCase().repla
 </script>
 <script src="assets/site.js?v=1213r14"></script>
 <script src="assets/line.js?v=1213r10"></script>
-<script src="assets/getfound-cards.js?v=1213gf1" defer></script>
+<script src="assets/getfound-cards.js?v=1213gf2" defer></script>
+<script src="assets/getfound-hero.js?v=1213gf3" defer></script>
 </body>
 </html>
