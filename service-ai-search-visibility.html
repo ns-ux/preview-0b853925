@@ -189,8 +189,6 @@
   .sgeo-ast p{margin-top:4px}.sgeo-say{display:none}
   .sgeo-ast.sgeo-all{grid-template-columns:minmax(0,1fr)}.sgeo-ast.sgeo-all h3{margin-top:14px}
   .sgeo-band{border-radius:28px}
-  .sgeo-tab:not(.sgeo-on) span{display:none}
-  .sgeo-tabs{display:flex}.sgeo-tab{flex:0 0 46px}.sgeo-tab.sgeo-on{flex:1}
   .sgeo-node{gap:6px;padding:8px}.sgeo-node .sgeo-logo{width:34px;height:34px;border-radius:11px}.sgeo-node .sgeo-logo img{width:19px;height:19px}
   .sgeo-cap>span:last-child{display:none}
   .sgeo-cb{padding:12px 14px 4px}.sgeo-in{margin:10px 14px 14px}
@@ -294,10 +292,80 @@
   .agb-w7 .agb-jobs{margin-top:0}
 }
 .sgeo-mk.sgeo-lg{background:#fff!important;padding:4px;object-fit:contain;box-sizing:border-box;box-shadow:0 0 0 1px rgba(13,19,38,.08)}
+
+/* ---- seo1 round: page-scoped under body.sx-pg ---- */
+/* audit forms stack on phones: input row, then a full-width labelled button */
+@media(max-width:900px){
+  body.sx-pg .ask:not(.news .ask){flex-wrap:wrap;border-radius:28px;padding:8px;gap:8px}
+  body.sx-pg .ask:not(.news .ask) input{flex:1 1 0;min-width:0;height:48px;font-size:16px}
+  body.sx-pg .ask:not(.news .ask) .btn{flex:0 0 100%;width:100%;height:auto;min-height:52px;padding:0 20px;border-radius:999px;font-size:16px;justify-content:center;text-align:center}
+  body.sx-pg .ask:not(.news .ask) .btn::after{content:none}
+}
+/* swipe position dots (phones only) */
+.sx-dots{display:none}
+@media(max-width:900px){
+  .sx-dots:not([hidden]){display:flex;justify-content:center;gap:8px;padding:6px 0 2px}
+  .sx-dots button{position:relative;flex:none;width:6px;min-width:0;height:6px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(13,19,38,.2);cursor:pointer;transition:background .2s}
+  .sx-dots button::before{content:"";position:absolute;inset:-19px -4px}
+  .sx-dots button[aria-current=true]{background:#2F6BFF}
+  .sx-dots button:focus-visible{outline:2px solid #2F6BFF;outline-offset:3px}
+}
+/* scenes: the finished frame cross-fades into the next run */
+.agx-st>.sx-ghost{position:absolute;inset:0;z-index:4;height:auto;margin:0;pointer-events:none;animation:sx-ghost .9s ease .1s both}
+.sx-ghost .agx-a,.sx-ghost .agx-type{animation:none!important;opacity:1!important}
+.sx-ghost .agx-out{display:none!important}
+@keyframes sx-ghost{to{opacity:0}}
+/* approved owner quote (look of the home page quote card) */
+.sx-q{display:flex;flex-direction:column;gap:22px;max-width:880px;margin:0;padding:clamp(22px,2.4vw,34px);border-radius:28px;background:#fff;box-shadow:var(--sh1)}
+.sx-q header{display:flex;align-items:center;gap:14px}
+.sx-q-im{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.sx-q header b{display:block;font:600 16px/1.25 var(--font-text);color:var(--ink)}
+.sx-q header span{display:block;font-size:14px;color:var(--ink3)}
+.sx-q-n{margin-left:auto;text-align:right;font:500 clamp(1.9rem,2.8vw,2.6rem)/1 var(--font-display);letter-spacing:-.02em;color:var(--blue);white-space:nowrap}
+.sx-q-n small{display:block;margin-top:6px;font:500 13px/1 var(--font-text);letter-spacing:0;color:var(--ink3)}
+.sx-q blockquote{margin:0;font:500 clamp(1.125rem,1.55vw,1.375rem)/1.4 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
+.sx-q footer{padding-top:18px;border-top:1px solid var(--line);font:600 15px/1 var(--font-text);color:var(--ink2)}
+@media(max-width:480px){.sx-q header{flex-wrap:wrap}.sx-q-n{margin-left:0;flex-basis:100%;text-align:left}.sx-q-n small{display:inline;margin-left:8px}}
+/* cross-link under the grid */
+.sx-also{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:18px 0 0;font:500 16px/1.45 var(--font-text);color:var(--slate)}
+.sx-also a{display:inline-flex;align-items:center;min-height:44px;color:#2456D6;font-weight:600}
+.sx-also a:hover{text-decoration:underline}
+/* swipe cards on phones: cards grow to fit, chips sit clear of text and buttons */
+@media(max-width:900px){
+  #what .agb-w7 .agb-tx,#what .agb-w7 .agb-vis,#what .sse-w12 .agb-tx,#what .sse-w12 .agb-vis{flex:0 0 auto}
+  #what .agb-v-site .agx-url{min-width:0}
+  #what .agb-v-site .agx-url i{flex:none}
+  #what .agb-v-site .agx-url span{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* hero chat: seven assistants. Wide screens show every logo with the open tab named; phones scroll the row sideways */
+.sgeo-tabs{display:flex;grid-template-columns:none;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.sgeo-tabs::-webkit-scrollbar{display:none}
+.sgeo-tab{flex:0 0 46px}
+.sgeo-tab.sgeo-on{flex:1 1 auto}
+.sgeo-tab:not(.sgeo-on) span{display:none}
+.sgeo-chat{scroll-margin-top:84px}
+.sgeo-hero .hgrid>*{min-width:0}
+@media(min-width:901px){#what .agb-v-site .agb-fl2{left:auto;right:-6px;bottom:58px}}
+.sgeo-ready li{display:flex}
+button.sgeo-nm{position:relative;-webkit-appearance:none;appearance:none;border:0;margin:0;cursor:pointer;transition:box-shadow .2s,transform .2s var(--ease-out)}
+button.sgeo-nm::before{content:"";position:absolute;inset:-5px 0}
+button.sgeo-nm:hover{box-shadow:var(--sh-1),0 0 0 1.5px var(--blue-300)}
+button.sgeo-nm:active{transform:scale(.97)}
+button.sgeo-nm:focus-visible{outline:2px solid #2F6BFF;outline-offset:2px}
+@media(max-width:900px){
+  .sgeo-tab,.sgeo-tab.sgeo-on{flex:0 0 auto;padding:0 12px;overflow:visible}
+  .sgeo-tab:not(.sgeo-on) span{display:inline}
+  .sgeo-tab span{overflow:visible}
+  .hgrid>.sgeo-ready{margin-top:0}
+  #what .agb-v-site{padding:0 8px 42px}
+  #what .agb-v-site .agb-fl1{top:84px;right:-2px}
+  #what .agb-v-site .agb-fl2{left:0;bottom:4px}
+  #what .sgeo-kvs{padding:10px 10px 12px}
+}
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=1213r14">
 </head>
-<body class="line trim">
+<body class="line trim sx-pg">
 
 <div class="nav wrap"><div class="bar">
   <a class="brand" href="home.html"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a>
@@ -319,7 +387,7 @@
   <div class="hgrid">
     <div class="hl">
       <h1>Be easy to find when guests ask <span class="grad">AI</span> where to eat.</h1>
-      <p class="sub">Guests now ask ChatGPT, Claude, Gemini and Perplexity where to eat, and each one answers from what it can read about you. Antler AI keeps your menu, hours, location and reviews clear, current and consistent, so there is something accurate to find.</p>
+      <p class="sub">Antler AI keeps your menu, hours, location and reviews clear and the same everywhere, so ChatGPT, Gemini and Google’s AI answers have accurate facts about you.</p>
       <form class="ask" onsubmit="return false">
         <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>
         <label class="sr" for="name">Your restaurant’s name</label>
@@ -327,13 +395,13 @@
         <button class="btn" type="submit">Run my free AI audit</button>
       </form>
       <p class="fine"><b>Free AI audit</b> of your Google profile, reviews, website and competitors.</p>
-      <div class="sgeo-ready"><span>Be ready for</span><ul><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22">ChatGPT</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/claude.svg" alt="" width="22" height="22">Claude</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/gemini.svg" alt="" width="22" height="22">Gemini</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/perplexity.svg" alt="" width="22" height="22">Perplexity</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/copilot.svg" alt="" width="22" height="22">Microsoft Copilot</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/google.svg" alt="" width="22" height="22">Google AI Overviews</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/meta.svg" alt="" width="22" height="22">Meta AI</li></ul></div>
+      <div class="sgeo-ready"><span>Be ready for</span><ul><li><button class="sgeo-nm" type="button" data-go="ChatGPT" aria-label="ChatGPT: show its answer in the demo"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22">ChatGPT</button></li><li><button class="sgeo-nm" type="button" data-go="Claude" aria-label="Claude: show its answer in the demo"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/claude.svg" alt="" width="22" height="22">Claude</button></li><li><button class="sgeo-nm" type="button" data-go="Gemini" aria-label="Gemini: show its answer in the demo"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/gemini.svg" alt="" width="22" height="22">Gemini</button></li><li><button class="sgeo-nm" type="button" data-go="Perplexity" aria-label="Perplexity: show its answer in the demo"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/perplexity.svg" alt="" width="22" height="22">Perplexity</button></li><li><button class="sgeo-nm" type="button" data-go="Microsoft Copilot" aria-label="Microsoft Copilot: show its answer in the demo"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/copilot.svg" alt="" width="22" height="22">Microsoft Copilot</button></li><li><button class="sgeo-nm" type="button" data-go="Google AI Overviews" aria-label="Google AI Overviews: show its answer in the demo"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/google.svg" alt="" width="22" height="22">Google AI Overviews</button></li><li><button class="sgeo-nm" type="button" data-go="Meta AI" aria-label="Meta AI: show its answer in the demo"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/meta.svg" alt="" width="22" height="22">Meta AI</button></li></ul></div>
     </div>
 
-    <div class="sgeo-stage" id="sgeo-stage" aria-label="Someone asks ChatGPT, Claude, Gemini and Perplexity where to get good kabobs tonight, and each answer recommends Maira Mediterranean Grill with a link to order direct">
+    <div class="sgeo-stage" id="sgeo-stage" aria-label="Someone asks an AI assistant where to get good kabobs tonight. The same question is shown for ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot, Google AI Overviews and Meta AI, and each sample answer recommends Maira Mediterranean Grill with a link to order direct">
       <div class="sgeo-chat">
-        <div class="sgeo-tabs" role="tablist" aria-label="Answers from four assistants"><button class="sgeo-tab sgeo-on" type="button" role="tab" aria-selected="true" data-n="ChatGPT"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22"><span>ChatGPT</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" data-n="Claude"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/claude.svg" alt="" width="22" height="22"><span>Claude</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" data-n="Gemini"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/gemini.svg" alt="" width="22" height="22"><span>Gemini</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" data-n="Perplexity"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/perplexity.svg" alt="" width="22" height="22"><span>Perplexity</span></button></div>
-        <div class="sgeo-cap"><span>Same question, four assistants</span><button class="sgeo-replay" type="button">Replay</button></div>
+        <div class="sgeo-tabs" role="tablist" aria-label="Answers from seven assistants"><button class="sgeo-tab sgeo-on" type="button" role="tab" aria-selected="true" aria-label="ChatGPT" title="ChatGPT" data-n="ChatGPT" data-p="0"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22"><span>ChatGPT</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" aria-label="Claude" title="Claude" data-n="Claude" data-p="1"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/claude.svg" alt="" width="22" height="22"><span>Claude</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" aria-label="Gemini" title="Gemini" data-n="Gemini" data-p="2"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/gemini.svg" alt="" width="22" height="22"><span>Gemini</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" aria-label="Perplexity" title="Perplexity" data-n="Perplexity" data-p="3"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/perplexity.svg" alt="" width="22" height="22"><span>Perplexity</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" aria-label="Microsoft Copilot" title="Microsoft Copilot" data-n="Microsoft Copilot" data-p="1"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/copilot.svg" alt="" width="22" height="22"><span>Microsoft Copilot</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" aria-label="Google AI Overviews" title="Google AI Overviews" data-n="Google AI Overviews" data-p="3"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/google.svg" alt="" width="22" height="22"><span>Google AI Overviews</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" aria-label="Meta AI" title="Meta AI" data-n="Meta AI" data-p="0"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/meta.svg" alt="" width="22" height="22"><span>Meta AI</span></button></div>
+        <div class="sgeo-cap"><span>Same question, seven assistants</span><button class="sgeo-replay" type="button">Replay</button></div>
         <div class="sgeo-cb" aria-hidden="true">
           <div class="sgeo-q">Where can I get good kabobs near me tonight?</div>
           <div class="sgeo-read"><span class="sgeo-who"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22"><b>ChatGPT</b><span class="sgeo-spin"></span><small>read 4 sources</small></span><span class="sgeo-chips"><span class="sgeo-chip" style="--n:0">Restaurant website</span><span class="sgeo-chip" style="--n:1;--c:#6E95FF">Menu page</span><span class="sgeo-chip" style="--n:2;--c:#2456D6">Google listing</span><span class="sgeo-chip" style="--n:3;--c:#2F6BFF">Reviews</span></span></div>
@@ -371,7 +439,7 @@
 </header>
 
 <section class="wrap" id="action">
-  <div class="head"><h2>What an assistant can say <em>when it can read you</em></h2><p class="sub">The question used to be typed into a search box. Now it is asked in a sentence, to an assistant.</p></div>
+  <div class="head"><h2>See what ChatGPT and Gemini <em>can say about you</em></h2><p class="sub">The question used to be typed into a search box. Now it is asked in a sentence, to an assistant.</p></div>
   <div class="agx">
     <article class="agx-sc"><div class="agx-top"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22"><span><b>ChatGPT</b> · a guest checks on you</span></div>
       <div class="agx-st"><div class="agx-bub me agx-a" style="--d:.3">Is Maira Mediterranean Grill open tonight, and can I order from them directly?</div>
@@ -393,8 +461,12 @@
   </div>
 </section>
 
+<section class="wrap sx-proof" aria-label="An owner’s words" style="padding-top:0">
+  <article class="sx-q"><header><img class="sx-q-im" src="assets/authentikka.jpg" alt="" style="object-position:50% 30%" loading="lazy"><div><b>Aunthentikka Indian Cuisine</b><span>4 locations</span></div><div class="sx-q-n">+$2.5M<small>online sales</small></div></header><blockquote>“They delivered SEO-optimized websites tailored for each location, along with a dashboard that brings key metrics, marketing tools and website editing into one place.”</blockquote><footer>Nagendra</footer></article>
+</section>
+
 <section class="wrap" id="what" style="padding-top:0">
-  <div class="head"><h2>What ChatGPT, Claude and Gemini read, <em>kept in order</em></h2><p class="sub">Four sources carry most of what the web knows about a restaurant. Antler AI builds or looks after each one. No new tools to learn.</p></div>
+  <div class="head"><h2>What ChatGPT, Claude and Gemini read, <em>kept in order</em></h2><p class="sub">Assistants read your website, your Google profile and your reviews. Antler AI builds or looks after each one.</p></div>
   <div class="agb">
     <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>Source 1</small><h3>Your website and menu</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Menu, dish and location pages written as real text</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Labelled so software can tell a dish from an address</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>A direct ordering link at 0% commission</span></li></ul></div>
       <div class="agb-vis agb-v-site"><div class="agx-card agx-br"><div class="agx-url"><i></i><i></i><i></i><span>your-restaurant.com/menu/kabobs</span></div><div class="agx-hero"><img src="assets/food/kabob-plate.jpg" alt="" loading="lazy"><div><b>Mixed grill kabob plate</b></div></div><div class="sgeo-kvs"><span><u>dish</u>Mixed grill kabob plate</span><span><u>section</u>Kabobs</span><span><u>served</u>Lunch and dinner</span><span><u>order</u>On the restaurant’s site</span></div></div><span class="agb-fl agb-fl1">Real text</span><span class="agb-fl agb-fl2">Labelled</span></div></article>
@@ -407,6 +479,7 @@
     <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>Source 4</small><h3>Reviews and replies</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>What guests say about your food, in their own words</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Reviews get replies, so an assistant can see someone at the restaurant answers</span></li></ul></div>
       <div class="agb-vis sgeo-rvv"><div class="agx-card"><div class="agx-row"><img class="agx-ph" src="assets/food/kabob-plate.jpg" alt="" loading="lazy"><div><div class="sgeo-st">★★★★★</div><div class="agx-s">A guest</div></div></div><p>The kabobs came out hot and well seasoned.</p></div><div class="agx-card sgeo-rep"><div class="agx-s">Owner reply · drafted by Antler AI</div><p>Thank you, see you again soon.</p></div></div></article>
   </div>
+  <p class="sx-also"><span>Ranking on Google still matters too.</span> <a href="service-restaurant-seo.html">See Restaurant SEO →</a></p>
 </section>
 
 <section class="wrap" id="faq" style="padding-top:0">
@@ -415,16 +488,14 @@
     <details open><summary>Can you guarantee my restaurant will appear in AI answers?</summary><p>No, and nobody honestly can. ChatGPT, Claude, Gemini, Perplexity and the others each decide for themselves what to say, and the answer can change from one day or one question to the next. What Antler AI can do is make sure the facts about your restaurant are clear, current and easy to read, which gives an assistant something accurate to work with.</p></details>
     <details><summary>How is this different from SEO?</summary><p>They share the same foundations. SEO is about ranking as a link in a list of search results. AI search visibility is about being understood well enough to be named inside a written answer. Both depend on a clear website, an accurate Google Business Profile and real reviews, so the work overlaps and Antler AI handles them together.</p></details>
     <details><summary>Which AI assistants does this cover?</summary><p>The work is not tied to one product. ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot, Meta AI and Google AI Overviews all draw on what is publicly readable about your restaurant, so the focus is on getting those sources right rather than chasing a single tool. Antler is independent of all of them.</p></details>
-    
-    
-    
+    <details><summary>Do I need to do anything?</summary><p>No. Antler AI writes and updates the facts from your Google listing and your menu. You can review and change the wording whenever you like.</p></details>
   </div>
 </section>
 </main>
 
 <div class="wrap"><div class="cta">
-  <h2>See what your restaurant could keep</h2>
-  <p class="sub">A free AI audit and a working demo of your new site.</p>
+  <h2>See what AI assistants say about your restaurant</h2>
+  <p class="sub">A free AI audit of your Google profile, reviews, website and delivery fees, plus a working demo of your new site.</p>
   <form class="ask" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.500"/></svg><label class="sr" for="name2">Your restaurant’s name</label><input id="name2" type="text" placeholder="Your restaurant’s name"><button class="btn" type="submit">Run my free AI audit</button></form>
 </div></div>
 
@@ -438,6 +509,13 @@
 
 
 <script>
+// Phones: the "Be ready for" row moves below the chat demo, so the demo follows the audit form. Desktop order is unchanged.
+(function(){
+  var r=document.querySelector('.sgeo-ready'),st=document.getElementById('sgeo-stage');if(!r||!st)return;
+  var home=r.parentNode,mq=matchMedia('(max-width:900px)');
+  function put(){if(mq.matches){if(r.previousElementSibling!==st)st.insertAdjacentElement('afterend',r)}else if(r.parentNode!==home)home.appendChild(r)}
+  put();if(mq.addEventListener)mq.addEventListener('change',put);else mq.addListener(put);
+})();
 // AI Search Visibility: hero chat plays as a loop, one assistant per pass (static final state when reduced motion)
 (function(){
   var st=document.getElementById('sgeo-stage');if(!st)return;
@@ -445,11 +523,23 @@
       who=st.querySelector('.sgeo-who'),inp=st.querySelector('.sgeo-type'),ph=inp.textContent,q=st.querySelector('.sgeo-q').textContent,
       S=['sgeo-s1','sgeo-s2','sgeo-s3','sgeo-s4','sgeo-s5','sgeo-out'],cur=0,ev=[],el=0,timer=null,
       anim=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var bar=tabs[0].parentNode,chat=st.querySelector('.sgeo-chat'),seen=false;
+  function pn(i){return +tabs[i].dataset.p}   // seven assistants share the four answer layouts
   function show(i){cur=i;
     tabs.forEach(function(t,k){t.classList.toggle('sgeo-on',k===i);t.setAttribute('aria-selected',k===i)});
-    pns.forEach(function(p,k){p.classList.toggle('sgeo-on',k===i)});
-    who.querySelector('.sgeo-mk').textContent=tabs[i].querySelector('.sgeo-mk').textContent;who.querySelector('b').textContent=tabs[i].dataset.n}
+    pns.forEach(function(p,k){p.classList.toggle('sgeo-on',k===pn(i))});
+    var mk=who.querySelector('.sgeo-mk'),src=tabs[i].querySelector('img');
+    mk.setAttribute('src',src.getAttribute('src'));mk.setAttribute('alt',src.getAttribute('alt')||'');
+    who.querySelector('b').textContent=tabs[i].dataset.n;
+    // keep the open tab in view inside the tab row only (never scrolls the page)
+    if(bar.scrollWidth>bar.clientWidth+2){var br=bar.getBoundingClientRect(),tr=tabs[i].getBoundingClientRect();
+      bar.scrollTo({left:bar.scrollLeft+(tr.left-br.left)-(br.width-tr.width)/2,behavior:anim?'smooth':'auto'})}}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){anim?start(i):show(i)})});
+  // "Be ready for" chips: scroll to the demo and open that assistant
+  [].forEach.call(document.querySelectorAll('.sgeo-nm[data-go]'),function(b){b.addEventListener('click',function(){
+    var i=tabs.map(function(t){return t.dataset.n}).indexOf(b.dataset.go);if(i<0)return;
+    chat.scrollIntoView({behavior:anim?'smooth':'auto',block:matchMedia('(max-width:900px)').matches?'start':'nearest'});
+    anim?start(i):show(i)})});
   var rp=st.querySelector('.sgeo-replay');
   if(!anim){rp.hidden=true;return}
   // split streamed text into words, numbered per panel
@@ -460,7 +550,7 @@
     return n});
   function at(t,fn){ev.push([t,fn])}
   function add(c){return function(){st.classList.add(c)}}
-  function start(i){
+  function start(i){seen=true;
     st.classList.add('sgeo-reset');S.forEach(function(c){st.classList.remove(c)});st.classList.remove('sgeo-auto');
     show(i);inp.textContent='';inp.classList.add('sgeo-typing');
     void st.offsetWidth;st.classList.remove('sgeo-reset');
@@ -470,7 +560,7 @@
     at(t,function(){inp.textContent=ph;inp.classList.remove('sgeo-typing');st.classList.add('sgeo-s1')});
     at(t+=400,add('sgeo-s2'));
     at(t+=1000,add('sgeo-s3'));
-    at(t+=counts[i]*55+500,add('sgeo-s4'));
+    at(t+=counts[pn(i)]*55+500,add('sgeo-s4'));
     at(t+=1000,add('sgeo-s5'));
     at(t+=1900+4000,add('sgeo-out'));
     at(t+=650,function(){start((cur+1)%tabs.length)});
@@ -483,7 +573,7 @@
     st.style.setProperty('--dur','6500ms');st.classList.add('sgeo-auto');
   }
   function tick(){el+=60;while(ev.length&&ev[0][0]<=el)ev.shift()[1]()}
-  var seen=false,inview=false;
+  var inview=false;
   function sync(){var on=inview&&!document.hidden;
     if(on&&!timer){if(!seen){seen=true;first()}timer=setInterval(tick,60)}
     else if(!on&&timer){clearInterval(timer);timer=null}
@@ -496,16 +586,50 @@
 (function(){var a=document.getElementById('sgeo-jump'),i=document.getElementById('name');if(a&&i)a.addEventListener('click',function(){setTimeout(function(){i.focus({preventScroll:true})},500)});})();
 </script>
 <script>
+// scenes: play while on screen; each holds its finished frame, then cross-fades into the next run.
+// Restarts are spaced out so the three cards never restart together. Reduced motion: finished frame, no loop.
 (function(){
-  var sc=document.querySelectorAll('.agx-sc');if(!sc.length)return;
-  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(rm||!('IntersectionObserver' in window)){sc.forEach(function(s){s.classList.add('on')});return}
+  var sc=[].slice.call(document.querySelectorAll('#action .agx-sc'));if(!sc.length)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  var HOLD=6500,GAP=1500,last=0;
+  function len(s){var m=0;[].forEach.call(s.querySelectorAll('.agx-a,.agx-out'),function(e){
+    var d=(parseFloat(e.style.getPropertyValue('--d'))||0)+(e.classList.contains('agx-type')?1.1:.5);if(d>m)m=d});return m*1000}
+  function unghost(s){var g=s.querySelector('.sx-ghost');if(g)g.remove()}
+  function play(s){
+    var st=s.querySelector('.agx-st');unghost(s);
+    var g=st.cloneNode(true);g.classList.add('sx-ghost');g.setAttribute('aria-hidden','true');
+    g.addEventListener('animationend',function(e){if(e.target===g)g.remove()});
+    s.classList.remove('on');st.appendChild(g);void s.offsetWidth;s.classList.add('on');
+    s._t=setTimeout(function(){queue(s)},len(s)+HOLD);
+  }
+  function queue(s){var now=Date.now(),at=Math.max(now,last+GAP);last=at;s._t=setTimeout(function(){play(s)},at-now)}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     var s=e.target;
-    if(e.isIntersecting){if(!s._t){s.classList.add('on');s._t=setInterval(function(){s.classList.remove('on');void s.offsetWidth;s.classList.add('on')},9000)}}
-    else{clearInterval(s._t);s._t=0;s.classList.remove('on')}
+    if(e.isIntersecting){if(!s._run){s._run=1;queue(s)}}
+    else{clearTimeout(s._t);s._run=0;s.classList.remove('on');unghost(s)}
   })},{threshold:.35});
   sc.forEach(function(s){io.observe(s)});
+})();
+// swipe rows: position dots on phones
+(function(){
+  [['#action .agx','agx-sc'],['#what .agb','agb-c']].forEach(function(p){
+    var row=document.querySelector(p[0]);if(!row)return;
+    var cards=[].slice.call(row.children).filter(function(c){return c.classList.contains(p[1])});if(cards.length<2)return;
+    var nav=document.createElement('div');nav.className='sx-dots';nav.setAttribute('role','group');nav.setAttribute('aria-label','Cards in this row');
+    function mid(el){var r=el.getBoundingClientRect();return r.left+r.width/2}
+    var dots=cards.map(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Card '+(i+1)+' of '+cards.length);
+      b.addEventListener('click',function(){row.scrollTo({left:row.scrollLeft+mid(c)-mid(row),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+      nav.appendChild(b);return b});
+    row.insertAdjacentElement('afterend',nav);
+    var raf=0;
+    function upd(){raf=0;nav.hidden=row.scrollWidth<=row.clientWidth+4;if(nav.hidden)return;
+      var m=mid(row),best=0,bd=1e9;
+      cards.forEach(function(c,i){var d=Math.abs(mid(c)-m);if(d<bd){bd=d;best=i}});
+      if(row.scrollLeft<=2)best=0;else if(row.scrollLeft>=row.scrollWidth-row.clientWidth-2)best=cards.length-1;
+      dots.forEach(function(b,i){if(i===best)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+    function req(){if(!raf)raf=requestAnimationFrame(upd)}
+    row.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);window.addEventListener('load',req);upd();
+  });
 })();
 // recommendation calculator: visitor's own numbers only
 (function(){
