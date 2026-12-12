@@ -253,3 +253,52 @@ body .lg-eyebrow{color:#2456D6}
   .bento>.b2>.ui{margin-top:12px}
   .bento>.b>p{margin-bottom:18px}
 }
+
+/* ---- phone pass 2, 12 Dec: flat top bar, product in the first screen, colour and motion ---- */
+@media(max-width:640px){
+  /* top bar: flat, full width, slim; nothing floats and nothing fades over the page */
+  .nav.wrap{top:0;margin:0;padding:0 var(--pad);max-width:none;background:var(--canvas);transition:box-shadow .2s}
+  .nav::before{display:none!important}
+  .nav.stuck{box-shadow:0 1px 0 var(--line)}
+  .nav .bar{height:56px;padding:0;background:none;border-radius:0;box-shadow:none!important}
+  .nav .brand img{width:auto;height:28px}
+  .nav .r{gap:8px}
+  .nav .r .btn{height:36px;padding:0 13px;font-size:13.5px}
+  .nav .login{display:inline-block;font-size:14px;padding:8px 4px}
+  .burger{width:36px;height:36px;background:none;margin-right:-6px}
+  .burger i{left:8px;right:8px}
+  .burger i:first-child{top:14px}.burger i:last-child{top:21px}
+  .burger[aria-expanded=true] i{top:17px}
+  .mnav{margin:0 calc(-1*var(--pad));border-radius:0 0 24px 24px;max-height:calc(100svh - 56px);box-shadow:0 24px 40px rgba(13,19,38,.16)}
+  body.line .hero,body.line .agp-hero,body.line .tm-hero,body.line main>.wrap:first-child>header{padding-top:20px!important}
+  /* hero: one slim input line, and the finished product in view straight away */
+  .ask:not(.news .ask){flex-wrap:nowrap;border-radius:999px;padding:6px}
+  .ask:not(.news .ask) input{flex:1 1 auto;min-width:0;height:44px;font-size:16px}
+  .ask:not(.news .ask) .btn{flex:none;width:46px;height:46px;padding:0;border-radius:50%;font-size:0}
+  .ask:not(.news .ask) .btn::after{content:"→";font:500 20px/1 var(--font-text)}
+  .hero .trust{margin-bottom:10px}
+  .hero .sub{margin-top:14px}
+  .hero .ask{margin-top:20px}
+  .hero .fine{margin-top:10px;font-size:13.5px}
+  .hero .hgrid{gap:22px}
+  .hero .pb{opacity:1;transform:none;filter:none;transition:none}
+  .hero .scan{display:none}
+  /* feature cards: a different colour block on each swipe */
+  body.line .bento .b3{background:#EFE9DD}
+  body.line .bento .b4{background:#2D68F7;color:#fff}
+  body.line .bento .b4>p{color:#DCE6FF}
+  body.line .bento .b5{background:#E8EEFF}
+}
+@media(max-width:374px){.nav .login{display:none}}
+/* mocks build themselves as each card comes into view */
+.js .b.anim:not(.seen) .stg,.js .q2.anim:not(.seen){opacity:0;transform:translateY(12px)}
+.b.anim .stg{transition:opacity .5s ease calc(var(--i)*90ms + 80ms),transform .6s var(--ease) calc(var(--i)*90ms + 80ms)}
+.q2.anim{transition:opacity .5s ease,transform .6s var(--ease)}
+.b.anim .bz-kp i{transition:clip-path .9s var(--ease) .35s}
+.js .b.anim:not(.seen) .bz-kp i{clip-path:inset(0 100% 0 0)}
+@media(prefers-reduced-motion:reduce){.b.anim .stg,.q2.anim{transition:none!important;opacity:1!important;transform:none!important}}
+/* phone: the agent scene grows to fit its cards, nothing is cut off */
+@media(max-width:640px){
+  .bz-stage,.bz-cv{height:auto!important;min-height:0!important;transform:none!important;width:auto!important}
+  .bz-r{padding-bottom:22px}
+}
