@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reputation management for restaurants | Antler</title>
-<meta name="description" content="Antler answers every review in your voice and keeps your Google profile fresh, so more people pick your restaurant.">
+<meta name="description" content="Antler answers every review in your voice, asks happy guests for reviews and keeps your Google profile fresh, so more people pick your restaurant.">
 <meta name="theme-color" content="#F6F4F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,6 +241,105 @@ a:hover>.sgbp-lnk::after,a.sgbp-lnk:hover::after{transform:translateX(4px)}
   .sgbp-ta span{white-space:normal}
 }
 .sv-eyebrow{margin:0 0 14px;font:600 14px/1.2 var(--font-text);letter-spacing:.01em;color:var(--blue-700)}
+
+/* round 15: reviews content merged in from the old Reviews Management page (prefix srv-) */
+.sgbp-w6{grid-column:span 6}
+@media(max-width:900px){.sgbp-w6{grid-column:span 12}}
+#reviews .agb-dk .agb-jobs{margin-top:4px}
+.srv-stars{color:#FFB627;letter-spacing:1px;font-size:14px;line-height:1;white-space:nowrap}
+.srv-stars i{font-style:normal;color:#D9DCE3}
+.srv-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:99px;background:var(--blue-100);color:var(--blue-800);font-weight:600;font-size:13px;white-space:nowrap}
+.srv-tag svg{width:13px;height:13px;color:var(--blue-button)}
+.srv-ai{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff}
+.srv-ai svg{width:13px;height:13px}
+.srv-who{display:flex;align-items:center;gap:10px;min-width:0}
+.srv-av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue-100);color:var(--blue-800);font-weight:600;font-size:13px}
+.srv-who>div{flex:1;min-width:0}
+.srv-who b{display:block;font-weight:600;font-size:14px;letter-spacing:-.012em}
+.srv-who small{display:flex;align-items:center;gap:8px;margin-top:3px;color:var(--slate);font-size:13px;white-space:nowrap;overflow:hidden}
+.srv-badge{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--blue-50);color:var(--blue-700);font-weight:600;font-size:13px;white-space:nowrap}
+.srv-badge.srv-warn{background:var(--navy);color:#fff}
+.srv-badge svg{width:12px;height:12px}
+.srv-txt{font-size:14px;color:var(--ink)}
+.srv-draft{display:grid;gap:8px;padding:12px 13px;border-radius:16px;background:linear-gradient(180deg,#F4F7FF,var(--blue-50));box-shadow:0 0 0 1px rgba(45,104,247,.16) inset;transition:opacity .5s var(--ease),background .4s}
+.srv-draft>p{font-size:13.5px;color:var(--ink)}
+.srv-btns{display:flex;justify-content:flex-end;gap:8px}
+.srv-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 15px;border:0;border-radius:99px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(13,19,38,.12);font:600 13px/1 var(--font-text);cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.srv-b.srv-pri{background:var(--blue-button);color:#fff;box-shadow:0 6px 14px -6px rgba(47,107,255,.6)}
+.srv-done{display:flex;justify-content:flex-end;align-items:center;gap:7px;min-height:34px;color:var(--blue-700);font-weight:600;font-size:13px;opacity:0;visibility:hidden}
+.srv-done svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--blue-button);color:#fff}
+.srv-x .agx-st{height:440px}
+.srv-x .agx-card{flex:none}
+.srv-x .agx-card p{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.srv-dish{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:99px;background:#fff;border:1px solid var(--line);align-self:flex-start;font:600 13px/1.2 var(--font-text);color:var(--ink)}
+.srv-dish img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.srv-dish small{display:block;font-weight:500;font-size:13px;color:var(--slate)}
+.srv-x .srv-draft{flex:none}
+.srv-x .srv-draft p{margin:0}
+.srv-ph{align-self:center;width:min(100%,290px);flex:none;border-radius:28px;background:var(--navy);padding:8px;box-shadow:var(--sh-3)}
+.srv-phi{border-radius:21px;background:#fff;padding:14px;display:grid;gap:10px}
+.srv-phh{display:flex;align-items:center;gap:8px;font:600 13.5px/1.2 var(--font-text);color:var(--ink)}
+.srv-phh .srv-badge{margin-left:auto}
+.srv-mini{padding:10px 12px;border-radius:14px;background:var(--canvas);font-size:13.5px;line-height:1.4}
+.srv-mini b{font-weight:600}
+.srv-sw{display:grid}
+.srv-sw>*{grid-area:1/1}
+.srv-sw .srv-done{opacity:1;visibility:visible}
+.agx-sc.on .srv-tap{animation:srv-tap .55s ease both;animation-delay:calc(var(--d,0)*1s)}
+.srv-gp{padding:0;overflow:hidden;box-shadow:var(--sh-2)}
+.srv-gp .agx-hero{height:92px}
+.srv-gp .agx-hero small{font-size:13px;opacity:.85}
+.srv-gtabs{display:flex;gap:16px;padding:0 14px;border-bottom:1px solid var(--line);font:600 13px/1 var(--font-text);color:var(--slate)}
+.srv-gtabs span{padding:11px 0}
+.srv-gtabs .on{color:var(--blue-700);box-shadow:0 -2px 0 var(--blue-button) inset}
+.srv-gb{padding:12px 14px 14px}
+.srv-own{margin:10px 0 0 14px;padding:2px 0 2px 12px;border-left:2px solid var(--blue-button)}
+.srv-own b{display:block;font:600 13px/1.3 var(--font-text);color:var(--ink)}
+.srv-x .srv-own p{margin-top:3px;color:var(--slate)}
+.srv-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:var(--canvas);margin-bottom:14px}
+.srv-seg button{height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:var(--slate);font:600 13.5px/1 var(--font-text);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.srv-seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.srv-rows{display:grid;gap:12px}
+.srv-rows[hidden]{display:none}
+.srv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline}
+.srv-row b{font-weight:600;font-size:14px;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srv-row u{text-decoration:none;color:var(--slate);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.srv-track{grid-column:1/-1;display:block;height:10px;border-radius:99px;background:var(--canvas);overflow:hidden}
+.srv-track i{display:block;height:100%;width:var(--v);border-radius:99px;background:linear-gradient(90deg,var(--blue-400),var(--blue-button));transform-origin:left;animation:srv-grow .9s var(--ease) backwards;animation-delay:calc(var(--k,0)*80ms)}
+.srv-rows.srv-neg .srv-track i{background:linear-gradient(90deg,var(--navy-3),var(--navy))}
+.srv-cardh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.srv-cardh b{font:600 15px/1.2 var(--font-text)}
+.srv-note{display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding:11px 12px;border-radius:14px;background:var(--blue-50);color:var(--ink);font-size:13.5px;line-height:1.4}
+.srv-note .spark{flex:none;width:15px;height:15px;color:var(--blue-button);margin-top:2px}
+.srv-note b{font-weight:600}
+.srv-q{display:grid;gap:8px}
+.srv-qr{display:grid;gap:7px;padding:12px 14px;border-radius:16px;background:var(--canvas);font-size:14px;line-height:1.35}
+.srv-qr>span{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.srv-qr b{font-weight:500}
+.srv-qr.srv-urgent{background:#fff;box-shadow:0 0 0 1.5px var(--navy) inset,var(--sh-2)}
+.srv-fixes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.srv-fixes li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--canvas);font-size:14px;line-height:1.35}
+.srv-fixes li>img,.srv-fixes li>svg{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.srv-fixes li>svg{padding:13px;background:var(--navy);color:#fff}
+.srv-fixes b{display:block;font-weight:600;letter-spacing:-.012em}
+.srv-fixes small{display:block;color:var(--slate);font-size:13px;margin-top:2px}
+.srv-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--blue-700);font-weight:600;font-size:15px}
+.srv-more::after{content:"→";transition:transform .3s var(--ease)}
+.srv-more:hover::after{transform:translateX(4px)}
+.srv-edit{display:grid;gap:12px;background:#fff;color:var(--ink);border-radius:20px;box-shadow:var(--sh-3);padding:16px;font-size:14px;line-height:1.4}
+.srv-edit label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
+.srv-edit textarea{display:block;width:100%;min-height:112px;overflow:hidden;padding:13px 14px;border:0;border-radius:16px;background:var(--blue-50);box-shadow:0 0 0 1px rgba(45,104,247,.2) inset;color:var(--ink);font:400 16px/1.5 var(--font-text);resize:none;outline:0;transition:box-shadow .25s,background .25s}
+.srv-edit textarea:not([readonly]){background:#fff;box-shadow:0 0 0 2px var(--blue) inset}
+.srv-foot{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.srv-status{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:8px;color:var(--slate);font-size:13px;line-height:1.35}
+.srv-status::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--mist);box-shadow:0 0 0 4px rgba(169,178,199,.25)}
+.srv-edit .srv-b{flex:1;height:44px;padding:0 18px;font-size:14px}
+.srv-edit .srv-b:hover{transform:translateY(-1px)}
+.srv-edit .srv-b:active{transform:scale(.96)}
+.srv-try{display:block;margin-top:10px;text-align:center;color:#c9d2f5;font-size:13px}
+@media(prefers-reduced-motion:reduce){.srv-tap,.srv-track i{animation:none!important}}
+@keyframes srv-tap{0%{transform:none;box-shadow:0 0 0 0 rgba(45,104,247,.5)}50%{transform:scale(.92);box-shadow:0 0 0 9px rgba(45,104,247,.2)}100%{transform:none;box-shadow:0 0 0 0 rgba(45,104,247,0)}}
+@keyframes srv-grow{from{transform:scaleX(0)}}
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=1213r14b">
 </head>
@@ -315,7 +414,7 @@ a:hover>.sgbp-lnk::after,a.sgbp-lnk:hover::after{transform:translateX(4px)}
           </div>
         </div>
       </div>
-      <div class="sgbp-ai"><div class="sgbp-aih"><i class="sc-m sc-s18 sc-st sc-st-gbp" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-9 -7 118 118" class="m1 antler-hover sc-think"><defs><clipPath id="m1-c-12"><rect x="-20" y="-20" width="140" height="100.5"/></clipPath><g id="m1-a-12" class="m1-an"><path class="m1-st" pathLength="1" d="M50 56V44"/><path class="m1-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m1-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m1-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m1-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></defs><g class="m6-mk"><g clip-path="url(#m1-c-12)"><use href="#m1-a-12" class="m1-u m1-g2"/><use href="#m1-a-12" class="m1-u m1-g1"/><use href="#m1-a-12" class="m1-u"/></g><path class="m1-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><path class="m1-do" d="M22 79A28 28 0 0 1 78 79Z"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 -18 126 126" class="m9 antler-hover sc-done"><g class="m6-mk"><path class="m9-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><path class="m9-tk" pathLength="1" d="M32 66L45 79L68 51"/><g class="m9-dm"><path class="m9-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m9-an"><path class="m9-st" pathLength="1" d="M50 56V44"/><path class="m9-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m9-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m9-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m9-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -10 128 128" class="m4 antler-hover sc-idle"><defs><radialGradient id="m4-g-14"><stop offset="0" class="m4-s0"/><stop offset=".55" class="m4-s1"/><stop offset="1" class="m4-s2"/></radialGradient></defs><g class="m6-mk"><circle class="m4-glow" cx="50" cy="55" r="62" fill="url(#m4-g-14)"/><g class="m4-b"><g class="m4-mk"><path class="m4-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m4-dm m6-dm"><path class="m4-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m4-an"><path class="m4-st" pathLength="1" d="M50 56V44"/><path class="m4-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m4-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m4-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m4-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></g></g></svg></i>Antler AI<u id="sgbp-cnt">0 of 4 fixed</u></div>
+      <div class="sgbp-ai"><div class="sgbp-aih"><i class="sc-m sc-s18 sc-st sc-st-gbp" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-9 -7 118 118" class="m1 antler-hover sc-think"><defs><clipPath id="m1-c-1"><rect x="-20" y="-20" width="140" height="100.5"/></clipPath><g id="m1-a-1" class="m1-an"><path class="m1-st" pathLength="1" d="M50 56V44"/><path class="m1-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m1-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m1-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m1-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></defs><g class="m6-mk"><g clip-path="url(#m1-c-1)"><use href="#m1-a-1" class="m1-u m1-g2"/><use href="#m1-a-1" class="m1-u m1-g1"/><use href="#m1-a-1" class="m1-u"/></g><path class="m1-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><path class="m1-do" d="M22 79A28 28 0 0 1 78 79Z"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 -18 126 126" class="m9 antler-hover sc-done"><g class="m6-mk"><path class="m9-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><path class="m9-tk" pathLength="1" d="M32 66L45 79L68 51"/><g class="m9-dm"><path class="m9-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m9-an"><path class="m9-st" pathLength="1" d="M50 56V44"/><path class="m9-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m9-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m9-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m9-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -10 128 128" class="m4 antler-hover sc-idle"><defs><radialGradient id="m4-g-1"><stop offset="0" class="m4-s0"/><stop offset=".55" class="m4-s1"/><stop offset="1" class="m4-s2"/></radialGradient></defs><g class="m6-mk"><circle class="m4-glow" cx="50" cy="55" r="62" fill="url(#m4-g-1)"/><g class="m4-b"><g class="m4-mk"><path class="m4-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m4-dm m6-dm"><path class="m4-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m4-an"><path class="m4-st" pathLength="1" d="M50 56V44"/><path class="m4-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m4-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m4-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m4-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></g></g></svg></i>Antler AI<u id="sgbp-cnt">0 of 4 fixed</u></div>
         <p id="sgbp-msg">Reading the listing</p><span class="sgbp-bar"><i id="sgbp-bar"></i></span></div>
     </div>
   </div>
@@ -330,7 +429,7 @@ a:hover>.sgbp-lnk::after,a.sgbp-lnk:hover::after{transform:translateX(4px)}
         <div class="agx-card sgbp-new agx-a sgbp-mh" style="--d:3.3"><div class="agx-s"><span class="sgbp-st">★★★★★</span> New Google review</div><p>Kabobs were juicy and the rice was still hot when I got home.</p></div>
         <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.2">Guest is rating their order</span><span class="chip-status chip-positive agx-a" style="--d:3.8">5 stars · invited to review on Google</span></div></div>
       <div class="agx-cap"><h3>Your happiest guests finally get asked</h3><p>After a direct order, Antler asks your guest how it went. Guests who rate 5 stars get a link to review you on Google.</p></div></article>
-    <article class="agx-sc"><div class="agx-top"><span class="sc-av"><i class="sc-m sc-s15 sc-c" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-9 -7 118 118" class="m1 antler-hover"><defs><clipPath id="m1-c-16"><rect x="-20" y="-20" width="140" height="100.5"/></clipPath><g id="m1-a-16" class="m1-an"><path class="m1-st" pathLength="1" d="M50 56V44"/><path class="m1-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m1-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m1-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m1-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></defs><g class="m6-mk"><g clip-path="url(#m1-c-16)"><use href="#m1-a-16" class="m1-u m1-g2"/><use href="#m1-a-16" class="m1-u m1-g1"/><use href="#m1-a-16" class="m1-u"/></g><path class="m1-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><path class="m1-do" d="M22 79A28 28 0 0 1 78 79Z"/></g></svg></i></span><span><b>Antler AI</b> · catching a problem first</span></div>
+    <article class="agx-sc"><div class="agx-top"><span class="sc-av"><i class="sc-m sc-s15 sc-c" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-9 -7 118 118" class="m1 antler-hover"><defs><clipPath id="m1-c-2"><rect x="-20" y="-20" width="140" height="100.5"/></clipPath><g id="m1-a-2" class="m1-an"><path class="m1-st" pathLength="1" d="M50 56V44"/><path class="m1-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m1-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m1-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m1-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></defs><g class="m6-mk"><g clip-path="url(#m1-c-2)"><use href="#m1-a-2" class="m1-u m1-g2"/><use href="#m1-a-2" class="m1-u m1-g1"/><use href="#m1-a-2" class="m1-u"/></g><path class="m1-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><path class="m1-do" d="M22 79A28 28 0 0 1 78 79Z"/></g></svg></i></span><span><b>Antler AI</b> · catching a problem first</span></div>
       <div class="agx-st"><div class="agx-card agx-a" style="--d:.3"><div class="agx-s">Email from Maira Mediterranean Grill · after a direct order</div><div class="agx-t sgbp-big">How was everything tonight?</div><div class="agx-stars"><svg class="agx-a agx-pop" style="--d:1.10" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.600.9-4.800 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.500 9.500l6.600-.9z"/></svg><svg class="agx-a agx-pop" style="--d:1.28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.600.9-4.800 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.500 9.500l6.600-.9z"/></svg><svg class="agx-a agx-pop" style="--d:1.46" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.600.9-4.800 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.500 9.500l6.600-.9z"/></svg><svg class="sgbp-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.600.9-4.800 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.500 9.500l6.600-.9z"/></svg><svg class="sgbp-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.600.9-4.800 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.500 9.500l6.600-.9z"/></svg></div></div>
         <div class="agx-card sgbp-priv agx-a" style="--d:2.2"><div class="agx-s">Private form · only you see this</div><div class="agx-t">Sorry it was not right. What went wrong?</div><div class="sgbp-ta"><span class="agx-a agx-type" style="--d:2.9">The delivery took longer than promised.</span></div><span class="agx-btn">Send to the restaurant</span></div>
         <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2">Guest is rating their order</span><span class="chip-status chip-attention agx-a" style="--d:4.1">Sent to you privately</span><span class="chip-status chip-neutral agx-a" style="--d:4.4">No Google link</span></div></div>
@@ -340,6 +439,87 @@ a:hover>.sgbp-lnk::after,a.sgbp-lnk:hover::after{transform:translateX(4px)}
         <div class="agx-card sgbp-draft agx-a" style="--d:1.4"><div class="agx-s">Reply drafted by Antler AI</div><p class="sgbp-rt agx-a" style="--d:1.9">Thank you for coming in. We are glad you enjoyed the chicken shawarma plate. See you next time.</p><div class="sgbp-btns agx-a" style="--d:3"><span>Approve and post</span><span>Edit</span></div></div>
         <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.8">Drafting a reply</span><span class="chip-status chip-positive agx-a" style="--d:3.4">Reply ready for your OK</span></div></div>
       <div class="agx-cap"><h3>A reply to every review, in your voice</h3><p>Antler AI drafts a reply to every review. You read it, change what you like and approve.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="reply" style="padding-top:0">
+  <div class="head"><h2>Watch one review get its reply</h2><p class="sub">Three moments, replayed: the review lands, you approve the draft, the reply goes live on Google.</p></div>
+  <div class="agx srv-x">
+    <article class="agx-sc"><div class="agx-top"><span class="srv-ai"><i class="sc-m sc-s15 sc-c" data-o="1.40" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.35 -4.15 108.7 108.7" class="m7 antler-hover"><g class="m6-mk"><path class="m7-pl" pathLength="1" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m7-dm m6-dm"><path class="m7-do" pathLength="1" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m7-an"><path class="m7-st" pathLength="1" d="M50 56V44"/><path class="m7-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m7-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m7-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m7-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></svg></i></span><span><b>Antler AI</b> · drafting a reply</span></div>
+      <div class="agx-st">
+        <div class="agx-card agx-a" style="--d:.3"><div class="srv-who"><span class="srv-av ">DR</span><div><b>Dana R.</b><small><span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span> Just now</small></div><span class="srv-badge">New</span></div><p>Best chef’s sushi set we have had in a long time. Generous portions.</p></div>
+        <div class="srv-dish agx-a agx-pop" style="--d:1.2"><img src="assets/food/sushi-set.jpg" alt=""><span>Chef’s sushi set<small>The dish Dana mentions</small></span></div>
+        <div class="srv-draft agx-a" style="--d:2"><span class="srv-tag"><i class="sc-m sc-s13 sc-z" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -10 128 128" class="m4 antler-hover"><defs><radialGradient id="m4-g-2"><stop offset="0" class="m4-s0"/><stop offset=".55" class="m4-s1"/><stop offset="1" class="m4-s2"/></radialGradient></defs><g class="m6-mk"><circle class="m4-glow" cx="50" cy="55" r="62" fill="url(#m4-g-2)"/><g class="m4-b"><g class="m4-mk"><path class="m4-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m4-dm m6-dm"><path class="m4-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m4-an"><path class="m4-st" pathLength="1" d="M50 56V44"/><path class="m4-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m4-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m4-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m4-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></g></g></svg></i>Reply drafted by Antler AI</span><p><span class="agx-a" style="--d:2.4">Thank you, Dana. The chef’s sushi set is a kitchen favourite, so this means a lot to all of us.</span> <span class="agx-a" style="--d:3">We will have your usual ready next time you are in.</span></p></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.4">Reading the review</span><span class="chip-status chip-positive agx-a" style="--d:3.6">Draft ready</span><span class="chip-status chip-new agx-a" style="--d:4">Names the dish</span></div>
+      </div>
+      <div class="agx-cap"><h3>A draft as each review lands</h3><p>Antler AI reads every new Google review and writes a reply around what the guest said, down to the dish.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="agx-pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg></span><span><b>You</b> · approving on your phone</span></div>
+      <div class="agx-st">
+        <div class="srv-ph"><div class="srv-phi">
+          <div class="srv-phh">Reviews<span class="srv-badge">1 draft waiting</span></div>
+          <div class="srv-mini agx-a" style="--d:.3"><b>Dana R.</b> <span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span><br>Best chef’s sushi set we have had in a long time.</div>
+          <div class="srv-draft agx-a" style="--d:.9"><span class="srv-tag"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg>Draft reply</span><p>Thank you, Dana. The chef’s sushi set is a kitchen favourite, so this means a lot to all of us. We will have your usual ready next time you are in.</p></div>
+          <div class="srv-sw agx-a" style="--d:1.4"><div class="srv-btns agx-out" style="--d:3.1"><span class="srv-b">Edit</span><span class="srv-b srv-pri srv-tap" style="--d:2.5">Approve</span></div><div class="srv-done agx-a" style="--d:3.3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 12.500 3.500 3.500L17 9"/></svg>Approved by you</div></div>
+        </div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.1">Waiting for your OK</span><span class="chip-status chip-positive agx-a" style="--d:3.3">Approved by you</span><span class="chip-status chip-new agx-a" style="--d:3.8">Posting to Google</span></div>
+      </div>
+      <div class="agx-cap"><h3>You approve before it posts</h3><p>Read it, change a word if you like, then tap Approve. Nothing goes on Google until you do.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="srv-ai"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>Google</b> · what the next guest sees</span></div>
+      <div class="agx-st">
+        <div class="agx-card srv-gp">
+          <div class="agx-hero"><img src="assets/food/sushi-set.jpg" alt=""><div><b>Wicked Sushi</b><small>Google profile</small></div></div>
+          <div class="srv-gtabs"><span>Overview</span><span class="on">Reviews</span><span>Menu</span></div>
+          <div class="srv-gb"><div class="srv-who"><span class="srv-av ">DR</span><div><b>Dana R.</b><small><span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span> Today</small></div></div><p>Best chef’s sushi set we have had in a long time. Generous portions.</p>
+            <div class="srv-own agx-a" style="--d:1.2"><b>Response from the owner</b><p>Thank you, Dana. The chef’s sushi set is a kitchen favourite, so this means a lot to all of us. We will have your usual ready next time you are in.</p></div></div>
+        </div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:1.2">No reply yet</span><span class="chip-status chip-positive agx-a" style="--d:1.6">Reply live on your profile</span></div>
+      </div>
+      <div class="agx-cap"><h3>Every guest sees you answered</h3><p>The reply sits under the review on your Google profile, where the next guest deciding where to eat will read it.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="reviews" style="padding-top:0">
+  <div class="head"><h2>Everything Antler AI does with your reviews</h2><p class="sub">It reads all of them, so you can stop checking. Every reply waits for your OK.</p></div>
+  <div class="agb">
+    <article class="agb-c sgbp-w6 agb-dk rv"><div class="agb-tx"><small>You stay in control</small><h3>Every word is yours to change</h3></div>
+      <div class="agb-vis"><div class="srv-edit" id="srv-edit">
+        <div class="srv-who"><span class="srv-av ">SP</span><div><b>Sam P.</b><small><span class="srv-stars" role="img" aria-label="4 out of 5 stars">★★★★<i>★</i></span> Google review</small></div></div>
+        <p class="srv-txt">Great nigiri and friendly staff. Parking was a little tight.</p>
+        <label for="srv-ta"><span class="srv-tag"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg>Draft reply</span></label>
+        <textarea id="srv-ta" rows="5" readonly>Thank you, Sam. Glad the nigiri and the staff looked after you. Parking does get tight at peak hours, so thank you for bearing with it. We hope to see you again soon.</textarea>
+        <div class="srv-foot"><span class="srv-status" id="srv-status" aria-live="polite">Draft waiting for you. Nothing is posted until you approve.</span><button class="srv-b" type="button" id="srv-btn-edit">Edit</button><button class="srv-b srv-pri" type="button" id="srv-btn-ok">Approve</button></div>
+      </div><small class="srv-try">Try it: edit the draft, then approve.</small></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read every draft before it is posted</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Edit a word or rewrite the whole reply</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Antler AI replies to reviews. It never writes or removes them.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every guest stays free to review you</span></li></ul></article>
+    <article class="agb-c sgbp-w6 agb-bl rv"><div class="agb-tx"><small>What guests keep saying</small><h3>Praise and complaints, grouped</h3></div>
+      <div class="agb-vis"><div class="agx-card" id="srv-themes">
+        <div class="srv-cardh"><b>What guests mention</b></div>
+        <div class="srv-seg" role="group" aria-label="Show themes"><button type="button" aria-pressed="true" data-srv-tab="pos">Praise</button><button type="button" aria-pressed="false" data-srv-tab="neg">Complaints</button></div>
+        <div class="srv-rows" data-srv-pane="pos">
+          <div class="srv-row"><b>Chef’s sushi set</b><u>18 mentions</u><span class="srv-track"><i style="--v:100%"></i></span></div>
+          <div class="srv-row"><b>Friendly staff</b><u>14 mentions</u><span class="srv-track"><i style="--v:78%;--k:1"></i></span></div>
+          <div class="srv-row"><b>Salmon nigiri</b><u>11 mentions</u><span class="srv-track"><i style="--v:61%;--k:2"></i></span></div>
+        </div>
+        <div class="srv-rows srv-neg" data-srv-pane="neg" hidden>
+          <div class="srv-row"><b>Pickup wait on Fridays</b><u>6 mentions</u><span class="srv-track"><i style="--v:100%"></i></span></div>
+          <div class="srv-row"><b>Parking</b><u>4 mentions</u><span class="srv-track"><i style="--v:67%;--k:1"></i></span></div>
+          <div class="srv-row"><b>Noise at peak hours</b><u>2 mentions</u><span class="srv-track"><i style="--v:33%;--k:2"></i></span></div>
+        </div>
+        <div class="srv-note"><i class="sc-m sc-s15 sc-note sc-z" data-o="1.60" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -10 128 128" class="m4 antler-hover"><defs><radialGradient id="m4-g-3"><stop offset="0" class="m4-s0"/><stop offset=".55" class="m4-s1"/><stop offset="1" class="m4-s2"/></radialGradient></defs><g class="m6-mk"><circle class="m4-glow" cx="50" cy="55" r="62" fill="url(#m4-g-3)"/><g class="m4-b"><g class="m4-mk"><path class="m4-pl" d="M12.5 86H87.5A4.5 4.5 0 0 1 87.5 95H12.5A4.5 4.5 0 0 1 12.5 86Z"/><g class="m4-dm m6-dm"><path class="m4-do" d="M22 79A28 28 0 0 1 78 79Z"/><g class="m4-an"><path class="m4-st" pathLength="1" d="M50 56V44"/><path class="m4-bL" pathLength="1" d="M50 44C50 34 24 34 24 11"/><path class="m4-bR" pathLength="1" d="M50 44C 50 34 76 34 76 11"/><path class="m4-tL" pathLength="1" d="M29.6 26.4Q37 24 42 15"/><path class="m4-tR" pathLength="1" d="M70.4 26.4Q 63 24 58 15"/></g></g></g></g></g></svg></i><span id="srv-note"><b>Antler AI:</b> guests name the chef’s sushi set more than any other dish.</span></div>
+      </div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Themes pulled from all your reviews</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The dishes guests name most</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Complaints that keep coming back</span></li></ul></article>
+    <article class="agb-c sgbp-w6 rv"><div class="agb-tx"><small>Urgent ones first</small><h3>The reviews that need you, flagged</h3></div>
+      <div class="agb-vis"><div class="srv-q">
+        <div class="srv-qr srv-urgent"><span><span class="srv-stars" role="img" aria-label="2 out of 5 stars">★★<i>★★★</i></span><span class="srv-badge srv-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V5M6 5h11l-2 4 2 4H6"/></svg>Needs your eye</span></span><b>“Waited 40 minutes for a pickup order”</b></div>
+        <div class="srv-qr"><span><span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="srv-badge">Draft ready</span></span><b>“Best chef’s sushi set in a long time”</b></div>
+        <div class="srv-qr"><span><span class="srv-stars" role="img" aria-label="4 out of 5 stars">★★★★<i>★</i></span><span class="srv-badge">Draft ready</span></span><b>“Great nigiri, parking was a little tight”</b></div>
+      </div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A low rating or a serious complaint is marked so you see it first</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A careful reply is still drafted, for you to read closely</span></li></ul></article>
+    <article class="agb-c sgbp-w6 rv"><div class="agb-tx"><small>Feeds Business Insights</small><h3>Reviews turn into things to fix</h3></div>
+      <div class="agb-vis"><ul class="srv-fixes">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg><div><b>Friday pickup waits keep coming up</b><small>Worth a look at Friday evening prep</small></div></li>
+        <li><img src="assets/food/sushi-set.jpg" alt=""><div><b>Guests keep naming the chef’s sushi set</b><small>Give it the top spot on your menu page</small></div></li>
+      </ul><a class="srv-more" href="service-business-insights.html">See Business Insights</a></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>What guests mention goes into your Business Insights, next to your orders and menu data</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Feedback becomes a short list of what to do next</span></li></ul></article>
   </div>
 </section>
 
@@ -394,6 +574,8 @@ a:hover>.sgbp-lnk::after,a.sgbp-lnk:hover::after{transform:translateX(4px)}
   <div class="faq">
     <details open><summary>Do I keep ownership of my Google profile?</summary><p>Yes. The profile stays yours. Antler works on it with the access you give, and you can take that access away at any time.</p></details>
     <details><summary>Does Antler AI change my listing without asking?</summary><p>You see everything Antler AI does and approve what goes out. Review replies and updates are drafted for you, not posted behind your back.</p></details>
+    <details><summary>Will the replies sound like my restaurant?</summary><p>That is the aim. Each draft is written around what the guest said, including the dishes they mention, in the tone your restaurant uses. If a draft is not quite right, change it before it is posted.</p></details>
+    <details><summary>What happens when someone leaves a bad review?</summary><p>Antler AI flags it so you see it first, and drafts a calm, careful reply for you to read closely. You decide what goes out. Antler does not hide, filter or remove reviews.</p></details>
     <details><summary>Will this put me at the top of Google?</summary><p>Nobody can promise a ranking, and we do not. What Antler AI does is keep your listing accurate and complete, so guests who find you see the right hours, menu and photos, and a way to order.</p></details>
     
     
@@ -462,7 +644,42 @@ a:hover>.sgbp-lnk::after,a.sgbp-lnk:hover::after{transform:translateX(4px)}
   [v,t,a].forEach(function(e){e.addEventListener('input',run)});run();
 })();
 </script>
-<script src="assets/site.js?v=1213r14b"></script>
+<script>
+// Reviews: themes toggle and the approve/edit sample. Nothing is sent anywhere.
+(function(){
+  var box=document.getElementById('srv-themes');
+  if(box){
+    var note=document.getElementById('srv-note'),notes={
+      pos:'<b>Antler AI:</b> guests name the chef’s sushi set more than any other dish.',
+      neg:'<b>Antler AI:</b> most complaints are about Friday pickup waits, not the food.'};
+    box.querySelectorAll('[data-srv-tab]').forEach(function(b){b.addEventListener('click',function(){
+      var k=b.getAttribute('data-srv-tab');
+      box.querySelectorAll('[data-srv-tab]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      box.querySelectorAll('[data-srv-pane]').forEach(function(p){p.hidden=p.getAttribute('data-srv-pane')!==k});
+      note.innerHTML=notes[k];
+    })});
+  }
+
+  var ed=document.getElementById('srv-edit');
+  if(ed){
+    var ta=document.getElementById('srv-ta'),st=document.getElementById('srv-status'),be=document.getElementById('srv-btn-edit'),bo=document.getElementById('srv-btn-ok'),orig=ta.value;
+    var idle='Draft waiting for you. Nothing is posted until you approve.';
+    var fit=function(){ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px'};
+    fit();ta.addEventListener('input',fit);addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    be.addEventListener('click',function(){
+      if(ed.classList.contains('srv-approved')){
+        ed.classList.remove('srv-approved');ta.value=orig;fit();ta.readOnly=true;be.textContent='Edit';bo.textContent='Approve';st.textContent=idle;return;
+      }
+      ed.classList.add('srv-editing');ta.readOnly=false;ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);st.textContent='Editing. Change anything you like.';
+    });
+    bo.addEventListener('click',function(){
+      ed.classList.remove('srv-editing');ed.classList.add('srv-approved');ta.readOnly=true;be.textContent='Undo';bo.textContent='Approved';
+      st.textContent='Approved by you.';
+    });
+  }
+})();
+</script>
+<script src="assets/site.js?v=1213r15"></script>
 <script src="assets/line.js?v=1213r10"></script>
 </body>
 </html>

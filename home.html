@@ -237,7 +237,7 @@ const r=document.getElementById('sales'), f=n=>'$'+Math.round(n).toLocaleString(
 function calc(){const v=+r.value;document.getElementById('o-sales').textContent=f(v);document.getElementById('o-month').textContent=f(v*.3);document.getElementById('o-year').textContent=f(v*.3*12);r.style.setProperty('--p',((v-r.min)/(r.max-r.min)*100)+'%')}
 r.addEventListener('input',calc);calc();
 </script>
-<script src="assets/site.js?v=1213r14b"></script>
+<script src="assets/site.js?v=1213r15"></script>
 <script src="assets/line.js?v=1213r10"></script>
 <script>/* feature and owner cards build as they come into view (also when swiped sideways on a phone) */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
