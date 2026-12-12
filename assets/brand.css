@@ -440,3 +440,25 @@ body .lg-eyebrow{color:#2456D6}
   .bz-sc .bz-srr .bz-chip{flex:none;margin-left:0}
   .bz-sc .bz-srr b{font-size:15px}
 }
+
+/* ---- phone round 3, 12 Dec: flat hero, collapsible footer groups, one card per agent, flat newsletter ---- */
+@media(max-width:640px){
+  body[data-page=home] .hero::before{display:none}
+  /* footer groups open on tap */
+  .foot{gap:0}
+  .foot>div:first-child{padding-bottom:20px}
+  .foot>div.fg{border-top:1px solid var(--line)}
+  .foot>div.fg:last-child{border-bottom:1px solid var(--line)}
+  .foot>div.fg>b{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .foot>div.fg>b::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .25s var(--ease)}
+  .foot>div.fg.open>b::after{transform:rotate(45deg)}
+  .foot>div.fg>a{display:none}
+  .foot>div.fg.open>a{display:flex}
+  .foot>div.fg.open{padding-bottom:8px}
+  /* one large card per agent */
+  .bz-sc .bz-c:nth-child(n+2),.bz-sc[data-g=builder] .bz-c:nth-child(3){display:none}
+  /* newsletter field sits flat */
+  .news .ask,.news .ask:focus-within{box-shadow:0 0 0 1px var(--line)}
+  .news .ask .btn{box-shadow:none}
+}
+@media(max-width:640px){.bz-sc[data-g=marketer] .bz-c:nth-child(2){display:block}}

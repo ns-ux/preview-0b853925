@@ -22,6 +22,11 @@ const FOOT_HTML=`
   <div><b>Contact</b><a href="tel:+16506293578">(650) 629-3578</a><a href="mailto:restaurants@tryantler.com">restaurants@tryantler.com</a></div>
 `;
 (function(){const n=document.querySelector('.nav.wrap');if(n)n.innerHTML=NAV_HTML;const f=document.querySelector('footer.wrap.foot');if(f)f.innerHTML=FOOT_HTML;
+/* phone: Services, Company and Contact open on tap (styled in brand.css, phones only) */
+if(f)[].slice.call(f.children,1).forEach(function(g){var b=g.querySelector('b');if(!b)return;g.classList.add('fg');b.setAttribute('role','button');b.setAttribute('tabindex','0');b.setAttribute('aria-expanded','false');
+function t(){if(!matchMedia('(max-width:640px)').matches)return;var o=g.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',t);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+
 const here=(location.pathname.split('/').pop()||'home.html');document.querySelectorAll('.nav a[href]').forEach(a=>{if(a.getAttribute('href')===here)a.setAttribute('aria-current','page')});})();
 /* shared by every page: nav, menus, scroll reveals, restaurant-name sync */
 (function(){
