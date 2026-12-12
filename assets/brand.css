@@ -636,3 +636,31 @@ body .lg-eyebrow{color:#2456D6}
 .agm-i:hover .agm-ic{transform:translateY(-2px)}
 .mnav .mi .ic.agm-ic2{background:var(--blue-50,#E9F0FF);color:var(--blue,#2F6BFF)}
 .hero .ln-by{padding:4px 9px}
+/* ---- round 7b, 13 Dec: a colour per agent (cards, tabs, dots). Blue from the kit, teal and plum from the kit's status families, one violet. ---- */
+.aw [data-k=analyst],.aw[data-k=analyst] .aw-dots{--ag-deep:#173B9F;--ag-mid:#2F6BFF;--ag-glow:#7EA2FF;--ag-ink:#2456D6;--ag-tint:#E9F0FF}
+.aw [data-k=builder],.aw[data-k=builder] .aw-dots{--ag-deep:#0B4A3E;--ag-mid:#157A52;--ag-glow:#8FD3DE;--ag-ink:#157A52;--ag-tint:#DDF4EA}
+.aw [data-k=marketer],.aw[data-k=marketer] .aw-dots{--ag-deep:#3A2233;--ag-mid:#8A3D6B;--ag-glow:#E3AFCB;--ag-ink:#8A3D6B;--ag-tint:#F6E6EF}
+.aw [data-k=receptionist],.aw[data-k=receptionist] .aw-dots{--ag-deep:#2E2A7A;--ag-mid:#5B4BDB;--ag-glow:#B3A8FF;--ag-ink:#4B3FC7;--ag-tint:#ECE9FF}
+.aw .aw-card{background:var(--ag-deep);background:linear-gradient(180deg,var(--ag-deep),color-mix(in srgb,var(--ag-deep) 76%,var(--ag-mid)))}
+.aw .aw-card::before{background:radial-gradient(46% 42% at var(--ax) var(--ay),color-mix(in srgb,var(--ag-glow) 30%,transparent),transparent 72%),radial-gradient(105% 88% at var(--mx) var(--my),color-mix(in srgb,var(--ag-mid) 55%,transparent),transparent 62%)}
+.aw .aw-lb,.aw .aw-tx a,.aw .aw-cap{color:var(--ag-tint)}
+.aw .aw-tx a:hover{color:#fff}
+.aw .aw-nm svg{color:var(--ag-tint)}
+.aw .aw-sg b{background:var(--ag-glow)}
+.aw .aw-cm{background:linear-gradient(to top,#fff 0,var(--ag-glow) 40%,transparent);filter:drop-shadow(0 0 5px var(--ag-glow)) drop-shadow(0 0 2px #fff)}
+.aw .aw-ic::before{background:var(--ag-mid)}
+.aw .aw-chip{box-shadow:0 1px 2px rgba(3,6,20,.32),0 14px 34px rgba(3,6,20,.26)}
+.aw .aw-chip::after{box-shadow:0 0 0 2px var(--ag-glow)}
+.aw .aw-chip::before{box-shadow:0 0 0 3px color-mix(in srgb,var(--ag-glow) 45%,transparent),0 0 26px 5px color-mix(in srgb,var(--ag-glow) 70%,transparent)}
+/* the old card sits a hair inside the new one during the sweep, so no colour shows at the rounded corners */
+.aw .aw-card.out{clip-path:inset(1.5px round 30px)}
+/* tabs: a tinted icon tile per agent, always in colour; the active name and progress line take the agent's ink */
+.aw .aw-tab,.aw .aw-tab:hover{opacity:1}
+.aw .aw-tab>span{opacity:.5;transition:opacity .25s}
+.aw .aw-tab:hover>span{opacity:.8}
+.aw .aw-tab[aria-selected=true]>span{opacity:1;color:var(--ag-ink)}
+.aw .aw-ti{box-sizing:border-box;width:26px;height:26px;padding:4px;border-radius:8px;background:var(--ag-tint);color:var(--ag-ink)}
+.aw .aw-pg{background:var(--ag-ink)}
+.aw .aw-tab:focus-visible{outline-color:var(--ag-ink)}
+.aw .aw-dots button[aria-current]::before{background:var(--ag-ink,var(--ink))}
+.aw-rm .aw-tab>span{transition:none}
