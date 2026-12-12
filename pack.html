@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your restaurant’s pack — Antler</title>
+<meta name="description" content="Your restaurant’s Google details, a preview of your Antler site and the AI team that would run it.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="stylesheet" href="assets/site.css?v=1212n">
+<link rel="stylesheet" href="assets/kit/tokens.css">
+<link rel="stylesheet" href="assets/line.css?v=1212n">
+<link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/kit/logo/apple-touch-icon-180.png">
+<link rel="stylesheet" href="assets/brand.css?v=1212n">
+<link rel="stylesheet" href="assets/pack.css?v=1212n">
+</head>
+<body data-page="pack" class="line">
+
+<div class="nav wrap"></div>
+
+<main class="pk wrap" id="pack" aria-busy="true">
+
+  <p class="pk-demo" id="pk-demo" hidden><b>Demo pack.</b> The live Google lookup is not switched on yet, so this page shows Maira Mediterranean Grill.</p>
+
+  <section class="pk-top">
+    <div class="pk-g">
+      <span class="pk-src" id="pk-src"><img src="assets/svc-ai-search-visibility/google.svg" alt="">Your details on Google</span>
+      <h1 id="pk-name">&nbsp;</h1>
+      <p class="pk-rate" id="pk-rate" hidden><span class="pk-stars" aria-hidden="true">★</span><span></span></p>
+      <dl class="pk-facts" id="pk-facts"></dl>
+    </div>
+    <div class="pk-ph">
+      <div class="pk-photos" id="pk-photos"></div>
+      <p class="pk-attr" id="pk-attr" hidden></p>
+    </div>
+  </section>
+
+  <section class="pk-site">
+    <div class="pk-hd"><h2>Your Antler site</h2><p>What guests would see, with your name and your photos.</p></div>
+    <div class="iph"><div class="iph-s">
+      <div class="iph-url" id="pv-url"></div>
+      <div class="pv-hero" id="pv-hero"><b id="pv-name"></b><span class="pv-btn">Order direct</span></div>
+      <div class="pv-row" id="pv-rate" hidden><img src="assets/svc-ai-search-visibility/google.svg" alt="Google"><b>★</b><span></span></div>
+      <div class="pv-row" id="pv-hours" hidden><b>Today</b><span></span></div>
+      <div class="pv-thumbs" id="pv-thumbs" hidden></div>
+      <div class="pv-cart"><span>Order direct</span><span>0% commission</span></div>
+    </div></div>
+  </section>
+
+  <section class="pk-team">
+    <div class="pk-hd"><h2>Your AI team</h2><p>Four agents, each with one job at <span data-pk-name></span>.</p></div>
+    <ul class="pk-agents">
+      <li><img src="assets/kit/characters/avatars/builder-avatar-48-light.svg" alt=""><div><b>Builder</b><span>Builds your website, menu and search pages.</span></div></li>
+      <li><img src="assets/kit/characters/avatars/marketer-avatar-48-light.svg" alt=""><div><b>Marketer</b><span>Sends your emails, posts, rewards and offers.</span></div></li>
+      <li><img src="assets/kit/characters/avatars/analyst-avatar-48-light.svg" alt=""><div><b>Analyst</b><span>Audits your listing and website, and tells you what to fix first.</span></div></li>
+      <li><img src="assets/kit/characters/avatars/phone-avatar-48-light.svg" alt=""><div><b>Receptionist</b><span>Answers calls, takes orders and replies to reviews.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="pk-proof" aria-label="Why owners switch">
+    <div><b>1,000+</b><span>Trusted by 1,000+ restaurants</span></div>
+    <div><b>0%</b><span>0% commission on direct orders</span></div>
+    <div><b>30%</b><span>Delivery apps keep up to 30%</span></div>
+  </section>
+
+  <section class="pk-form" id="pk-form-sec">
+    <form class="pk-f" id="pk-form" novalidate>
+      <div class="pk-hd"><h2>Get your free AI audit</h2><p>Check your details, add your name and email, and we will reply by email.</p></div>
+      <label>Restaurant name<input name="restaurant_name" id="f-rname" type="text" autocomplete="organization" required></label>
+      <label>Address<input name="address" id="f-addr" type="text" autocomplete="street-address"></label>
+      <label>Restaurant phone<input name="restaurant_phone" id="f-phone" type="tel" autocomplete="tel"></label>
+      <label>Your name<input name="contact_name" id="f-name" type="text" autocomplete="name" required></label>
+      <label>Your email<input name="contact_email" id="f-email" type="email" autocomplete="email" inputmode="email" required></label>
+      <p class="pk-err" id="pk-err" role="alert" hidden></p>
+      <button class="btn" type="submit">Send my free AI audit</button>
+      <p class="pk-fine">Email only. We will not text you.</p>
+    </form>
+    <div class="pk-thanks" id="pk-thanks" hidden tabindex="-1">
+      <span class="pk-tick" aria-hidden="true"></span>
+      <h2>Thank you<span id="t-name"></span>.</h2>
+      <p>We have your details for <b id="t-rest"></b> and will reply by email at <b id="t-email"></b>.</p>
+      <a class="btn dark" href="home.html">Back to Antler</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap foot"></footer>
+
+<script src="assets/site.js?v=1212n"></script>
+<script src="assets/line.js?v=1212n"></script>
+<script src="assets/places-config.js?v=1212n"></script>
+<script src="assets/places.js?v=1212n"></script>
+<script>
+/* The restaurant's pack. Shows only real Google fields; a missing field leaves its row out. */
+(function(){
+var AP=window.AntlerPlaces,CFG=window.ANTLER_CONFIG||{},q=new URLSearchParams(location.search),id=q.get('place_id')||'',typed=(q.get('name')||'').slice(0,120);
+var $=function(i){return document.getElementById(i)};
+function slug(v){return (v.toLowerCase().replace(/[^a-z0-9]+/g,'')||'yourrestaurant')+'.com'}
+function fact(dl,label,node){var dt=document.createElement('dt');dt.textContent=label;var dd=document.createElement('dd');dd.appendChild(node);dl.append(dt,dd)}
+function text(t){return document.createTextNode(t)}
+function link(href,t){var a=document.createElement('a');a.href=href;a.textContent=t;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener nofollow'}return a}
+var place=null;
+function show(p){place=p;
+  $('pk-demo').hidden=!p.demo;
+  $('pk-src').hidden=!!p.demo;
+  $('pk-name').textContent=p.name;document.title=p.name+' — your Antler pack';
+  document.querySelectorAll('[data-pk-name]').forEach(function(n){n.textContent=p.name});
+  var rt=AP.ratingText(p);$('pk-rate').hidden=!rt;$('pk-rate').lastElementChild.textContent=rt;
+  var dl=$('pk-facts');dl.innerHTML='';
+  if(p.address)fact(dl,'Address',text(p.address));
+  if(p.phone)fact(dl,'Phone',link('tel:'+p.phone.replace(/[^+\d]/g,''),p.phone));
+  if(p.website){var host=p.website;try{host=new URL(p.website).hostname.replace(/^www\./,'')}catch(e){}fact(dl,'Website',link(p.website,host))}
+  if(p.hours&&p.hours.length){var d=document.createElement('details'),s=document.createElement('summary');s.textContent=AP.today(p.hours)?'Today · '+AP.today(p.hours):'Opening hours';d.appendChild(s);
+    var ul=document.createElement('ul');p.hours.forEach(function(h){var li=document.createElement('li');li.textContent=h;ul.appendChild(li)});d.appendChild(ul);fact(dl,'Hours',d)}
+  dl.hidden=!dl.children.length;
+  var ph=$('pk-photos');ph.innerHTML='';ph.dataset.n=p.photos.length;
+  p.photos.forEach(function(x){var im=document.createElement('img');im.src=x.src;im.alt='';im.loading='lazy';ph.appendChild(im)});
+  ph.parentNode.hidden=!p.photos.length;
+  var at=$('pk-attr'),names=[];p.photos.forEach(function(x){(x.attr||[]).forEach(function(a){if(a.name)names.push(a)})});
+  at.innerHTML='';at.hidden=!names.length;
+  if(names.length){at.appendChild(text('Photos on Google by '));names.forEach(function(a,i){if(i)at.appendChild(text(', '));at.appendChild(a.uri?link(a.uri,a.name):text(a.name))})}
+  /* site preview */
+  $('pv-url').textContent=slug(p.name);$('pv-name').textContent=p.name;
+  var hero=$('pv-hero');if(p.photos[0])hero.style.backgroundImage='linear-gradient(180deg,rgba(13,19,38,.15),rgba(13,19,38,.72)),url("'+p.photos[0].src.replace(/"/g,'%22')+'")';else hero.classList.add('plain');
+  $('pv-rate').hidden=!rt;$('pv-rate').lastElementChild.textContent=rt;
+  var th=AP.today(p.hours);$('pv-hours').hidden=!th;$('pv-hours').lastElementChild.textContent=th;
+  var tw=$('pv-thumbs');tw.innerHTML='';p.photos.slice(1,3).forEach(function(x){var im=document.createElement('img');im.src=x.src;im.alt='';tw.appendChild(im)});tw.hidden=p.photos.length<2;
+  /* form, filled from Google and editable. In the demo the name is whatever the owner typed, never Maira's details. */
+  $('f-rname').value=p.demo?typed:p.name;$('f-addr').value=p.demo?'':p.address;$('f-phone').value=p.demo?'':p.phone;
+  $('pack').setAttribute('aria-busy','false');document.body.classList.add('pk-ready');
+}
+function demo(){show(AP.demo)}
+var cached=id?AP.load(id):null;
+if(cached)show(cached);
+else if(id&&AP.enabled())AP.details(id).then(function(p){AP.save(p);show(p)}).catch(function(e){console.warn('[Antler pack] Google lookup failed, showing the demo',e);demo()});
+else demo();
+
+/* form: not wired to send anywhere yet. It validates, shows the thank-you state and logs the payload. */
+var form=$('pk-form'),err=$('pk-err');
+form.addEventListener('submit',function(e){e.preventDefault();
+  var v=function(i){return $(i).value.trim()},miss=[];
+  if(!v('f-rname'))miss.push('your restaurant’s name');if(!v('f-name'))miss.push('your name');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-email')))miss.push('a valid email');
+  if(miss.length){err.textContent='Please add '+miss.join(', ').replace(/, ([^,]*)$/,' and $1')+'.';err.hidden=false;
+    $(!v('f-rname')?'f-rname':!v('f-name')?'f-name':'f-email').focus();return}
+  err.hidden=true;
+  var payload={source:'pack',place_id:place&&!place.demo?place.id:null,demo:!!(place&&place.demo),restaurant_name:v('f-rname'),address:v('f-addr'),
+    restaurant_phone:v('f-phone'),contact_name:v('f-name'),contact_email:v('f-email'),consent:{email:true,sms:false},page:location.href,submitted_at:new Date().toISOString()};
+  console.log('[Antler pack] lead payload (not sent anywhere yet)',payload);
+  /* LATER: when ANTLER_CONFIG.leadEndpoint is set in assets/places-config.js, POST the payload here:
+     fetch(CFG.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}) */
+  $('t-name').textContent=', '+payload.contact_name.split(/\s+/)[0];$('t-rest').textContent=payload.restaurant_name;$('t-email').textContent=payload.contact_email;
+  form.hidden=true;var t=$('pk-thanks');t.hidden=false;t.focus();t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+})();
+</script>
+</body>
+</html>

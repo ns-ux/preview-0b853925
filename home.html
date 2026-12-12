@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#F6F4F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1212m">
+<link rel="stylesheet" href="assets/site.css?v=1212n">
 <link rel="stylesheet" href="assets/kit/tokens.css">
-<link rel="stylesheet" href="assets/line.css?v=1212m">
-<link rel="stylesheet" href="assets/agents.css?v=1212m">
-<link rel="stylesheet" href="assets/biz.css?v=1212m">
+<link rel="stylesheet" href="assets/line.css?v=1212n">
+<link rel="stylesheet" href="assets/agents.css?v=1212n">
+<link rel="stylesheet" href="assets/biz.css?v=1212n">
 <link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/kit/logo/apple-touch-icon-180.png">
-<link rel="stylesheet" href="assets/brand.css?v=1212m">
+<link rel="stylesheet" href="assets/brand.css?v=1212n">
 </head>
 <body data-page="home" class="line">
 
@@ -39,12 +39,13 @@
     <div class="hl">
       <div class="trust"><span class="av"><img src="assets/food/kabob-plate.jpg" alt=""><img src="assets/food/shawarma.jpg" alt=""><img src="assets/food/falafel.jpg" alt=""></span><span>Trusted by <b>1,000+ restaurants</b></span></div>
       <h1>The <em>AI</em> that grows<br>your restaurant.</h1>
-      <p class="sub">Four AI agents build your website, run your marketing, answer your phone and find what is costing you orders. Type your restaurant’s name and watch it work.</p>
+      <p class="sub">Type your restaurant’s name. Watch your AI team get to work.</p>
       <form class="ask" id="run" onsubmit="return false">
         <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>
         <label class="sr" for="name">Your restaurant’s name</label>
-        <input id="name" type="text" placeholder="Your restaurant’s name" autocomplete="organization">
+        <input id="name" type="text" placeholder="Your restaurant’s name" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pl-list">
         <button class="btn" type="submit">Run my free AI audit</button>
+        <ul class="pl-list" id="pl-list" role="listbox" hidden></ul>
       </form>
       <p class="fine"><b>Free AI audit</b> plus <b>a working demo of your new site</b>, before you pay anything.</p>
     </div>
@@ -69,6 +70,9 @@
               <div class="pb chips" data-s="2"><span>Popular</span><span>Kabobs</span><span>Shawarma</span></div>
               <div class="pb item" data-s="2"><img src="assets/food/kabob-plate.jpg" alt=""><div><b>Mixed grill kabob plate</b><span>Pickup or delivery</span></div><u>+</u></div>
               <div class="pb item" data-s="2"><img src="assets/food/shawarma.jpg" alt=""><div><b>Chicken shawarma plate</b><span>Pickup or delivery</span></div><u>+</u></div>
+              <div class="pb gfact" data-s="0" id="g-rate" hidden><img src="assets/svc-ai-search-visibility/google.svg" alt="Google"><b>★</b><span></span></div>
+              <div class="pb gfact" data-s="1" id="g-hours" hidden><b>Today</b><span></span></div>
+              <div class="pb gthumbs" data-s="2" id="g-thumbs" hidden></div>
               <div class="pb cartbar" data-s="3"><span>Order direct</span><span>0% commission</span></div>
               <div class="scan" aria-hidden="true"></div>
             </div>
@@ -173,6 +177,8 @@
 </footer>
 
 
+<script src="assets/places-config.js?v=1212n"></script>
+<script src="assets/places.js?v=1212n"></script>
 <script>
 // Antler AI sample run
 const aiBox=document.querySelector('.ai'),steps=[...document.querySelectorAll('.run li')],site=document.querySelector('.site2'),urlEl=document.querySelector('[data-url]');let runId=0;
@@ -182,12 +188,49 @@ async function runAI(fast){const id=++runId;aiBox.classList.remove('done');steps
   if(fast){steps.forEach((l,i)=>{l.classList.add('ok');reveal(i)});aiBox.classList.add('done');return}
   site.classList.add('working');await wait(500);
   for(let i=0;i<steps.length;i++){if(id!==runId)return;steps[i].classList.add('go');await wait(i===3?1500:1050);if(id!==runId)return;steps[i].classList.remove('go');steps[i].classList.add('ok');reveal(i)}
-  site.classList.remove('working');aiBox.classList.add('done')}
+  site.classList.remove('working');aiBox.classList.add('done');return true}
 function slug(v){return (v.toLowerCase().replace(/[^a-z0-9]+/g,'')||'mairamediterraneangrill')+'.com'}
 document.getElementById('name').addEventListener('input',e=>{urlEl.textContent=slug(e.target.value.trim())});
-document.getElementById('run').addEventListener('submit',()=>runAI());
 document.querySelector('.replay').addEventListener('click',()=>runAI());
 runAI(matchMedia('(prefers-reduced-motion:reduce)').matches);
+// restaurant lookup: Google Places when a key is set (assets/places-config.js), otherwise the Maira demo
+(function(){const AP=window.AntlerPlaces,form=document.getElementById('run'),inp=document.getElementById('name'),list=document.getElementById('pl-list');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,food=document.querySelector('.site2 .sfood'),foodSrc=food.getAttribute('src');
+const gR=document.getElementById('g-rate'),gH=document.getElementById('g-hours'),gT=document.getElementById('g-thumbs');
+let items=[],act=-1,seq=0,timer=0,busy=false;
+let cur=AP.demo;
+/* the typed text is a search, not a name to print: keep every mock on the restaurant actually shown */
+function names(){document.querySelectorAll('[data-name]').forEach(n=>n.textContent=n.closest('.ai')?cur.name:AP.demo.name);urlEl.textContent=slug(cur.name)}
+document.querySelectorAll('#name,#name2').forEach(i=>i.addEventListener('input',()=>{names();setTimeout(names,0)}));
+function close(){list.hidden=true;list.innerHTML='';items=[];act=-1;inp.setAttribute('aria-expanded','false')}
+function mark(i){act=i;[...list.querySelectorAll('li[role=option]')].forEach((li,k)=>li.setAttribute('aria-selected',k===i?'true':'false'))}
+function render(){list.innerHTML='';if(!items.length){close();return}
+  items.forEach((it,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.setAttribute('aria-selected','false');
+    const b=document.createElement('b');b.textContent=it.main;const sm=document.createElement('small');sm.textContent=it.secondary;li.append(b,sm);
+    li.addEventListener('pointerdown',e=>{e.preventDefault();pick(i)});list.appendChild(li)});
+  const g=document.createElement('li');g.className='pl-by';g.setAttribute('aria-hidden','true');g.innerHTML='Powered by <img src="assets/svc-ai-search-visibility/google.svg" alt=""> Google';list.appendChild(g);
+  list.hidden=false;inp.setAttribute('aria-expanded','true')}
+function apply(p){cur=p;aiBox.classList.toggle('real',!p.demo);names();
+  if(p.demo){food.src=foodSrc;food.hidden=false;gR.hidden=gH.hidden=gT.hidden=true;return}
+  if(p.photos[0]){food.src=p.photos[0].src;food.hidden=false}else food.hidden=true;
+  const rt=AP.ratingText(p);gR.hidden=!rt;gR.querySelector('span').textContent=rt;
+  const th=AP.today(p.hours);gH.hidden=!th;gH.querySelector('span').textContent=th;
+  gT.innerHTML='';p.photos.slice(1,3).forEach(ph=>{const im=document.createElement('img');im.src=ph.src;im.alt='';gT.appendChild(im)});gT.hidden=p.photos.length<2}
+async function play(p,url){busy=true;form.classList.add('busy');apply(p);
+  const ok=await runAI(rm);if(ok||rm){await wait(rm?300:1300);location.href=url}busy=false;form.classList.remove('busy')}
+async function pick(i){const it=items[i];if(!it||busy)return;inp.value=it.main;close();
+  try{const p=await AP.details(it.prediction);AP.save(p);play(p,'pack.html?place_id='+encodeURIComponent(p.id))}
+  catch(e){console.warn('[Antler] Google lookup failed, showing the demo',e);demo()}}
+function demo(){const typed=inp.value.trim();play(AP.demo,'pack.html?demo=1'+(typed?'&name='+encodeURIComponent(typed):''))}
+inp.addEventListener('input',()=>{if(!AP.enabled())return;const q=inp.value.trim(),my=++seq;clearTimeout(timer);if(q.length<3){close();return}
+  timer=setTimeout(()=>{AP.suggest(q).then(r=>{if(my!==seq)return;items=r;render()}).catch(e=>{console.warn('[Antler] Google lookup is off',e);close()})},180)});
+inp.addEventListener('keydown',e=>{if(list.hidden)return;if(e.key==='ArrowDown'){e.preventDefault();mark((act+1)%items.length)}
+  else if(e.key==='ArrowUp'){e.preventDefault();mark((act-1+items.length)%items.length)}else if(e.key==='Escape')close()});
+inp.addEventListener('blur',()=>setTimeout(close,150));
+form.addEventListener('submit',()=>{if(busy)return;if(AP.enabled()&&items.length){pick(act>-1?act:0);return}
+  if(AP.enabled()&&inp.value.trim().length>=3){AP.suggest(inp.value.trim()).then(r=>{items=r;if(r.length)pick(0);else demo()}).catch(demo);return}
+  demo()});
+})();
 // acquire / convert / retain
 const tb=[...document.querySelectorAll('.tabs button')],tp=[...document.querySelectorAll('.tp')],tw=document.querySelector('.tabs');let ti=0,auto;
 function tab(i){ti=i;tw.style.setProperty('--t',i);tb.forEach((b,k)=>b.setAttribute('aria-selected',k===i));tp.forEach((p,k)=>p.classList.toggle('on',k===i))}
@@ -199,8 +242,8 @@ const r=document.getElementById('sales'), f=n=>'$'+Math.round(n).toLocaleString(
 function calc(){const v=+r.value;document.getElementById('o-sales').textContent=f(v);document.getElementById('o-month').textContent=f(v*.3);document.getElementById('o-year').textContent=f(v*.3*12);r.style.setProperty('--p',((v-r.min)/(r.max-r.min)*100)+'%')}
 r.addEventListener('input',calc);calc();
 </script>
-<script src="assets/site.js?v=1212m"></script>
-<script src="assets/line.js?v=1212m"></script>
+<script src="assets/site.js?v=1212n"></script>
+<script src="assets/line.js?v=1212n"></script>
 <script>/* bz: one agent at a time; tabs swap the scene and the feed. Transitions only, so every change is interruptible */
 (function(){var bz=document.querySelector('.bz');if(!bz)return;
 var tabs=[].slice.call(bz.querySelectorAll('.bz-tab')),scs=[].slice.call(bz.querySelectorAll('.bz-sc')),clock=bz.querySelector('.bz-bar time'),stage=bz.querySelector('.bz-stage'),cv=bz.querySelector('.bz-cv'),feed=bz.querySelector('.bz-feed'),who=bz.querySelector('.bz-feed-l b');
