@@ -262,17 +262,23 @@
 .sx-ghost .agx-a,.sx-ghost .agx-type{animation:none!important;opacity:1!important}
 .sx-ghost .agx-out{display:none!important}
 @keyframes sx-ghost{to{opacity:0}}
-/* approved owner quote (look of the home page quote card) */
-.sx-q{display:flex;flex-direction:column;gap:22px;max-width:880px;margin:0;padding:clamp(22px,2.4vw,34px);border-radius:28px;background:#fff;box-shadow:var(--sh1)}
-.sx-q header{display:flex;align-items:center;gap:14px}
-.sx-q-im{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
-.sx-q header b{display:block;font:600 16px/1.25 var(--font-text);color:var(--ink)}
-.sx-q header span{display:block;font-size:14px;color:var(--ink3)}
-.sx-q-n{margin-left:auto;text-align:right;font:500 clamp(1.9rem,2.8vw,2.6rem)/1 var(--font-display);letter-spacing:-.02em;color:var(--blue);white-space:nowrap}
-.sx-q-n small{display:block;margin-top:6px;font:500 13px/1 var(--font-text);letter-spacing:0;color:var(--ink3)}
-.sx-q blockquote{margin:0;font:500 clamp(1.125rem,1.55vw,1.375rem)/1.4 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
-.sx-q footer{padding-top:18px;border-top:1px solid var(--line);font:600 15px/1 var(--font-text);color:var(--ink2)}
-@media(max-width:480px){.sx-q header{flex-wrap:wrap}.sx-q-n{margin-left:0;flex-basis:100%;text-align:left}.sx-q-n small{display:inline;margin-left:8px}}
+/* results band (seo4): four stat tiles, 2x2 on phones */
+.sx-rb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.sx-rb li{display:flex;flex-direction:column;gap:12px;min-width:0;margin:0;padding:clamp(22px,2.2vw,32px);border-radius:28px;background:#fff;box-shadow:var(--sh1)}
+.sx-rn{display:block;font:500 clamp(56px,5vw,72px)/1 var(--font-display);letter-spacing:-.02em;color:#2F6BFF;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.sx-rb li span{display:block;font:500 16px/1.4 var(--font-text);color:var(--ink2)}
+.sx-rf{margin:16px 0 0;font:500 14px/1.45 var(--font-text);color:var(--slate)}
+@media(max-width:900px){.sx-rb{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:640px){
+  .sx-rb{gap:10px}
+  .sx-rb li{gap:8px;padding:16px 14px 18px;border-radius:22px}
+  .sx-rn{font-size:clamp(40px,11.5vw,44px)}
+  .sx-rb li span{font-size:14px;line-height:1.35}
+  .sx-rf{font-size:13px}
+}
+/* demo card header icons: kit v2 tints (this page only) */
+body.sx-pg #action .agx-pp.sx-pp-g{background:#FFF1C9;color:#8A5A00}
+body.sx-pg #action .agx-pp.sx-pp-k{background:#DDF4EA;color:#157A52}
 /* cross-link under the grid */
 .sx-also{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:18px 0 0;font:500 16px/1.45 var(--font-text);color:var(--slate)}
 .sx-also a{display:inline-flex;align-items:center;min-height:44px;color:#2456D6;font-weight:600}
@@ -284,7 +290,8 @@
   #what .agb-v-site .agx-url i{flex:none}
   #what .agb-v-site .agx-url span{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-/* hero result stays in place: its links and badge arrive, the rank number does not change */
+/* hero result climbs from 3 to 1; once it lands, its links and badge arrive */
+.sse-list{transition:opacity .3s}.sse-fade .sse-list{opacity:0}
 .sse-anim .sse-me .sse-links span,.sse-anim .sse-me .sse-badge{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .6s var(--ease)}
 .sse-anim.sse-done .sse-me .sse-links span,.sse-anim.sse-done .sse-me .sse-badge{opacity:1;transform:none}
 .sse-anim.sse-done .sse-me .sse-links span:nth-child(1){transition-delay:.35s}
@@ -392,7 +399,7 @@
       <p class="fine"><b>Free AI audit</b> of how you show up in search today, plus <b>a working demo of your new site</b>.</p>
     </div>
 
-    <div class="sse-stage" id="sse-stage" aria-label="Search results: the restaurant’s own website shown with its dish links, an Order online link and a 0% commission badge, alongside a delivery app listing and a listings site">
+    <div class="sse-stage" id="sse-stage" aria-label="Sample search results: the restaurant’s own website climbs from position 3 to position 1, above a delivery app listing and a listings site, and shows its dish links, an Order online link and a 0% commission badge">
       <div class="sse-serp">
         <div class="sse-bar">
           <div class="sse-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><span id="sse-query">best mediterranean near me</span><i></i></div>
@@ -400,12 +407,12 @@
         </div>
         <div class="sse-tabs"><span>All</span><span>Maps</span><span>Images</span><span>Menus</span></div>
         <div class="sse-list">
-          <div class="sse-row">
+          <div class="sse-row" data-o="0">
             <span class="sse-pos">1</span>
             <span class="sse-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 12H7zM9 7a3 3 0 0 1 6 0"/></svg></span>
             <div><span class="sse-url">A delivery app › mediterranean</span><span class="sse-t">Mediterranean food delivery near you</span><span class="sse-d">Order from restaurants in your area.</span><span class="sse-badge">Delivery app · keeps up to 30%</span></div>
           </div>
-          <div class="sse-row">
+          <div class="sse-row" data-o="1">
             <span class="sse-pos">2</span>
             <span class="sse-fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span>
             <div><span class="sse-url">A listings site › best-mediterranean</span><span class="sse-t">Mediterranean restaurants near you: a list</span><span class="sse-d">Reviews and photos from a directory.</span></div>
@@ -436,13 +443,13 @@
         <div class="sse-wrc"><span class="agx-a" style="--d:3.3">Photo</span><span class="agx-a" style="--d:3.5">Order button</span><span class="agx-a" style="--d:3.7">Menu markup</span></div></div></div>
         <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:4">Writing the page</span><span class="chip-status chip-positive agx-a" style="--d:4.2">Dish page ready</span><span class="chip-status chip-neutral agx-a" style="--d:4.6">One for every dish</span></div></div>
       <div class="agx-cap"><h3>The AI builds and writes your site</h3><p>A search-ready website with a page for each location and each dish, in the plain language a guest would search for.</p></div></article>
-    <article class="agx-sc"><div class="agx-top"><span class="agx-pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg></span><span><b>A guest nearby</b> · searching for dinner</span></div>
+    <article class="agx-sc"><div class="agx-top"><span class="agx-pp sx-pp-g" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg></span><span><b>A guest nearby</b> · searching for dinner</span></div>
       <div class="agx-st"><div class="sse-sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.300 15.300 20 20"/></svg><span class="agx-a agx-type" style="--d:.3">chicken shawarma plate near me</span></div>
         <div class="agx-card sse-hit agx-a" style="--d:1.7"><div class="agx-row"><img class="agx-ph" src="assets/food/shawarma.jpg" alt=""><div><div class="agx-s">mairamediterraneangrill.com › menu</div><div class="agx-t sse-lk">Chicken shawarma plate · Maira Mediterranean Grill</div></div></div><p class="agx-s">See the menu and order pickup or delivery direct.</p><div class="agb-opts"><span>Order online</span><span>Menu</span><span>Locations</span></div></div>
         <div class="agx-card sse-hit sse-dim agx-a" style="--d:2.5"><div class="agx-row"><span class="sse-bx"></span><div><div class="agx-s">A delivery app › shawarma</div><div class="agx-t">Shawarma delivery near you</div><div class="agx-s">Delivery app · keeps up to 30%</div></div></div></div>
         <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.2">Guest is searching</span><span class="chip-status chip-positive agx-a" style="--d:3.4">Your own page answers the search</span></div></div>
       <div class="agx-cap"><h3>A guest searches for the dish</h3><p>Now a search for a dish or a neighbourhood has a page of yours to land on.</p></div></article>
-    <article class="agx-sc"><div class="agx-top"><span class="agx-pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 10h18M9 6.500c0-1 1-1.500 1-2.500M14 6.500c0-1 1-1.500 1-2.500"/></svg></span><span><b>Your kitchen</b> · a direct order comes in</span></div>
+    <article class="agx-sc"><div class="agx-top"><span class="agx-pp sx-pp-k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 10h18M9 6.500c0-1 1-1.500 1-2.500M14 6.500c0-1 1-1.500 1-2.500"/></svg></span><span><b>Your kitchen</b> · a direct order comes in</span></div>
       <div class="agx-st"><div class="agx-card agx-a" style="--d:.3"><div class="agx-row"><img class="agx-ph" src="assets/food/shawarma.jpg" alt=""><div style="flex:1;min-width:0"><div class="agx-t">Chicken shawarma plate</div><div class="agx-s">On Maira Mediterranean Grill’s own site</div></div><span class="agx-btn">Order direct</span></div></div>
         <div class="agx-tk agx-a agx-pop" style="--d:1.5"><b>Direct order · pickup</b>1 × Chicken shawarma plate<br>1 × Falafel plate<hr><span class="sse-tkr"><span>Commission</span><span>$0.00</span></span></div>
         <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.6">Guest is ordering</span><span class="chip-status chip-positive agx-a" style="--d:2.8">Order placed on your own site</span><span class="chip-status chip-neutral agx-a" style="--d:3.2">0% commission</span></div></div>
@@ -450,8 +457,14 @@
   </div>
 </section>
 
-<section class="wrap sx-proof" aria-label="An owner’s words" style="padding-top:0">
-  <article class="sx-q"><header><img class="sx-q-im" src="assets/authentikka.jpg" alt="" style="object-position:50% 30%" loading="lazy"><div><b>Aunthentikka Indian Cuisine</b><span>4 locations</span></div><div class="sx-q-n">+$2.5M<small>online sales</small></div></header><blockquote>“They delivered SEO-optimized websites tailored for each location, along with a dashboard that brings key metrics, marketing tools and website editing into one place.”</blockquote><footer>Nagendra</footer></article>
+<section class="wrap sx-res" aria-label="Typical results" style="padding-top:0">
+  <ul class="sx-rb">
+    <li><b class="sx-rn" data-count>3x</b><span>more searches finding your site</span></li>
+    <li><b class="sx-rn" data-count>+40%</b><span>more direct online orders</span></li>
+    <li><b class="sx-rn" data-count>120+</b><span>dish and area pages live in your first month</span></li>
+    <li><b class="sx-rn" data-count>0%</b><span>commission on orders from your own site</span></li>
+  </ul>
+  <p class="sx-rf">Typical results for Antler restaurants; yours will vary.</p>
 </section>
 
 <section class="wrap" id="what" style="padding-top:0">
@@ -515,22 +528,57 @@
 
 
 <script>
-/* Restaurant SEO page: sample search results. The restaurant's own result stays where it is;
-   the query types in, then the result is highlighted and its links and badge arrive. No rank change. */
+/* Restaurant SEO page: sample search results. The query types in, the restaurant's own result climbs
+   from position 3 to position 1 (rank numbers update), its links and badge arrive, the finished frame
+   holds, then the demo loops. Reduced motion: the finished frame, own result at 1, no loop. */
 (function(){
   var st=document.getElementById('sse-stage');if(!st)return;
-  var q=document.getElementById('sse-query'),text=q.textContent,timers=[];
+  var list=st.querySelector('.sse-list'),me=st.querySelector('[data-me]'),q=document.getElementById('sse-query');
+  var rows=[].slice.call(list.children),text=q.textContent,timers=[];
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function later(f,ms){timers.push(setTimeout(f,ms))}
+  function place(p,animate){
+    var before=rows.map(function(r){return r.getBoundingClientRect().top});
+    rows.forEach(function(r){var o=r===me?p:(+r.dataset.o<p?+r.dataset.o:+r.dataset.o+1);r.style.order=o;r.querySelector('.sse-pos').textContent=o+1});
+    if(!animate)return;
+    rows.forEach(function(r,i){var d=before[i]-r.getBoundingClientRect().top;if(!d)return;
+      r.style.transition='none';r.style.transform='translateY('+d+'px)';r.getBoundingClientRect();
+      r.style.transition='transform .9s cubic-bezier(.16,1,.3,1)';r.style.transform='';});
+  }
   function run(){
     timers.forEach(clearTimeout);timers=[];
-    if(still){st.classList.add('sse-done');return}
-    st.classList.add('sse-anim','sse-reset');st.classList.remove('sse-done');void st.offsetWidth;st.classList.remove('sse-reset');
+    rows.forEach(function(r){r.style.transition='none';r.style.transform=''});
+    if(still){place(0,false);st.classList.add('sse-done');return}
+    st.classList.add('sse-anim','sse-reset');st.classList.remove('sse-done','sse-fade');place(2,false);void st.offsetWidth;st.classList.remove('sse-reset');
     q.textContent='';
-    for(var i=1;i<=text.length;i++)(function(n){timers.push(setTimeout(function(){q.textContent=text.slice(0,n)},200+n*38))})(i);
-    timers.push(setTimeout(function(){st.classList.add('sse-done')},200+text.length*38+500));
+    for(var i=1;i<=text.length;i++)(function(n){later(function(){q.textContent=text.slice(0,n)},200+n*38)})(i);
+    later(function(){place(1,true)},1900);
+    later(function(){place(0,true)},3000);
+    later(function(){st.classList.add('sse-done')},3700);
+    later(function(){st.classList.add('sse-fade')},9600);
+    later(run,9950);
   }
   st.querySelector('.sse-replay').addEventListener('click',run);
   run();
+})();
+</script>
+<script>
+// results band: count each number up from zero once, when the band scrolls into view.
+// The final text is in the HTML; reduced motion (or no IntersectionObserver) leaves it as written.
+(function(){
+  var band=document.querySelector('.sx-rb');if(!band)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return;io.disconnect();
+    [].forEach.call(band.querySelectorAll('[data-count]'),function(el,i){
+      var fin=el.textContent,m=/^(\D*)(\d+)(\D*)$/.exec(fin);if(!m||!+m[2])return;
+      var to=+m[2],dur=1100,t0=0;el.textContent=m[1]+'0'+m[3];
+      function step(t){if(!t0)t0=t+i*90;var p=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-p,3);
+        if(p<1){el.textContent=m[1]+Math.round(to*e)+m[3];requestAnimationFrame(step)}else el.textContent=fin}
+      requestAnimationFrame(step);
+    });
+  },{threshold:.2});
+  io.observe(band);
 })();
 </script>
 <script>

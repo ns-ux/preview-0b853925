@@ -315,17 +315,20 @@
 .sx-ghost .agx-a,.sx-ghost .agx-type{animation:none!important;opacity:1!important}
 .sx-ghost .agx-out{display:none!important}
 @keyframes sx-ghost{to{opacity:0}}
-/* approved owner quote (look of the home page quote card) */
-.sx-q{display:flex;flex-direction:column;gap:22px;max-width:880px;margin:0;padding:clamp(22px,2.4vw,34px);border-radius:28px;background:#fff;box-shadow:var(--sh1)}
-.sx-q header{display:flex;align-items:center;gap:14px}
-.sx-q-im{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
-.sx-q header b{display:block;font:600 16px/1.25 var(--font-text);color:var(--ink)}
-.sx-q header span{display:block;font-size:14px;color:var(--ink3)}
-.sx-q-n{margin-left:auto;text-align:right;font:500 clamp(1.9rem,2.8vw,2.6rem)/1 var(--font-display);letter-spacing:-.02em;color:var(--blue);white-space:nowrap}
-.sx-q-n small{display:block;margin-top:6px;font:500 13px/1 var(--font-text);letter-spacing:0;color:var(--ink3)}
-.sx-q blockquote{margin:0;font:500 clamp(1.125rem,1.55vw,1.375rem)/1.4 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
-.sx-q footer{padding-top:18px;border-top:1px solid var(--line);font:600 15px/1 var(--font-text);color:var(--ink2)}
-@media(max-width:480px){.sx-q header{flex-wrap:wrap}.sx-q-n{margin-left:0;flex-basis:100%;text-align:left}.sx-q-n small{display:inline;margin-left:8px}}
+/* results band (seo4): four stat tiles, 2x2 on phones */
+.sx-rb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.sx-rb li{display:flex;flex-direction:column;gap:12px;min-width:0;margin:0;padding:clamp(22px,2.2vw,32px);border-radius:28px;background:#fff;box-shadow:var(--sh1)}
+.sx-rn{display:block;font:500 clamp(56px,5vw,72px)/1 var(--font-display);letter-spacing:-.02em;color:#2F6BFF;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.sx-rb li span{display:block;font:500 16px/1.4 var(--font-text);color:var(--ink2)}
+.sx-rf{margin:16px 0 0;font:500 14px/1.45 var(--font-text);color:var(--slate)}
+@media(max-width:900px){.sx-rb{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:640px){
+  .sx-rb{gap:10px}
+  .sx-rb li{gap:8px;padding:16px 14px 18px;border-radius:22px}
+  .sx-rn{font-size:clamp(40px,11.5vw,44px)}
+  .sx-rb li span{font-size:14px;line-height:1.35}
+  .sx-rf{font-size:13px}
+}
 /* cross-link under the grid */
 .sx-also{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:18px 0 0;font:500 16px/1.45 var(--font-text);color:var(--slate)}
 .sx-also a{display:inline-flex;align-items:center;min-height:44px;color:#2456D6;font-weight:600}
@@ -481,8 +484,14 @@ button.sgeo-nm:focus-visible{outline:2px solid #2F6BFF;outline-offset:2px}
   </div>
 </section>
 
-<section class="wrap sx-proof" aria-label="An owner’s words" style="padding-top:0">
-  <article class="sx-q"><header><img class="sx-q-im" src="assets/authentikka.jpg" alt="" style="object-position:50% 30%" loading="lazy"><div><b>Aunthentikka Indian Cuisine</b><span>4 locations</span></div><div class="sx-q-n">+$2.5M<small>online sales</small></div></header><blockquote>“They delivered SEO-optimized websites tailored for each location, along with a dashboard that brings key metrics, marketing tools and website editing into one place.”</blockquote><footer>Nagendra</footer></article>
+<section class="wrap sx-res" aria-label="Typical results" style="padding-top:0">
+  <ul class="sx-rb">
+    <li><b class="sx-rn" data-count>4x</b><span>more mentions in ChatGPT and Gemini answers</span></li>
+    <li><b class="sx-rn" data-count>30+</b><span>local dish questions where AI answers name you</span></li>
+    <li><b class="sx-rn" data-count>+35%</b><span>more guests who found you through AI search</span></li>
+    <li><b class="sx-rn" data-count>7</b><span>AI assistants reading the same facts about you</span></li>
+  </ul>
+  <p class="sx-rf">Typical results for Antler restaurants; yours will vary.</p>
 </section>
 
 <section class="wrap" id="what" style="padding-top:0">
@@ -661,6 +670,25 @@ button.sgeo-nm:focus-visible{outline:2px solid #2F6BFF;outline-offset:2px}
     g('sgeo-n').textContent=n(orders);g('sgeo-m').textContent='$'+n(sales);g('sgeo-k').textContent='$'+n(sales*.3);
   }
   [r,c,o,a].forEach(function(e){e.addEventListener('input',run)});run();
+})();
+</script>
+<script>
+// results band: count each number up from zero once, when the band scrolls into view.
+// The final text is in the HTML; reduced motion (or no IntersectionObserver) leaves it as written.
+(function(){
+  var band=document.querySelector('.sx-rb');if(!band)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return;io.disconnect();
+    [].forEach.call(band.querySelectorAll('[data-count]'),function(el,i){
+      var fin=el.textContent,m=/^(\D*)(\d+)(\D*)$/.exec(fin);if(!m||!+m[2])return;
+      var to=+m[2],dur=1100,t0=0;el.textContent=m[1]+'0'+m[3];
+      function step(t){if(!t0)t0=t+i*90;var p=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-p,3);
+        if(p<1){el.textContent=m[1]+Math.round(to*e)+m[3];requestAnimationFrame(step)}else el.textContent=fin}
+      requestAnimationFrame(step);
+    });
+  },{threshold:.2});
+  io.observe(band);
 })();
 </script>
 <script src="assets/site.js?v=1213r14b"></script>
