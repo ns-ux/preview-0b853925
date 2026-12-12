@@ -501,3 +501,11 @@ body .lg-eyebrow{color:#2456D6}
   .site2 .gfact{font-size:14px}
   body[data-page=home] .hero .sub{font-size:18px;line-height:1.4;color:var(--ink2)}
 }
+
+/* ---- round 5, 13 Dec: rotating verb in the home headline ---- */
+.hero h1 .rot{display:inline-grid;vertical-align:bottom;overflow:hidden;padding:.12em .1em .2em 0;margin:-.12em -.1em -.2em 0;text-align:left}
+.hero h1 .rot em{grid-area:1/1;white-space:nowrap;transform:translateY(125%);transition:transform .4s cubic-bezier(.3,.7,.2,1)}
+.hero h1 .rot em.on{transform:none}
+.hero h1 .rot em.out{transform:translateY(-125%)}
+.hero h1 .rot em.rst{transition:none}
+@media(max-width:640px){body.line[data-page=home] .hero h1{font-size:10.2vw!important}}

@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#F6F4F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1212n">
+<link rel="stylesheet" href="assets/site.css?v=1212p">
 <link rel="stylesheet" href="assets/kit/tokens.css">
-<link rel="stylesheet" href="assets/line.css?v=1212n">
-<link rel="stylesheet" href="assets/agents.css?v=1212n">
-<link rel="stylesheet" href="assets/biz.css?v=1212n">
+<link rel="stylesheet" href="assets/line.css?v=1212p">
+<link rel="stylesheet" href="assets/agents.css?v=1212p">
+<link rel="stylesheet" href="assets/biz.css?v=1212p">
 <link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/kit/logo/apple-touch-icon-180.png">
-<link rel="stylesheet" href="assets/brand.css?v=1212n">
+<link rel="stylesheet" href="assets/brand.css?v=1212p">
 </head>
 <body data-page="home" class="line">
 
@@ -38,7 +38,7 @@
   <div class="hgrid">
     <div class="hl">
       <div class="trust"><span class="av"><img src="assets/food/kabob-plate.jpg" alt=""><img src="assets/food/shawarma.jpg" alt=""><img src="assets/food/falafel.jpg" alt=""></span><span>Trusted by <b>1,000+ restaurants</b></span></div>
-      <h1>The <em>AI</em> that grows<br>your restaurant.</h1>
+      <h1><span class="sr">The AI that grows your restaurant.</span><span class="h1v" aria-hidden="true">The AI that <span class="rot" id="rot"><em class="on">grows</em></span><br>your restaurant.</span></h1>
       <p class="sub">Type your restaurant’s name. Watch your AI team get to work.</p>
       <form class="ask" id="run" onsubmit="return false">
         <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>
@@ -177,8 +177,8 @@
 </footer>
 
 
-<script src="assets/places-config.js?v=1212n"></script>
-<script src="assets/places.js?v=1212n"></script>
+<script src="assets/places-config.js?v=1212p"></script>
+<script src="assets/places.js?v=1212p"></script>
 <script>
 // Antler AI sample run
 const aiBox=document.querySelector('.ai'),steps=[...document.querySelectorAll('.run li')],site=document.querySelector('.site2'),urlEl=document.querySelector('[data-url]');let runId=0;
@@ -242,8 +242,8 @@ const r=document.getElementById('sales'), f=n=>'$'+Math.round(n).toLocaleString(
 function calc(){const v=+r.value;document.getElementById('o-sales').textContent=f(v);document.getElementById('o-month').textContent=f(v*.3);document.getElementById('o-year').textContent=f(v*.3*12);r.style.setProperty('--p',((v-r.min)/(r.max-r.min)*100)+'%')}
 r.addEventListener('input',calc);calc();
 </script>
-<script src="assets/site.js?v=1212n"></script>
-<script src="assets/line.js?v=1212n"></script>
+<script src="assets/site.js?v=1212p"></script>
+<script src="assets/line.js?v=1212p"></script>
 <script>/* bz: one agent at a time; tabs swap the scene and the feed. Transitions only, so every change is interruptible */
 (function(){var bz=document.querySelector('.bz');if(!bz)return;
 var tabs=[].slice.call(bz.querySelectorAll('.bz-tab')),scs=[].slice.call(bz.querySelectorAll('.bz-sc')),clock=bz.querySelector('.bz-bar time'),stage=bz.querySelector('.bz-stage'),cv=bz.querySelector('.bz-cv'),feed=bz.querySelector('.bz-feed'),who=bz.querySelector('.bz-feed-l b');
@@ -285,5 +285,12 @@ for(var i=0;i<n;i++){var x=Math.abs(row.children[i].getBoundingClientRect().left
 if(row.scrollLeft+row.clientWidth>=row.scrollWidth-2)best=n-1;
 for(i=0;i<n;i++)ds[i].classList.toggle('on',i===best)}
 row.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(up)},{passive:true});up()})})();</script>
+<script>/* hero headline: the verb rotates grows, markets, fills. Screen readers and search engines get the one stable sentence. */
+(function(){var r=document.getElementById('rot');if(!r||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+['markets','fills'].forEach(function(w){var e=document.createElement('em');e.textContent=w;r.appendChild(e)});
+var ws=r.children,i=0;
+function next(){if(document.hidden)return;var o=ws[i];i=(i+1)%ws.length;var n=ws[i];o.classList.remove('on');o.classList.add('out');n.classList.add('on');
+  setTimeout(function(){o.classList.add('rst');o.classList.remove('out');void o.offsetWidth;o.classList.remove('rst')},450)}
+setInterval(next,2600)})();</script>
 </body>
 </html>
