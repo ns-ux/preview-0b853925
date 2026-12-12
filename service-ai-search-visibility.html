@@ -362,6 +362,26 @@ button.sgeo-nm:focus-visible{outline:2px solid #2F6BFF;outline-offset:2px}
   #what .agb-v-site .agb-fl2{left:0;bottom:4px}
   #what .sgeo-kvs{padding:10px 10px 12px}
 }
+
+/* ---- phone fit round: 320 to 430 wide, page-only ---- */
+@media(max-width:900px){
+  /* scene cards: the stage grows with its content, nothing is cut by a fixed height */
+  #action .agx-st{height:auto;min-height:400px}
+  #action .agx-st>.agx-card,#action .agx-st>.agx-bub{flex:none}
+  #action .agx-row{flex-wrap:wrap}
+  #action .agx-row>div{flex:1 1 140px!important;min-width:0}
+  #action .agx-row .agx-s,#action .agx-row .agx-t{overflow-wrap:anywhere}
+  #action .sgeo-anb{flex-wrap:wrap}
+  #action .agx-foot .chip-status{max-width:100%;white-space:normal;line-height:1.2}
+}
+@media(max-width:640px){
+  /* swipe rows move sideways only: cards are not offset before they reveal, so the row cannot creep up and cut a card's top padding */
+  #what .agb{overflow-y:hidden}
+  .js #what .agb>.rv{transform:none}
+  #what .agb-c>*{min-width:0}
+  #what .agb-sync>span:first-child{min-width:0}
+}
+@media(max-width:400px){#action .agx-st{padding-inline:12px}}
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=1213r14b">
 </head>

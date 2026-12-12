@@ -304,6 +304,59 @@
   #what .sse-xflow{gap:14px 22px}
   #what .sse-xflow .agx-card{padding:12px}
 }
+
+/* ---- phone fit round: 320 to 430 wide, page-only ---- */
+/* hero: the one-line search query no longer sets the column's minimum width (page was 357px wide at 320) */
+.sse-hero .hgrid>*{min-width:0}
+@media(max-width:400px){
+  .sse-hero .sse-stage{padding-inline:8px}
+  .sse-hero .sse-bar{padding-inline:10px;gap:8px}
+  .sse-hero .sse-box{padding:0 10px;gap:6px;font-size:13px}
+}
+@media(max-width:350px){
+  .sse-hero .sse-bar{flex-wrap:wrap;justify-content:flex-end}
+  .sse-hero .sse-box{flex:1 1 100%}
+}
+@media(max-width:900px){
+  /* scene cards: the stage grows with its content, nothing is cut by a fixed height */
+  #action .agx-st{height:auto;min-height:400px}
+  #action .agx-url{min-width:0}
+  #action .agx-url i{flex:none}
+  #action .agx-url span{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #action .sse-wr p{white-space:normal}
+  #action .sse-sq{flex:none;white-space:normal;line-height:1.25;border-radius:22px}
+  #action .sse-sq span{min-width:0}
+  #action .agx-st>.agx-card,#action .agx-st>.sse-sq{flex:none}
+  #action .agx-row{flex-wrap:wrap}
+  #action .agx-row>div{flex:1 1 140px!important;min-width:0}
+  #action .agx-row .agx-s,#action .agx-row .agx-t{overflow-wrap:anywhere}
+  #action .agx-foot .chip-status{max-width:100%;white-space:normal;line-height:1.2}
+}
+@media(max-width:640px){
+  /* swipe rows move sideways only: cards are not offset before they reveal, so the row cannot creep up and cut a card's top padding */
+  #what .agb{overflow-y:hidden}
+  .js #what .agb>.rv{transform:none}
+  #what .agb-c>*{min-width:0}
+  #what .sse-xflow .agx-card{min-width:0}
+  #what .sse-xflow .agx-card>*{min-width:0;max-width:100%}
+  #what .sse-xflow .chip-status{white-space:normal;line-height:1.2}
+}
+@media(max-width:400px){
+  #action .agx-st{padding-inline:12px}
+  #action .sse-sq{font-size:13.5px;padding-inline:12px}
+  #action .sse-wr p{font-size:13.5px}
+  #what .sse-xcode{padding:12px;font-size:12px}
+}
+@media(max-width:350px){#what .sse-xcode{font-size:11px}}
+/* Upkeep: one column of four steps with down arrows on narrow phones */
+@media(max-width:419px){
+  #what .sse-xflow{grid-template-columns:minmax(0,1fr);gap:26px}
+  #what .sse-xflow .agx-card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:start;justify-items:start}
+  #what .sse-xflow .agx-card>.agx-ph,#what .sse-xflow .agx-card>.sse-fi{grid-column:1;grid-row:1/span 3;margin-bottom:0}
+  #what .sse-xflow .agx-card>:not(.agx-ph):not(.sse-fi){grid-column:2}
+  #what .sse-xflow .agx-card>.chip-status{margin-top:6px}
+  #what .sse-xflow .agx-card+.agx-card::before{display:block;left:30px;top:-18px;transform:rotate(135deg)}
+}
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=1213r14b">
 </head>
