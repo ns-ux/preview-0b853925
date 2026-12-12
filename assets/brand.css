@@ -190,3 +190,66 @@ body .lg-eyebrow{color:#2456D6}
 .hm-lg{display:flex;gap:6px}
 .hm-aih .hm-lg img{width:30px;height:30px;padding:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);object-fit:contain}
 @media(max-width:420px){.hm-aih>span:last-child{display:none}}
+
+/* ---- phone pass, 12 Dec: button always in reach, shorter sections, swipe rows, larger mock text ---- */
+@media(max-width:980px){
+  .nav .r{gap:10px}
+  .nav .r .btn{display:inline-flex;height:40px;padding:0 15px;font-size:14px;white-space:nowrap}
+}
+@media(max-width:640px){
+  /* hero panel: one screen */
+  .hero .con-b .run li small{display:none}
+  .hero .con-f{display:none}
+  .hero .con-b{gap:8px;padding-bottom:10px}
+  .hero .run li b{font-size:15.5px}
+  /* agents band: names as a row, two cards per agent */
+  .bz-sub{font-size:16px}
+  .bz-tabs{flex-direction:row;gap:6px;border-top:0;margin-top:22px;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding-inline:4px}
+  .bz-tabs::-webkit-scrollbar{display:none}
+  .bz-tab{display:block;flex:1 0 auto;padding:11px 13px;border:1px solid var(--hair);border-radius:99px;text-align:center}
+  .bz-tab i,.bz-tab u,.bz-tab .bz-more,.bz-tab::before{display:none}
+  .bz-tab b{font:600 14px/1 var(--font-text);letter-spacing:0;color:#A9B4D6}
+  .bz-tab[aria-selected=true]{background:#fff;border-color:#fff}
+  .bz-tab[aria-selected=true] b{color:#0D1326}
+  .bz-feed{display:none}
+  .bz-l{padding-bottom:4px}
+  .bz-sc .bz-c:nth-child(n+3){display:none}
+  .bz-sc[data-g=builder] .bz-c:nth-child(3){display:block}
+  /* mock text large enough to read on a phone */
+  .bz-sc .bz-row,.bz-sc .bz-fxr{font-size:14.5px;padding-block:11px}
+  .bz-sc .bz-row small,.bz-sc .bz-fxr small{font-size:12.5px}
+  .bz-sc .bz-k{font-size:12px;padding-top:12px}
+  .bz-sc .bz-chip,.bz-sc .bz-ok{font-size:12px}
+  .bz-sc h4{font-size:21px}
+  .bz-sc .bz-c>p{font-size:13.5px}
+  .bz-sc .bz-bub{font-size:14px}
+  .bz-grid3 b{font-size:12.5px}
+  .bz-srr b{font-size:14.5px}
+  .hm-card .bz-row{font-size:14.5px}
+  .hm-card .bz-row small{font-size:12.5px}
+  .hm-card .bz-k{font-size:12px}
+  /* features and owners: swipe sideways instead of a long stack */
+  .bento,.story2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*var(--pad));padding:4px var(--pad) 18px;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .bento::-webkit-scrollbar,.story2::-webkit-scrollbar{display:none}
+  .bento>.b,.story2>.q2{flex:0 0 86%;scroll-snap-align:start}
+  .bento>.b{min-height:0}
+  .b1 .res.dim{display:none}
+  .b6 .posts{margin-top:auto}
+  .js .bento>.rv,.js .story2>.rv{opacity:1;transform:none}
+}
+@media(max-width:640px){
+  .bz-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin-inline:0;padding-inline:0}
+  .bz-tab{padding:12px 10px}
+  .b1 .g-q{white-space:nowrap;overflow:hidden;font-size:13px}
+  .b1 .res img{width:48px;height:48px}
+  .b1 .res{padding:10px;gap:10px}
+  .b1 .duo2 .serp,.b1 .hm-ai{padding:14px}
+  .b .ui.duo2{gap:10px;padding-top:14px}
+  .bento>.b{padding:22px}
+}
+@media(max-width:640px){
+  .b1 .duo2 .serp{display:none}
+  .bento>.b>.hm-card,.bento>.b>.ui{margin-top:auto}
+  .bento>.b2>.ui{margin-top:12px}
+  .bento>.b>p{margin-bottom:18px}
+}
