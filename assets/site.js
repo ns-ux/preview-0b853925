@@ -57,3 +57,8 @@ var N={builder:'Builder',marketer:'Marketer',analyst:'Analyst',receptionist:'Rec
 var ag=document.querySelector('.menu.agmenu');if(ag&&!ag.querySelector('.agm-all')){var l=document.createElement('a');l.className='agm-all';l.href='ai-agents.html';l.innerHTML='<span>See how the four work together</span><b>Meet your AI team →</b>';ag.appendChild(l)}
 var mn=document.querySelector('.mnav details');if(mn&&!mn.querySelector('.agm-all')){var l2=document.createElement('a');l2.className='agm-all';l2.href='ai-agents.html';l2.innerHTML='<b>Meet your AI team →</b>';mn.appendChild(l2)}
 })();
+
+/* audit box: use a shorter prompt when the long one would be cut off */
+(function(){var L='Your restaurant’s name',S='Restaurant name',c=document.createElement('canvas').getContext('2d');
+function fit(){document.querySelectorAll('input[placeholder]').forEach(function(i){var p=i.getAttribute('placeholder');if(p!==L&&p!==S)return;if(!i.clientWidth)return;var s=getComputedStyle(i);c.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;i.setAttribute('placeholder',c.measureText(L).width+6>i.clientWidth?S:L)})}
+fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();

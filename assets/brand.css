@@ -96,3 +96,15 @@ body .faa-hero::before,body .faa-hero::after,body .lg-wrap::before,body .lg-wrap
 /* phone menu: service items match the desktop menu (no colour coding) */
 .mnav .mi.k-o b,.mnav .mi.k-p b,.mnav .mi.k-g b{color:var(--ink,#0D1326)}
 .mnav .mi.k-o .ic,.mnav .mi.k-p .ic,.mnav .mi.k-g .ic{background:#E9F0FF;color:#2456D6}
+
+/* small laptop / tablet landscape (about 1000 to 1180 wide) */
+@media(min-width:1001px) and (max-width:1180px){
+  .con-b{grid-template-columns:minmax(0,1fr) 196px;gap:14px;padding:16px}
+  .ask input{font-size:16px}
+}
+/* login panel: brand sky, no lavender */
+body .lg-panel{background:linear-gradient(160deg,#DCE7FF 0%,#E9F0FF 60%,#F2F6FF 100%)}
+body .lg-orb{display:none}
+body .lg-eyebrow{color:#2456D6}
+/* tablet: two scenes in view instead of one stretched card */
+@media(min-width:641px) and (max-width:900px){.agx{grid-auto-columns:47%}}

@@ -452,7 +452,7 @@
   const tr=document.getElementById('sdo-track');
   if(tr){
     const st=[...tr.querySelectorAll('.sdo-stp li')],t=tr.querySelector('[data-sdo-t]'),s=tr.querySelector('[data-sdo-s]');
-    const L=[['Order received','Sample · sent to the kitchen'],['In the kitchen','Sample · being prepared'],['Out for delivery','On the way to the guest'],['Delivered','Sample · handed to the guest']];
+    const L=[['Order received','Sent to the kitchen'],['In the kitchen','Being prepared'],['Out for delivery','On the way to the guest'],['Delivered','Handed to the guest']];
     let i=0;
     const set=n=>{i=n;st.forEach((e,k)=>{e.classList.toggle('done',k<n||n===3);e.classList.toggle('now',k===n&&n<3)});t.textContent=L[n][0];s.textContent=L[n][1];tr.style.setProperty('--p',n/3)};
     set(red?2:0);
