@@ -36,19 +36,26 @@ const ins=document.querySelectorAll('#name,#name2');
 ins.forEach(i=>i.addEventListener('input',()=>{ins.forEach(o=>{if(o!==i)o.value=i.value});names.forEach(n=>n.textContent=i.value.trim()||D)}));
 
 
-const navEl=document.querySelector('.nav');addEventListener('scroll',()=>navEl.classList.toggle('stuck',scrollY>8),{passive:true});
-// dropdowns: hover on desktop, click and keyboard everywhere
-document.querySelectorAll('.dd').forEach(d=>{const b=d.querySelector('button');let t;
-  const set=o=>{d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
-  d.addEventListener('mouseenter',()=>{clearTimeout(t);document.querySelectorAll('.dd.open').forEach(x=>x!==d&&x.classList.remove('open'));set(true)});
-  d.addEventListener('mouseleave',()=>{t=setTimeout(()=>set(false),140)});
-  b.addEventListener('click',()=>set(!d.classList.contains('open')));
+const navEl=document.querySelector('.nav');const stick=()=>navEl.classList.toggle('stuck',scrollY>8);addEventListener('scroll',stick,{passive:true});stick();
+// dropdowns: open on hover, click, Enter; close on Escape, on leaving and on a click elsewhere
+const dds=[...document.querySelectorAll('.dd')];
+dds.forEach(d=>{const b=d.querySelector('button');let t,hov=false;
+  const set=o=>{d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};d._set=set;
+  d.addEventListener('mouseenter',()=>{hov=true;clearTimeout(t);dds.forEach(x=>x!==d&&x._set&&x._set(false));set(true)});
+  d.addEventListener('mouseleave',()=>{hov=false;t=setTimeout(()=>set(false),140)});
+  b.addEventListener('click',()=>{if(hov){set(true);return}dds.forEach(x=>x!==d&&x._set&&x._set(false));set(!d.classList.contains('open'))});
   d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget))set(false)});
   d.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);b.focus()}});
   d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));});
+document.addEventListener('click',e=>{dds.forEach(d=>{if(!d.contains(e.target)&&d._set)d._set(false)})});
+// phone menu: full-height panel under the bar, page scroll locked while it is open
 const bg=document.querySelector('.burger'),mn=document.querySelector('.mnav');
-bg.addEventListener('click',()=>{const o=mn.hidden;mn.hidden=!o;bg.setAttribute('aria-expanded',o)});
-mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.hidden=true;bg.setAttribute('aria-expanded',false)}));
+mn.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));
+function menu(o){mn.hidden=!o;bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Menu');navEl.classList.toggle('open',o);document.documentElement.classList.toggle('nav-lock',o);if(o)mn.scrollTop=0}
+bg.addEventListener('click',()=>menu(mn.hidden));
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){menu(false);bg.focus()}});
+matchMedia('(min-width:1024px)').addEventListener('change',e=>{if(e.matches&&!mn.hidden)menu(false)});
 const groups=['.bento>.b','.teams>.tm','.steps>.st','.story .q','.faq>details'];
 groups.forEach(g=>document.querySelectorAll(g).forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--i',i%3)}));
 document.querySelectorAll('.head,.math,.cta,.tabs,.tps,.split,.one,.vid,.news').forEach(e=>e.classList.add('rv'));
