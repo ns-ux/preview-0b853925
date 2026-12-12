@@ -803,3 +803,20 @@ body .nav .menu a:focus-visible,body .nav .menu button:focus-visible{box-shadow:
   #platform .bento>.b1 .hm-lg{gap:4px}
   #platform .bento>.b1 .hm-aih .hm-lg img{width:26px;height:26px;padding:5px}
 }
+/* ---- round 13, 13 Dec: Stag Cloche beside every Antler AI label. Working-icon motion copied from assets/brand/stag-cloche/ai/antler-working.css (its typing-dot part is left out: its aw-dot keyframes share a name with the agent cards). ---- */
+.sc-i{flex:none;overflow:visible}
+.aw-d{animation:aw-lift 1.8s infinite both}
+.aw-t{stroke-dasharray:1 2;animation:aw-tine 1.8s infinite both}
+@keyframes aw-lift{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}28%{transform:translateY(-6px)}47%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.22,1,.36,1)}78%,100%{transform:translateY(0)}}
+@keyframes aw-tine{0%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.65,0,.35,1)}28%,47%{stroke-dashoffset:.55;animation-timing-function:cubic-bezier(.22,1,.36,1)}78%,100%{stroke-dashoffset:0}}
+.sc-av{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--blue-300)}
+.sc-i.sc-in{width:15px;height:15px}
+.sbi-aic .sc-in,.srv-ai .sc-in,.shw-av .sc-in,.smc-avt.ai .sc-in,.sc-av .sc-in{color:var(--blue-300)}
+.sc-i.sc-ink{width:22px;height:22px;color:var(--ink)}
+.sc-i.sc-ink.sc-24{width:24px;height:24px}
+.pp-stack .add .sc-ink{margin-top:1px}
+.ssm-ph img.sc-b{width:22px;height:22px;padding:0;border-radius:50%;background:none}
+.sc-dual .aw-d,.sc-dual .aw-t{animation:none}
+.srv-rvw[data-s="2"] .sc-dual .aw-d,.srv-rvw[data-s="3"] .sc-dual .aw-d{animation:aw-lift 1.8s infinite both}
+.srv-rvw[data-s="2"] .sc-dual .aw-t,.srv-rvw[data-s="3"] .sc-dual .aw-t{animation:aw-tine 1.8s infinite both}
+@media(prefers-reduced-motion:reduce){.aw-d,.aw-t,.srv-rvw .sc-dual .aw-d,.srv-rvw .sc-dual .aw-t{animation:none!important}}
