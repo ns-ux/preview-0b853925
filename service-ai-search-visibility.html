@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Search Visibility | Antler AI for restaurants</title>
+<meta name="description" content="Help your restaurant show up when people ask ChatGPT, Claude, Gemini, Perplexity or Google AI Overviews where to eat. Antler AI keeps your menu, hours, location and reviews clear, current and consistent. Run a free AI audit.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kit/tokens.css">
+<link rel="stylesheet" href="assets/line.css">
+<link rel="stylesheet" href="assets/agents.css">
+<link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml">
+<style>
+/* AI Search Visibility page (prefix sgeo-) */
+.sgeo-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-weight:600;font-size:14.5px;color:var(--blue-d);letter-spacing:-.01em}
+.sgeo-tile{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--sky);color:var(--blue)}
+.sgeo-tile svg{width:17px;height:17px}
+.sgeo-tile.sgeo-ai{background:linear-gradient(135deg,#2F6BFF,#6E95FF 62%,#2F6BFF);color:#fff}
+.sgeo-tile.sgeo-o{background:#E6ECF5;color:#0D1326}.sgeo-tile.sgeo-g{background:#DCE6FF;color:#2456D6}
+.sgeo-sample{flex:none;padding:5px 10px;border-radius:99px;background:#E9F0FF;color:#1B44B8;font-weight:600;font-size:12px;letter-spacing:0;white-space:nowrap}
+.sgeo-hero h1{max-width:15ch}
+/* hero: logo row */
+.sgeo-ready{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:26px}
+.sgeo-ready>span{color:var(--ink2);font-weight:500;font-size:14.5px}
+.sgeo-ready ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+/* hero chat mock-up with assistant tabs */
+.sgeo-stage{position:relative;padding-bottom:104px}
+.sgeo-stage::before{content:"";position:absolute;inset:-16px -16px 72px;border-radius:44px;background:linear-gradient(135deg,rgba(47,107,255,.22),rgba(47,107,255,.2) 55%,rgba(47,107,255,.22));z-index:-1}
+.sgeo-chat{position:relative;background:rgba(255,255,255,.97);border-radius:30px;box-shadow:var(--sh2),0 0 0 1px rgba(255,255,255,.8) inset;overflow:hidden;font-size:14.5px;line-height:1.45;animation:rise .9s var(--ease) .2s backwards}
+.sgeo-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 12px 0;padding:4px;border-radius:18px;background:#F1F2F6}
+.sgeo-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:0;padding:0 8px;border:0;border-radius:14px;background:none;color:var(--ink2);font:600 14px/1 "Geist",sans-serif;letter-spacing:-.01em;cursor:pointer;overflow:hidden;transition:background .3s,color .3s,box-shadow .3s}
+.sgeo-tab img{flex:none;width:18px;height:18px;object-fit:contain}
+.sgeo-tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgeo-tab:hover{color:var(--ink)}
+.sgeo-tab.sgeo-on{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.sgeo-tab::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,#2F6BFF,#6E95FF 60%,#2F6BFF);transform:scaleX(0);transform-origin:left}
+.sgeo-auto .sgeo-tab.sgeo-on::after{animation:sgeo-bar var(--dur,15s) linear forwards}
+@keyframes sgeo-bar{to{transform:scaleX(1)}}
+.sgeo-cap{display:flex;align-items:center;gap:10px;padding:12px 18px 0;color:var(--ink3);font-size:12.5px}
+.sgeo-cb{padding:14px 18px 6px;display:grid;gap:14px}
+.sgeo-q{justify-self:end;max-width:84%;background:var(--ink);color:#fff;border-radius:20px 20px 6px 20px;padding:11px 16px;font-weight:500;letter-spacing:-.01em}
+.sgeo-panels{display:grid}
+.sgeo-pn{grid-area:1/1;display:flex;flex-direction:column;gap:12px;min-width:0;visibility:hidden;opacity:0}
+.sgeo-pn.sgeo-on{visibility:visible;opacity:1}
+.sgeo-who{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;letter-spacing:-.01em}
+.sgeo-who i{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh1)}
+.sgeo-who img{width:15px;height:15px;object-fit:contain}
+.sgeo-who small{color:var(--ink3);font-weight:500;font-size:12.5px}
+.sgeo-txt{color:var(--ink);font-size:15px;line-height:1.5}
+.sgeo-txt b{font-weight:600}
+.sgeo-txt sup{display:inline-grid;place-items:center;width:15px;height:15px;margin:0 -1px 0 2px;border-radius:50%;background:var(--sky);color:var(--blue);font-size:9.5px;font-weight:700;vertical-align:3px;line-height:1}
+.sgeo-place{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border-radius:20px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#2F6BFF,#6E95FF 60%,#2F6BFF) border-box;box-shadow:0 14px 30px -18px rgba(47,107,255,.5)}
+.sgeo-place img{width:92px;height:92px;border-radius:13px;object-fit:cover}
+.sgeo-place b,.sgeo-row b{display:block;font-weight:600;font-size:15.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgeo-place small,.sgeo-row small{display:block;color:var(--ink2);font-size:13px}
+.sgeo-open{font-style:normal;color:#2456D6;font-weight:600}
+.sgeo-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.sgeo-go{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:13px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(47,107,255,.7)}
+.sgeo-go svg{width:13px;height:13px}
+.sgeo-go.sgeo-ghost{background:#F1F2F5;color:var(--ink);box-shadow:none}
+.sgeo-from{color:var(--ink3);font-size:12.5px}
+.sgeo-why2{list-style:none;margin:0;padding:12px 14px;border-radius:16px;background:#F6F7FA;display:grid;gap:8px;font-size:14px;line-height:1.4}
+.sgeo-why2 li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;align-items:start}
+.sgeo-why2 li::before{content:"";width:18px;height:18px;margin-top:1px;border-radius:50%;background:#E9F0FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232456D6' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.sgeo-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#2F6BFF,#6E95FF 60%,#2F6BFF) border-box;font-weight:600;font-size:14px;letter-spacing:-.012em}
+.sgeo-link>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgeo-photo{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(13,19,38,.5)}
+.sgeo-photo img{width:100%;height:118px;object-fit:cover}
+.sgeo-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,14,40,.78))}
+.sgeo-photo div{position:absolute;left:14px;right:14px;bottom:11px;z-index:1;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.sgeo-photo b{font-weight:600;font-size:16px;letter-spacing:-.02em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgeo-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sgeo-tags span{padding:5px 10px;border-radius:99px;background:#F3F4F8;font-size:12.5px;font-weight:500;white-space:nowrap}
+.sgeo-tags span:first-child{background:#E9F0FF;color:#2456D6;font-weight:600}
+.sgeo-cites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sgeo-cites span{display:grid;gap:2px;padding:9px 11px;border-radius:14px;background:#F6F7FA;box-shadow:0 0 0 1px var(--line) inset;font-size:12.5px;font-weight:600;line-height:1.3;min-width:0}
+.sgeo-cites small{color:var(--ink3);font-weight:500;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgeo-cites u{text-decoration:none;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--sky);color:var(--blue);font-size:10.5px;font-weight:700;margin-bottom:2px}
+.sgeo-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px;border-radius:18px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#2F6BFF,#6E95FF 60%,#2F6BFF) border-box}
+.sgeo-row img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.sgeo-in{display:flex;align-items:center;gap:10px;margin:12px 18px 18px;padding:7px 7px 7px 18px;border-radius:99px;background:#F3F4F8;color:var(--ink3);font-size:14px;min-height:46px}
+.sgeo-in>span:first-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgeo-send{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff}
+.sgeo-send svg{width:15px;height:15px}
+.sgeo-float{position:absolute;left:-30px;bottom:0;z-index:3;width:min(318px,84%);padding:14px 16px 15px;border-radius:20px;background:#fff;box-shadow:var(--sh2);font-size:13.5px;line-height:1.4}
+.sgeo-float>b{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;letter-spacing:-.015em;margin-bottom:8px}
+.sgeo-float .spark{width:15px;height:15px;color:#6E95FF}
+.sgeo-float span{display:flex;gap:8px;align-items:center;padding:3px 0;color:var(--ink2)}
+.sgeo-float span::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:#E9F0FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232456D6' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/10px no-repeat}
+.sgeo-orb{flex:none;width:26px;height:26px;border-radius:50%;background:conic-gradient(from 210deg,#2F6BFF,#6E95FF,#2F6BFF,#2F6BFF);box-shadow:inset 0 0 0 6px rgba(255,255,255,.4),0 4px 10px -3px rgba(47,107,255,.6)}
+.sgeo-replay{flex:none;margin-left:auto;border:0;background:#F1F2F5;color:var(--ink2);border-radius:99px;padding:7px 12px;font:500 12.5px/1 "Geist",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.sgeo-replay:hover{background:var(--sky);color:var(--blue)}
+.sgeo-read{display:grid;gap:9px}
+.sgeo-who .sgeo-spin{margin-left:2px}
+.sgeo-spin{flex:none;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.sgeo-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sgeo-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:#F3F4F8;color:var(--ink);font-size:12.5px;font-weight:500;white-space:nowrap}
+.sgeo-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--blue))}
+.sgeo-type.sgeo-typing{color:var(--ink)}
+.sgeo-type.sgeo-typing::after{content:"";display:inline-block;width:1.5px;height:1.1em;margin-left:2px;vertical-align:-2px;background:var(--blue);animation:sgeo-blink 1s steps(2) infinite}
+@keyframes sgeo-blink{50%{opacity:0}}
+/* looping sequence (only when JS adds sgeo-anim; transform and opacity only) */
+.sgeo-anim .sgeo-cb,.sgeo-anim .sgeo-float{transition:opacity .5s}
+.sgeo-anim.sgeo-out .sgeo-cb,.sgeo-anim.sgeo-out .sgeo-float{opacity:0}
+.sgeo-anim .sgeo-q,.sgeo-anim .sgeo-read,.sgeo-anim .sgeo-e,.sgeo-anim .sgeo-l,.sgeo-anim .sgeo-chip,.sgeo-anim .sgeo-float,.sgeo-anim .sgeo-float span{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .6s var(--ease)}
+.sgeo-anim .sgeo-q{transform:translateY(14px) scale(.96);transform-origin:right bottom}
+.sgeo-anim .sgeo-float{animation:none}
+.sgeo-anim .sgeo-w{opacity:0;transition:opacity .3s}
+.sgeo-anim .sgeo-spin{background:none;box-shadow:0 0 0 2px var(--blue) inset;-webkit-mask:conic-gradient(#000 270deg,transparent 0);mask:conic-gradient(#000 270deg,transparent 0);animation:spin .7s linear infinite}
+.sgeo-anim.sgeo-s1 .sgeo-q,.sgeo-anim.sgeo-s2 .sgeo-read,.sgeo-anim.sgeo-s2 .sgeo-chip,.sgeo-anim.sgeo-s3 .sgeo-e,.sgeo-anim.sgeo-s4 .sgeo-l,.sgeo-anim.sgeo-s5 .sgeo-float,.sgeo-anim.sgeo-s5 .sgeo-float span{opacity:1;transform:none}
+.sgeo-anim.sgeo-s2 .sgeo-chip{transition-delay:calc(var(--n)*320ms + 250ms)}
+.sgeo-anim.sgeo-s3 .sgeo-w{opacity:1;transition-delay:calc(var(--w)*55ms)}
+.sgeo-anim.sgeo-s3 .sgeo-spin{-webkit-mask:none;mask:none;box-shadow:none;animation:none;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.sgeo-anim.sgeo-s4 .sgeo-l{transition-delay:calc(var(--j,0)*220ms)}
+.sgeo-anim.sgeo-s5 .sgeo-float span{transition-delay:calc(var(--n)*380ms + 300ms)}
+.sgeo-reset *,.sgeo-reset .sgeo-float{transition:none!important}
+.sgeo-paused .sgeo-tab::after,.sgeo-paused .sgeo-spin,.sgeo-paused .sgeo-type::after{animation-play-state:paused!important}
+/* why: two fact sheets */
+.sgeo-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.sgeo-sheet{position:relative;border-radius:28px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px;background:#EFECE6}
+.sgeo-sheet.sgeo-rich{background:#fff;box-shadow:var(--sh2)}
+.sgeo-sheet.sgeo-rich::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(120deg,#2F6BFF,#6E95FF 60%,#2F6BFF);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.sgeo-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sgeo-sh h3{font-size:1.25rem}
+.sgeo-pill{padding:5px 11px;border-radius:99px;font-weight:600;font-size:12.5px;white-space:nowrap;background:#E2DED6;color:#6B6456}
+.sgeo-pill.sgeo-ok{background:#E9F0FF;color:#2456D6}
+.sgeo-facts{display:grid;gap:0;margin:0}
+.sgeo-facts div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.sgeo-facts dt{color:var(--ink3);font-weight:500;font-size:14px}
+.sgeo-facts dd{margin:0;color:var(--ink)}
+.sgeo-thin .sgeo-facts dd{color:var(--ink2)}
+.sgeo-says{margin-top:auto;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:14px;border-radius:18px;background:rgba(13,19,38,.05);font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.sgeo-says .sgeo-orb{width:22px;height:22px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.4)}
+.sgeo-thin .sgeo-says .sgeo-orb{filter:grayscale(1);opacity:.55}
+.sgeo-rich .sgeo-says{background:linear-gradient(120deg,#EEF3FF,#E9F0FF 60%,#EEF3FF);color:var(--ink)}
+.sgeo-says small{display:block;color:var(--ink3);font-size:12px;font-weight:600;margin-bottom:2px}
+.sgeo-note{margin-top:18px;color:var(--ink3);font-size:14px;text-align:center}
+@keyframes sgeo-flow{to{stroke-dashoffset:-28}}
+/* what we check */
+.sgeo-check{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.sgeo-check h2{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.sgeo-check .sub{margin-top:16px;max-width:44ch}
+.sgeo-check .btn{margin-top:26px}
+.sgeo-check .fine{max-width:44ch}
+.sgeo-panel{border-radius:36px;padding:clamp(14px,3vw,40px);background:linear-gradient(150deg,#E9F0FF,#E9F0FF 62%,#EEF3FF)}
+.sgeo-card{background:#fff;border-radius:24px;box-shadow:var(--sh2);padding:clamp(16px,2.2vw,24px)}
+.sgeo-cardh{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.sgeo-cardh b{font-weight:600;font-size:16px;letter-spacing:-.02em}
+.sgeo-cardh .spark{color:#6E95FF}
+.sgeo-cardh .sgeo-sample{margin-left:auto}
+.sgeo-cardh+small{display:block;color:var(--ink3);font-size:13px;margin-bottom:10px}
+.sgeo-list{list-style:none;margin:0;padding:0}
+.sgeo-list li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35;transition:opacity .5s,transform .6s var(--ease);transition-delay:calc(var(--k,0)*80ms + .15s)}
+.js .rv:not(.in) .sgeo-list li{opacity:0;transform:translateX(-10px)}
+.sgeo-list li::before{content:"";width:22px;height:22px;border-radius:50%;background:#E9F0FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232456D6' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/13px no-repeat}
+.sgeo-list li.sgeo-fix::before{background:#EEF0F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23535C70' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M12 6.5v7M12 17.5h.01'/%3E%3C/svg%3E") center/13px no-repeat}
+.sgeo-list b{display:block;font-weight:500;letter-spacing:-.012em}
+.sgeo-list small{display:block;color:var(--ink3);font-size:12.5px}
+.sgeo-list u{text-decoration:none;padding:4px 10px;border-radius:99px;background:#E9F0FF;color:#2456D6;font-weight:600;font-size:12px;white-space:nowrap}
+.sgeo-list li.sgeo-fix u{background:#EEF0F4;color:#535C70}
+/* related */
+.sgeo-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sgeo-rl{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:28px;padding:26px;box-shadow:var(--sh1);transition:transform .5s var(--ease),box-shadow .4s}
+.sgeo-rl:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.sgeo-rl .sgeo-tile{width:46px;height:46px;border-radius:14px;margin-bottom:8px}
+.sgeo-rl .sgeo-tile svg{width:22px;height:22px}
+.sgeo-rl b{font-weight:600;font-size:1.25rem;letter-spacing:-.025em}
+.sgeo-rl small{color:var(--ink2);font-size:15.5px;line-height:1.45}
+.sgeo-rl span:last-child{margin-top:auto;padding-top:14px;color:var(--blue);font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.sgeo-rl span:last-child::after{content:"→";transition:transform .3s var(--ease)}
+.sgeo-rl:hover span:last-child::after{transform:translateX(4px)}
+@media (max-width:1100px){.sgeo-srcs{grid-template-columns:repeat(2,minmax(0,1fr))}.sgeo-wire{display:none}.sgeo-node{margin-top:26px}.sgeo-asks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){
+  .sgeo-hero h1{max-width:none}
+  .sgeo-stage{padding-bottom:0}.sgeo-stage::before{inset:-8px -8px 60px}
+  .sgeo-float{position:relative;left:auto;bottom:auto;width:auto;margin:12px 0 0}
+  .sgeo-cmp,.sgeo-check,.sgeo-proof,.sgeo-rel,.sgeo-steps{grid-template-columns:minmax(0,1fr)}
+  .sgeo-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sgeo-sv{min-height:0}
+}
+@media (max-width:560px){
+  .sgeo-srcs,.sgeo-asks{grid-template-columns:minmax(0,1fr)}
+  .sgeo-ast{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;padding:18px;border-radius:24px}
+  .sgeo-ast .sgeo-logo{grid-row:1/4;width:52px;height:52px;margin:0}
+  .sgeo-ast p{margin-top:4px}.sgeo-say{display:none}
+  .sgeo-ast.sgeo-all{grid-template-columns:minmax(0,1fr)}.sgeo-ast.sgeo-all h3{margin-top:14px}
+  .sgeo-band{border-radius:28px}
+  .sgeo-tab:not(.sgeo-on) span{display:none}
+  .sgeo-tabs{display:flex}.sgeo-tab{flex:0 0 46px}.sgeo-tab.sgeo-on{flex:1}
+  .sgeo-node{gap:6px;padding:8px}.sgeo-node .sgeo-logo{width:34px;height:34px;border-radius:11px}.sgeo-node .sgeo-logo img{width:19px;height:19px}
+  .sgeo-cap>span:last-child{display:none}
+  .sgeo-cb{padding:12px 14px 4px}.sgeo-in{margin:10px 14px 14px}
+  .sgeo-place{grid-template-columns:72px minmax(0,1fr);gap:11px}.sgeo-place img{width:72px;height:72px}
+  .sgeo-q{max-width:92%}
+  .sgeo-cites span{padding:8px 9px}
+  .sgeo-row{grid-template-columns:44px minmax(0,1fr)}.sgeo-row img{width:44px;height:44px}.sgeo-row .sgeo-go{grid-column:1/-1;justify-self:start}
+  .sgeo-link{flex-wrap:wrap}
+  .sgeo-facts div{grid-template-columns:76px minmax(0,1fr)}
+  .sgeo-panel{border-radius:28px}
+  .sgeo-list li{grid-template-columns:22px minmax(0,1fr)}.sgeo-list u{display:none}
+}
+
+/* v2: neutral assistant marks, scenes, showcase, capability grid, numbers */
+.sgeo-mk{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--navy);color:#fff;font:italic 500 13px/1 var(--font-display);letter-spacing:0}
+.sgeo-who .sgeo-mk{background:var(--navy);color:#fff;box-shadow:none}
+#what .agb-fl2{bottom:4px;left:-6px}
+.sgeo-tab .sgeo-mk{width:24px;height:24px;border-radius:8px}
+.sgeo-tab:not(.sgeo-on) .sgeo-mk{background:var(--blue-100);color:var(--blue-700)}
+.sgeo-ready ul{gap:6px}
+.sgeo-nm{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:99px;background:#fff;box-shadow:var(--sh-1);font:600 13.5px/1 var(--font-text);color:var(--ink)}
+.sgeo-nm .sgeo-mk{width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue-700)}
+.agx-top .sgeo-mk{width:24px;height:24px;border-radius:50%}
+.sgeo-tab,.sgeo-replay{font-family:var(--font-text)!important}
+.sgeo-tab{min-height:44px}.sgeo-replay{min-height:44px}
+.sgeo-ans{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sgeo-anp{position:relative;height:84px}
+.sgeo-anp img{width:100%;height:100%;object-fit:cover;display:block}
+.sgeo-anp b{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(180deg,transparent,rgba(10,15,35,.8));color:#fff;font:500 17px/1.1 var(--font-display)}
+.sgeo-ans .agb-opts,.sgeo-ans p,.sgeo-anb{margin:10px 12px 0}
+.sgeo-ans .agb-opts span{color:var(--blue-700);border-color:var(--blue-100)}
+.sgeo-anb{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.sgeo-gh{padding:7px 12px;border-radius:99px;border:1px solid var(--line);font:600 12.5px/1 var(--font-text);color:var(--ink)}
+.sgeo-src{display:flex;gap:5px}.sgeo-src i{padding:5px 8px;border-radius:99px;background:var(--blue-50);color:var(--blue-700);font:600 12px/1 var(--font-text)}
+.sgeo-show{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sgeo-show figure{margin:0;display:flex;flex-direction:column;transition:transform .3s var(--ease-out)}
+@media(hover:hover){.sgeo-show figure:hover{transform:translateY(-6px) rotate(-.5deg)}}
+.sgeo-show figcaption{margin-top:10px;font:600 13.5px/1 var(--font-text);color:var(--slate)}
+.sgeo-ex{position:relative;flex:1;min-height:380px;border-radius:24px;padding:18px;background:#fff;box-shadow:var(--sh-2);overflow:hidden;display:flex;flex-direction:column;gap:12px;font:500 14.5px/1.45 var(--font-text);color:var(--ink)}
+.sgeo-ex p{margin:0}
+.sgeo-xh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px/1.2 var(--font-text)}
+.sgeo-xh small{flex-basis:100%;font:500 13px/1.2 var(--font-text);color:var(--slate);margin-top:-2px}
+.sgeo-xq{align-self:flex-end;max-width:92%;padding:9px 13px;border-radius:16px 16px 4px 16px;background:var(--blue-100);font-size:14px;line-height:1.35}
+.sgeo-xb{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:auto;padding:9px 14px;border-radius:99px;background:var(--blue-button);color:#fff;font:600 13px/1 var(--font-text)}
+.sgeo-xb svg{width:13px;height:13px}
+.sgeo-x1 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sgeo-x1 li{position:relative;padding-left:16px;font-size:14px;line-height:1.4;color:var(--slate)}
+.sgeo-x1 li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--blue-button)}
+.sgeo-x2{background:radial-gradient(120% 90% at 100% 0,#1c3a9c 0,transparent 55%),var(--navy);color:#eef1ff}
+.sgeo-x2 .sgeo-mk{background:rgba(255,255,255,.14)}
+.sgeo-x2 .sgeo-xh small{color:#aab4dc}
+.sgeo-x2 h4{margin:4px 0 0;font:500 25px/1.12 var(--font-display);letter-spacing:-.015em;color:#fff}
+.sgeo-xs{display:flex;flex-wrap:wrap;gap:6px}
+.sgeo-xs span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:99px;background:rgba(255,255,255,.1);font:600 13px/1 var(--font-text);color:#dfe5ff}
+.sgeo-xs u,.sgeo-x2 sup{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--blue-button);color:#fff;font:600 11px/1 var(--font-text);text-decoration:none}
+.sgeo-x2 sup{width:15px;height:15px;font-size:10px;vertical-align:3px;margin-left:2px}
+.sgeo-x2 p{color:#cfd7f7}.sgeo-x2 p b{color:#fff}
+.sgeo-x3{background:var(--blue-100)}
+.sgeo-xsq{display:flex;align-items:center;gap:8px;padding:10px 13px;border-radius:99px;background:#fff;font:500 13.5px/1.2 var(--font-text)}
+.sgeo-xsq svg{flex:none;width:15px;height:15px;color:var(--slate)}
+.sgeo-xo{padding:14px;border-radius:18px;background:#fff;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:10px}
+.sgeo-xo small{font:600 12.5px/1 var(--font-text);letter-spacing:0;color:var(--blue-700)}
+.sgeo-xo p{font-size:14px;line-height:1.4}
+.sgeo-xi{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.sgeo-xi img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.sgeo-xl{display:grid;gap:7px;margin-top:auto}
+.sgeo-xl i{display:block;height:9px;border-radius:9px;background:rgba(255,255,255,.7)}.sgeo-xl i+i{width:62%}
+.sgeo-x4{padding:0;color:#fff}
+.sgeo-x4>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sgeo-x4::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,48,.72),rgba(10,18,48,.25) 38%,rgba(10,18,48,.9))}
+.sgeo-x4 .sgeo-xh,.sgeo-xg{position:relative;z-index:1;padding:18px 18px 0}
+.sgeo-x4 .sgeo-xh small{color:#dfe5ff}
+.sgeo-x4 .sgeo-mk{background:#fff;color:var(--ink)}
+.sgeo-xg{margin-top:auto;padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.sgeo-x4 .sgeo-xq{background:rgba(255,255,255,.92);color:var(--ink)}
+.sgeo-xa{align-self:flex-start;padding:12px 14px;border-radius:16px 16px 16px 4px;background:#fff;color:var(--ink);font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:10px}
+.sgeo-kvs{display:grid;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.sgeo-kvs span{display:flex;align-items:center;gap:8px;font:600 13.5px/1.25 var(--font-text);color:var(--ink)}
+.sgeo-kvs u{flex:none;min-width:58px;padding:4px 7px;border-radius:7px;background:var(--blue-50);color:var(--blue-700);font:500 12px/1 var(--font-text);text-decoration:none;text-align:center}
+.sgeo-same{gap:8px;justify-content:flex-start}
+.sgeo-same div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);font:600 14.5px/1 var(--font-text)}
+.sgeo-same b{padding:6px 10px;border-radius:99px;background:rgba(126,162,255,.22);color:#cfdcff;font:600 13px/1 var(--font-text)}
+.sgeo-rvv{gap:10px;padding:6px 0}
+.sgeo-rvv p{margin:8px 0 0;font:500 15px/1.4 var(--font-text);color:var(--ink)}
+.sgeo-rvv .agx-card:first-child{rotate:-1.2deg;margin-right:26px;box-shadow:var(--sh-2)}
+.sgeo-rep{margin-left:26px;background:var(--blue-50);border-color:transparent;rotate:.8deg}
+.sgeo-rep p{margin-top:4px}
+.sgeo-st{color:#FFB627;font-size:15px;letter-spacing:2px;line-height:1}
+.sgeo-cin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px}
+.sgeo-cin label{margin-top:10px!important}
+.agn-in input[type=range]{height:44px;margin:2px 0 0}
+.agn-fine b{color:#fff;font-weight:600}
+.agn-t b{white-space:nowrap}
+.sgeo-fine2{margin:14px 0 0;font-size:14px;color:var(--slate)}
+.sgeo-who small,.sgeo-says small,.sgeo-pill,.sgeo-sample{font-size:13px!important}
+@media(max-width:900px){
+  .sgeo-show{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:none}.sgeo-show::-webkit-scrollbar{display:none}.sgeo-show figure{scroll-snap-align:center}
+  .sgeo-cin{grid-template-columns:minmax(0,1fr)}
+  .sgeo-mh{display:none!important}.sgeo-anp{height:64px}
+  .sgeo-rvv .agx-card:first-child{margin-right:12px}.sgeo-rep{margin-left:12px}
+  .agb-w7 .agb-jobs{margin-top:0}
+}
+.sgeo-mk.sgeo-lg{background:#fff!important;padding:4px;object-fit:contain;box-sizing:border-box;box-shadow:0 0 0 1px rgba(13,19,38,.08)}
+</style>
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="line trim">
+
+<div class="nav wrap"><div class="bar">
+  <a class="brand" href="home.html"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a>
+  <nav aria-label="Main">
+    <div class="dd wide"><button type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu mega live"><div class="lgrid"><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></div><a class="lphoto" href="home.html#top"><img src="assets/live/menu-kitchen.jpg" alt="Restaurant kitchen team" loading="lazy"><span><b>Powered by Antler AI</b><small>Run my free AI audit →</small></span></a></div></div>
+    <a href="home.html#results">Results</a><a href="home.html#math">Pricing</a>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Partners <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></div></div>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></div></div>
+  </nav>
+  <div class="r"><a class="tel" href="tel:+16506293578">(650) 629-3578</a><a class="login" href="login.html">Log in</a><a class="btn dark" href="home.html#top">Free AI audit</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</div>
+<div class="mnav" hidden><details open><summary>Services</summary><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></details><a class="ml" href="home.html#results">Results</a><a class="ml" href="home.html#math">Pricing</a><details><summary>Partners</summary><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></details><details><summary>Resources</summary><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></details><a class="ml" href="login.html">Log in</a><a class="ml" href="tel:+16506293578">(650) 629-3578</a></div></div>
+
+<main>
+<header class="hero wrap sgeo-hero" id="top">
+  <div class="hgrid">
+    <div class="hl">
+      <h1>Be easy to find when guests ask <span class="grad">AI</span> where to eat.</h1>
+      <p class="sub">Guests now ask ChatGPT, Claude, Gemini and Perplexity where to eat, and each one answers from what it can read about you. Antler AI keeps your menu, hours, location and reviews clear, current and consistent, so there is something accurate to find.</p>
+      <form class="ask" onsubmit="return false">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>
+        <label class="sr" for="name">Your restaurant’s name</label>
+        <input id="name" type="text" placeholder="Your restaurant’s name" autocomplete="organization">
+        <button class="btn" type="submit">Run my free AI audit</button>
+      </form>
+      <p class="fine"><b>Free AI audit</b> of your Google profile, reviews, website and competitors.</p>
+      <div class="sgeo-ready"><span>Be ready for</span><ul><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22">ChatGPT</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/claude.svg" alt="" width="22" height="22">Claude</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/gemini.svg" alt="" width="22" height="22">Gemini</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/perplexity.svg" alt="" width="22" height="22">Perplexity</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/copilot.svg" alt="" width="22" height="22">Microsoft Copilot</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/google.svg" alt="" width="22" height="22">Google AI Overviews</li><li class="sgeo-nm"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/meta.svg" alt="" width="22" height="22">Meta AI</li></ul></div>
+    </div>
+
+    <div class="sgeo-stage" id="sgeo-stage" aria-label="Someone asks ChatGPT, Claude, Gemini and Perplexity where to get good kabobs tonight, and each answer recommends Maira Mediterranean Grill with a link to order direct">
+      <div class="sgeo-chat">
+        <div class="sgeo-tabs" role="tablist" aria-label="Answers from four assistants"><button class="sgeo-tab sgeo-on" type="button" role="tab" aria-selected="true" data-n="ChatGPT"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22"><span>ChatGPT</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" data-n="Claude"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/claude.svg" alt="" width="22" height="22"><span>Claude</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" data-n="Gemini"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/gemini.svg" alt="" width="22" height="22"><span>Gemini</span></button><button class="sgeo-tab" type="button" role="tab" aria-selected="false" data-n="Perplexity"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/perplexity.svg" alt="" width="22" height="22"><span>Perplexity</span></button></div>
+        <div class="sgeo-cap"><span>Same question, four assistants</span><button class="sgeo-replay" type="button">Replay</button></div>
+        <div class="sgeo-cb" aria-hidden="true">
+          <div class="sgeo-q">Where can I get good kabobs near me tonight?</div>
+          <div class="sgeo-read"><span class="sgeo-who"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22"><b>ChatGPT</b><span class="sgeo-spin"></span><small>read 4 sources</small></span><span class="sgeo-chips"><span class="sgeo-chip" style="--n:0">Restaurant website</span><span class="sgeo-chip" style="--n:1;--c:#6E95FF">Menu page</span><span class="sgeo-chip" style="--n:2;--c:#2456D6">Google listing</span><span class="sgeo-chip" style="--n:3;--c:#2F6BFF">Reviews</span></span></div>
+          <div class="sgeo-panels">
+            <div class="sgeo-pn sgeo-on">
+              <p class="sgeo-txt" data-stream>For kabobs tonight, <b>Maira Mediterranean Grill</b> looks like a good fit. Its menu lists a mixed grill kabob plate and a chicken shawarma plate, it is open this evening, and recent reviews mention the kabobs.</p>
+              <div class="sgeo-place sgeo-l"><img src="assets/food/kabob-plate.jpg" alt="" width="92" height="92"><div><b>Maira Mediterranean Grill</b><small>Mediterranean grill · <i class="sgeo-open">Open this evening</i></small><div class="sgeo-acts"><span class="sgeo-go">Order direct <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="sgeo-go sgeo-ghost">See menu</span></div></div></div>
+              <p class="sgeo-from sgeo-l" style="--j:1">Based on the restaurant’s own website, its Google listing and recent reviews.</p>
+            </div>
+            <div class="sgeo-pn">
+              <p class="sgeo-txt" data-stream>A good match for kabobs tonight is <b>Maira Mediterranean Grill</b>. Here is why:</p>
+              <ul class="sgeo-why2 sgeo-e" data-stream><li><span>Its menu lists a mixed grill kabob plate and a chicken shawarma plate</span></li><li><span>Its website and Google listing both show it open this evening</span></li><li><span>Recent reviews mention the kabobs</span></li></ul>
+              <div class="sgeo-link sgeo-l"><span>Order from the restaurant’s own site</span><span class="sgeo-go">Order direct <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+              <div class="sgeo-acts sgeo-l" style="--j:1;margin-top:0"><span class="sgeo-go sgeo-ghost">See menu</span><span class="sgeo-go sgeo-ghost">Hours and location</span></div>
+            </div>
+            <div class="sgeo-pn">
+              <div class="sgeo-photo sgeo-e"><img src="assets/food/kabob-plate.jpg" alt="" width="560" height="118"><div><b>Maira Mediterranean Grill</b></div></div>
+              <div class="sgeo-tags sgeo-e"><span>Open this evening</span><span>Kabobs on the menu</span><span>Mediterranean grill</span></div>
+              <p class="sgeo-txt" data-stream><b>Maira Mediterranean Grill</b> serves a mixed grill kabob plate and a chicken shawarma plate, and recent reviews mention the kabobs. You can order from the restaurant directly.</p>
+              <div class="sgeo-acts sgeo-l" style="margin-top:0"><span class="sgeo-go">Order direct <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span class="sgeo-go sgeo-ghost">See menu</span></div>
+            </div>
+            <div class="sgeo-pn">
+              <div class="sgeo-cites sgeo-e"><span><u>1</u>Restaurant website<small>Menu and hours</small></span><span><u>2</u>Google listing<small>Hours and location</small></span><span><u>3</u>Reviews<small>What guests say</small></span></div>
+              <p class="sgeo-txt" data-stream><b>Maira Mediterranean Grill</b> is a good option for kabobs tonight. Its menu includes a mixed grill kabob plate<sup>1</sup>, it is listed as open this evening<sup>2</sup>, and recent reviews mention the kabobs<sup>3</sup>.</p>
+              <div class="sgeo-row sgeo-l"><img src="assets/food/kabob-plate.jpg" alt="" width="52" height="52"><div><b>Maira Mediterranean Grill</b><small>Mediterranean grill · <i class="sgeo-open">Open this evening</i></small></div><span class="sgeo-go">Order direct <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+              <div class="sgeo-acts sgeo-l" style="--j:1;margin-top:0"><span class="sgeo-go sgeo-ghost">See menu</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="sgeo-in" aria-hidden="true"><span class="sgeo-type">Ask a follow-up</span><span class="sgeo-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+      </div>
+      <div class="sgeo-float" aria-hidden="true"><b><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg>What it had to work with</b><span style="--n:0">Menu page lists the kabob plate</span><span style="--n:1">Hours match on site and Google</span><span style="--n:2">Order link goes to the restaurant</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="action">
+  <div class="head"><h2>What an assistant can say <em>when it can read you</em></h2><p class="sub">The question used to be typed into a search box. Now it is asked in a sentence, to an assistant.</p></div>
+  <div class="agx">
+    <article class="agx-sc"><div class="agx-top"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/chatgpt.svg" alt="" width="22" height="22"><span><b>ChatGPT</b> · a guest checks on you</span></div>
+      <div class="agx-st"><div class="agx-bub me agx-a" style="--d:.3">Is Maira Mediterranean Grill open tonight, and can I order from them directly?</div>
+        <div class="agx-bub agx-a" style="--d:1.5">Yes. Its website and Google listing both show it <b>open this evening</b>, and you can order pickup or delivery on the restaurant’s own site.</div>
+        <div class="agx-card agx-a agx-pop" style="--d:2.8"><div class="agx-row"><img class="agx-ph" src="assets/food/kabob-plate.jpg" alt=""><div style="flex:1;min-width:0"><div class="agx-t">Maira Mediterranean Grill</div><div class="agx-s">Open this evening</div></div><span class="agx-btn">Order direct</span></div><div class="agb-sync agx-a sgeo-mh" style="--d:3.3"><span>Read from</span><span class="sgeo-src"><i>Your website</i><i>Google listing</i></span></div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:1.3">Reading your website and listing</span><span class="chip-status chip-positive agx-a" style="--d:3.9">Answered from your own facts</span></div></div>
+      <div class="agx-cap"><h3>A guest asks ChatGPT about you</h3><p>When your hours match everywhere and there is a direct order link, an assistant has something accurate to say.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><img class="sgeo-mk sgeo-lg" src="assets/svc-ai-search-visibility/gemini.svg" alt="" width="22" height="22"><span><b>Gemini</b> · a guest asks what to eat</span></div>
+      <div class="agx-st"><div class="agx-bub me agx-a" style="--d:.3">Somewhere casual that does shawarma?</div>
+        <div class="agx-card sgeo-ans agx-a" style="--d:1.5"><div class="sgeo-anp"><img src="assets/food/shawarma.jpg" alt=""><b>Maira Mediterranean Grill</b></div><div class="agb-opts agx-a" style="--d:2.2"><span>Shawarma on the menu</span><span>Open this evening</span></div><p class="agx-s agx-a" style="--d:2.8">Its menu lists a chicken shawarma plate, and recent reviews mention it. You can order from the restaurant directly.</p><div class="sgeo-anb agx-a" style="--d:3.4"><span class="agx-btn">Order direct</span><span class="sgeo-gh">See menu</span></div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:1.3">Looking for shawarma nearby</span><span class="chip-status chip-positive agx-a" style="--d:3.9">Named in the answer</span></div></div>
+      <div class="agx-cap"><h3>Another asks Gemini what to eat</h3><p>Menu pages written as real text let an assistant match a dish to your restaurant. Each assistant decides its own answers.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><img src="assets/kit/logo/favicon-32.png" alt=""><span><b>Antler AI</b> · keeping your facts current</span></div>
+      <div class="agx-st"><div class="agx-card agx-a" style="--d:.3"><div class="agx-row"><img class="agx-ph" src="assets/food/dining-room.jpg" alt=""><div><div class="agx-t">Friday hours changed</div><div class="agx-s">Maira Mediterranean Grill</div></div></div>
+          <div class="agb-sync agx-a" style="--d:1.100"><span>Website</span><span class="chip-status chip-positive">Updated</span></div><div class="agb-sync agx-a" style="--d:1.700"><span>Google Business Profile</span><span class="chip-status chip-positive">Updated</span></div><div class="agb-sync agx-a" style="--d:2.300"><span>Ordering page</span><span class="chip-status chip-positive">Updated</span></div><div class="agb-sync agx-a" style="--d:2.900"><span>New review</span><span class="chip-status chip-new">Replied</span></div></div>
+        <div class="agx-bub agx-a sgeo-mh" style="--d:3.5">Anyone who asks an assistant about Friday now gets the new hours.</div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.9">Updating everywhere</span><span class="chip-status chip-positive agx-a" style="--d:4.1">The same facts everywhere</span></div></div>
+      <div class="agx-cap"><h3>Antler AI keeps what they read current</h3><p>Change it once. Hours, address and menu stay the same everywhere they appear, and reviews get replies.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="what" style="padding-top:0">
+  <div class="head"><h2>What ChatGPT, Claude and Gemini read, <em>kept in order</em></h2><p class="sub">Four sources carry most of what the web knows about a restaurant. Antler AI builds or looks after each one. No new tools to learn.</p></div>
+  <div class="agb">
+    <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>Source 1</small><h3>Your website and menu</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Menu, dish and location pages written as real text</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Labelled so software can tell a dish from an address</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>A direct ordering link at 0% commission</span></li></ul></div>
+      <div class="agb-vis agb-v-site"><div class="agx-card agx-br"><div class="agx-url"><i></i><i></i><i></i><span>your-restaurant.com/menu/kabobs</span></div><div class="agx-hero"><img src="assets/food/kabob-plate.jpg" alt="" loading="lazy"><div><b>Mixed grill kabob plate</b></div></div><div class="sgeo-kvs"><span><u>dish</u>Mixed grill kabob plate</span><span><u>section</u>Kabobs</span><span><u>served</u>Lunch and dinner</span><span><u>order</u>On the restaurant’s site</span></div></div><span class="agb-fl agb-fl1">Real text</span><span class="agb-fl agb-fl2">Labelled</span></div></article>
+    <article class="agb-c agb-w5 agb-dk rv"><div class="agb-tx"><small>Source 2</small><h3>The same facts everywhere</h3></div>
+      <div class="agb-vis sgeo-same"><div><span>Website</span><b>Matches</b></div><div><span>Google</span><b>Matches</b></div><div><span>Ordering page</span><b>Matches</b></div><div><span>Menu</span><b>One source</b></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Hours, address and menu that match wherever they appear</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Nothing contradicts anything else</span></li></ul></article>
+    <article class="agb-c agb-w5 agb-bl rv"><div class="agb-tx"><small>Source 3</small><h3>Google Business Profile</h3></div>
+      <div class="agb-vis"><div class="agx-card"><div class="agx-t">Maira Mediterranean Grill</div><div class="agx-s">Google listing</div><div class="agb-sync"><span>Hours</span><span class="chip-status chip-positive">Current</span></div><div class="agb-sync"><span>Category</span><span class="chip-status chip-positive">Set</span></div><div class="agb-sync"><span>Menu link</span><span class="chip-status chip-positive">Your site</span></div><div class="agb-sync"><span>Order link</span><span class="chip-status chip-positive">Your site</span></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Hours, category, photos, menu and order links</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Complete and kept up to date</span></li></ul></article>
+    <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>Source 4</small><h3>Reviews and replies</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>What guests say about your food, in their own words</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg><span>Reviews get replies, so an assistant can see someone at the restaurant answers</span></li></ul></div>
+      <div class="agb-vis sgeo-rvv"><div class="agx-card"><div class="agx-row"><img class="agx-ph" src="assets/food/kabob-plate.jpg" alt="" loading="lazy"><div><div class="sgeo-st">★★★★★</div><div class="agx-s">A guest</div></div></div><p>The kabobs came out hot and well seasoned.</p></div><div class="agx-card sgeo-rep"><div class="agx-s">Owner reply · drafted by Antler AI</div><p>Thank you, see you again soon.</p></div></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="faq" style="padding-top:0">
+  <div class="head c"><h2>Honest answers about AI search</h2></div>
+  <div class="faq">
+    <details open><summary>Can you guarantee my restaurant will appear in AI answers?</summary><p>No, and nobody honestly can. ChatGPT, Claude, Gemini, Perplexity and the others each decide for themselves what to say, and the answer can change from one day or one question to the next. What Antler AI can do is make sure the facts about your restaurant are clear, current and easy to read, which gives an assistant something accurate to work with.</p></details>
+    <details><summary>How is this different from SEO?</summary><p>They share the same foundations. SEO is about ranking as a link in a list of search results. AI search visibility is about being understood well enough to be named inside a written answer. Both depend on a clear website, an accurate Google Business Profile and real reviews, so the work overlaps and Antler AI handles them together.</p></details>
+    <details><summary>Which AI assistants does this cover?</summary><p>The work is not tied to one product. ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot, Meta AI and Google AI Overviews all draw on what is publicly readable about your restaurant, so the focus is on getting those sources right rather than chasing a single tool. Antler is independent of all of them.</p></details>
+    
+    
+    
+  </div>
+</section>
+</main>
+
+<div class="wrap"><div class="cta">
+  <h2>See what your restaurant could keep</h2>
+  <p class="sub">A free AI audit and a working demo of your new site.</p>
+  <form class="ask" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.500"/></svg><label class="sr" for="name2">Your restaurant’s name</label><input id="name2" type="text" placeholder="Your restaurant’s name"><button class="btn" type="submit">Run my free AI audit</button></form>
+</div></div>
+
+<div class="wrap"><form class="news" onsubmit="return false"><div><h3>Stay connected with our newsletter</h3><p>The latest updates and insights, straight to your inbox.</p></div><div class="ask"><label class="sr" for="email">Email</label><input id="email" type="email" placeholder="Enter email" autocomplete="email"><button class="btn" type="submit">Submit</button></div></form></div>
+<footer class="wrap foot">
+  <div><a class="brand" href="home.html" style="color:var(--ink)"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a><p style="margin-top:14px;max-width:30ch">The AI that builds your website, runs your marketing and grows direct orders.</p></div>
+  <div><b>Services</b><a href="service-delivery-ordering.html">Delivery &amp; Ordering</a><a href="service-high-converting-website.html">High Converting Website</a><a href="service-customer-loyalty-engine.html">Customer Loyalty Engine</a><a href="service-business-insights.html">Business Insights</a><a href="service-instant-menu-control.html">Instant Menu Control</a><a href="service-social-media-automation.html">Social Media Automation</a><a href="service-smart-retargeting-campaigns.html">Smart Retargeting Campaigns</a></div>
+  <div><b>Company</b><a href="partners.html">Partner program</a><a href="white-label.html">White label</a><a href="login.html">Log in</a><a href="#">Pricing</a><a href="#">Blog</a><a href="#">Help and support</a><a href="#">Refund and cancellation policy</a></div>
+  <div><b>Contact</b><a href="tel:+16506293578">(650) 629-3578</a><a href="mailto:restaurants@tryantler.com">restaurants@tryantler.com</a></div>
+</footer>
+
+
+<script>
+// AI Search Visibility: hero chat plays as a loop, one assistant per pass (static final state when reduced motion)
+(function(){
+  var st=document.getElementById('sgeo-stage');if(!st)return;
+  var tabs=[].slice.call(st.querySelectorAll('.sgeo-tab')),pns=[].slice.call(st.querySelectorAll('.sgeo-pn')),
+      who=st.querySelector('.sgeo-who'),inp=st.querySelector('.sgeo-type'),ph=inp.textContent,q=st.querySelector('.sgeo-q').textContent,
+      S=['sgeo-s1','sgeo-s2','sgeo-s3','sgeo-s4','sgeo-s5','sgeo-out'],cur=0,ev=[],el=0,timer=null,
+      anim=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function show(i){cur=i;
+    tabs.forEach(function(t,k){t.classList.toggle('sgeo-on',k===i);t.setAttribute('aria-selected',k===i)});
+    pns.forEach(function(p,k){p.classList.toggle('sgeo-on',k===i)});
+    who.querySelector('.sgeo-mk').textContent=tabs[i].querySelector('.sgeo-mk').textContent;who.querySelector('b').textContent=tabs[i].dataset.n}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){anim?start(i):show(i)})});
+  var rp=st.querySelector('.sgeo-replay');
+  if(!anim){rp.hidden=true;return}
+  // split streamed text into words, numbered per panel
+  var counts=pns.map(function(p){var n=0;
+    [].slice.call(p.querySelectorAll('[data-stream]')).forEach(function walk(el){[].slice.call(el.childNodes).forEach(function(nd){
+      if(nd.nodeType===3){var f=document.createDocumentFragment();nd.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}var s=document.createElement('span');s.className='sgeo-w';s.style.setProperty('--w',n++);s.textContent=w;f.appendChild(s)});el.replaceChild(f,nd)}
+      else walk(nd)})});
+    return n});
+  function at(t,fn){ev.push([t,fn])}
+  function add(c){return function(){st.classList.add(c)}}
+  function start(i){
+    st.classList.add('sgeo-reset');S.forEach(function(c){st.classList.remove(c)});st.classList.remove('sgeo-auto');
+    show(i);inp.textContent='';inp.classList.add('sgeo-typing');
+    void st.offsetWidth;st.classList.remove('sgeo-reset');
+    ev=[];el=0;var t=200;
+    q.split('').forEach(function(ch,k){at(t+k*18,function(){inp.textContent=q.slice(0,k+1)})});
+    t+=q.length*18+250;
+    at(t,function(){inp.textContent=ph;inp.classList.remove('sgeo-typing');st.classList.add('sgeo-s1')});
+    at(t+=400,add('sgeo-s2'));
+    at(t+=1000,add('sgeo-s3'));
+    at(t+=counts[i]*55+500,add('sgeo-s4'));
+    at(t+=1000,add('sgeo-s5'));
+    at(t+=1900+4000,add('sgeo-out'));
+    at(t+=650,function(){start((cur+1)%tabs.length)});
+    st.style.setProperty('--dur',t+'ms');st.classList.add('sgeo-auto');
+  }
+  function first(){
+    st.classList.add('sgeo-reset');show(0);S.slice(0,5).forEach(function(c){st.classList.add(c)});
+    void st.offsetWidth;st.classList.remove('sgeo-reset');
+    ev=[];el=0;at(6500,add('sgeo-out'));at(7100,function(){start(1)});
+    st.style.setProperty('--dur','6500ms');st.classList.add('sgeo-auto');
+  }
+  function tick(){el+=60;while(ev.length&&ev[0][0]<=el)ev.shift()[1]()}
+  var seen=false,inview=false;
+  function sync(){var on=inview&&!document.hidden;
+    if(on&&!timer){if(!seen){seen=true;first()}timer=setInterval(tick,60)}
+    else if(!on&&timer){clearInterval(timer);timer=null}
+    st.classList.toggle('sgeo-paused',!on)}
+  st.classList.add('sgeo-anim');
+  rp.addEventListener('click',function(){start(cur)});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){inview=es[0].isIntersecting;sync()},{threshold:.15}).observe(st)}else{inview=true}
+  document.addEventListener('visibilitychange',sync);sync();
+})();
+(function(){var a=document.getElementById('sgeo-jump'),i=document.getElementById('name');if(a&&i)a.addEventListener('click',function(){setTimeout(function(){i.focus({preventScroll:true})},500)});})();
+</script>
+<script>
+(function(){
+  var sc=document.querySelectorAll('.agx-sc');if(!sc.length)return;
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(rm||!('IntersectionObserver' in window)){sc.forEach(function(s){s.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var s=e.target;
+    if(e.isIntersecting){if(!s._t){s.classList.add('on');s._t=setInterval(function(){s.classList.remove('on');void s.offsetWidth;s.classList.add('on')},9000)}}
+    else{clearInterval(s._t);s._t=0;s.classList.remove('on')}
+  })},{threshold:.35});
+  sc.forEach(function(s){io.observe(s)});
+})();
+// recommendation calculator: visitor's own numbers only
+(function(){
+  var g=function(i){return document.getElementById(i)},r=g('sgeo-r'),c=g('sgeo-c'),o=g('sgeo-o'),a=g('sgeo-a');if(!r)return;
+  var n=function(v){return Math.round(v).toLocaleString('en-US')};
+  function run(){
+    var orders=r.value*(c.value/100)*(o.value/100),sales=orders*a.value;
+    g('sgeo-r-o').textContent=n(+r.value);g('sgeo-c-o').textContent=c.value+'%';g('sgeo-o-o').textContent=o.value+'%';g('sgeo-a-o').textContent='$'+a.value;
+    g('sgeo-n').textContent=n(orders);g('sgeo-m').textContent='$'+n(sales);g('sgeo-k').textContent='$'+n(sales*.3);
+  }
+  [r,c,o,a].forEach(function(e){e.addEventListener('input',run)});run();
+})();
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/line.js"></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Analyst — Antler AI agent that finds what is costing your restaurant orders</title>
+<meta name="description" content="The Analyst is the Antler AI agent that audits your Google listing, reviews, website and nearby competitors, then tells you in plain words what to fix first. Start with a free AI audit.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kit/tokens.css">
+<link rel="stylesheet" href="assets/line.css">
+<link rel="stylesheet" href="assets/kit/characters/antler-signatures.css">
+<link rel="stylesheet" href="assets/agents.css">
+<style>
+/* Analyst page only. Prefix: aga- */
+#agp-char .tine{transform-box:view-box;transition:transform .45s var(--sig-ease-spring)}
+@media(hover:hover){#agp-char:hover .tine{transform:scaleY(1.1)}#agp-char:hover .tine:nth-of-type(2){transition-delay:50ms}#agp-char:hover .tine:nth-of-type(3){transition-delay:100ms}#agp-char:hover .tine:nth-of-type(4){transition-delay:150ms}}
+.aga-rep{border-radius:20px;border:1px solid var(--line);background:var(--canvas);overflow:hidden}
+.aga-rep .agp-smp{font-size:13px;flex:none}
+.aga-top{display:flex;align-items:center;gap:12px;padding:16px;background:#fff;border-bottom:1px solid var(--line)}
+.aga-top img{width:44px;height:44px;flex:none}
+.aga-top div{flex:1;min-width:0}
+.aga-top small{display:block;font-size:13px;font-weight:600;color:var(--slate)}
+.aga-top b{display:block;font-family:var(--font-display);font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+.aga-body{padding:16px;display:grid;gap:10px;min-height:380px;align-content:start}
+.aga-lab{margin-top:6px;font-size:13px;font-weight:700;color:var(--slate)}
+.aga-lab:first-child{margin-top:0}
+.aga-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff}
+.aga-row>svg{flex:none;width:20px;height:20px;color:var(--blue-700)}
+.aga-row p{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+.aga-row p small{display:block;margin-top:2px;font-size:13.5px;font-weight:400;color:var(--slate)}
+.aga-cap{display:inline-block}.aga-cap::first-letter{}
+.aga-d1{transition-delay:.18s}.aga-d2{transition-delay:.36s}
+.aga-fix{padding:14px;border-radius:16px;background:var(--surface-sky)}
+.aga-fix h4{margin:0;font-family:var(--font-display);font-weight:500;font-size:20px;letter-spacing:-.01em}
+.aga-fix ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;counter-reset:aga}
+.aga-fix li{counter-increment:aga;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#fff;font-size:15px;font-weight:600;line-height:1.35}
+.aga-fix li::before{content:counter(aga);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700}
+.aga-who{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--canvas);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.aga-who img{width:24px;height:24px}
+.aga-fix small{display:block;margin-top:10px;font-size:13.5px;color:var(--slate)}
+.aga-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.aga-end a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blue-button);color:#fff;font-weight:600;font-size:15px}
+.aga-end a:focus-visible{outline:0;box-shadow:var(--focus)}
+main .agp-hero h1{font-size:clamp(2.3rem,4.1vw,3.6rem)!important;line-height:1.05}
+.agp-stage .agp-chip{font-size:13px}
+@media(max-width:600px){
+  .aga-row{flex-wrap:wrap;padding:12px}
+  .aga-row p{flex-basis:calc(100% - 32px)}
+  .aga-row .chip-status{margin-left:32px}
+  .aga-fix li{grid-template-columns:26px minmax(0,1fr)}
+  .aga-who{grid-column:2;justify-self:start}
+  .aga-top b{font-size:20px}
+  .aga-end a{width:100%;justify-content:center}
+  .agp-stage .agp-say{top:-14px}.agp-stage .agp-chip.c1{top:22%}
+}
+@media(prefers-reduced-motion:reduce){#agp-char .tine,.aga-d1,.aga-d2{transition:none}}
+/* v2 scenes */
+.aga-gl{flex:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-2);overflow:hidden}
+.aga-glp{position:relative;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:2px;height:84px}
+.aga-glp img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.aga-glp img:first-child{grid-row:span 2}
+.aga-glb{position:absolute;left:8px;top:8px;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.94);font:600 11px/1 var(--font-text);color:var(--ink)}
+.aga-glh{padding:9px 12px 0}
+.aga-glh b{display:block;font:500 18px/1.15 var(--font-display);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aga-glh small{font-size:12px;color:var(--slate)}
+.aga-gla{display:flex;gap:6px;padding:8px 12px 9px}
+.aga-gla>span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:4px;height:28px;border-radius:99px;border:1px solid var(--line);font:600 11.5px/1 var(--font-text);color:var(--blue-700)}
+.aga-gla svg{width:13px;height:13px;flex:none}
+.aga-gla em{position:absolute;right:-2px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--status-attention-fg);border:2px solid #fff}
+.aga-glr{display:flex;align-items:center;gap:8px;padding:5px 12px;border-top:1px solid var(--line);min-height:34px}
+.aga-glr>span:first-child{flex:none;width:74px;font:600 12px/1.2 var(--font-text);color:var(--slate)}
+.aga-glr b{flex:1;min-width:0;font:600 12.5px/1.2 var(--font-text);color:var(--ink)}
+.aga-glr .chip-status{font-size:11.5px;padding:4px 7px}
+.aga-ch{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-2);padding:14px}
+.aga-chh b{display:block;font:500 19px/1.1 var(--font-display);letter-spacing:-.01em}
+.aga-chh small{font-size:12px;color:var(--slate)}
+.aga-plot{position:relative;flex:1;min-height:0;margin:14px 0 0 36px;display:flex;justify-content:space-around;align-items:flex-end;gap:14px;padding:0 10px;border-bottom:1.5px solid var(--ink);background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.aga-ax{position:absolute;left:-36px;top:-5px;bottom:-5px;width:30px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;font:600 10.5px/1 var(--font-text);color:var(--slate)}
+.aga-st2{flex:1;max-width:108px;height:100%;display:flex;flex-direction:column;gap:2px;transform-origin:bottom;transform:scaleY(0)}
+.agx-sc.on .aga-st2{animation:agx-grow .9s var(--ease-out) both;animation-delay:calc(var(--d,0)*1s)}
+.aga-st2 i{display:grid;place-items:center;font-style:normal;text-align:center}
+.aga-keep{flex:1;background:var(--blue-button);color:#fff;border-radius:10px 10px 0 0;font:600 11.5px/1.2 var(--font-text)}
+.aga-keep b{display:block;font:500 34px/1 var(--font-display);letter-spacing:-.03em}
+.aga-keep.aga-app{background:var(--navy-3);border-radius:0;color:#c9d2f5}
+.aga-fee{flex:0 0 30%;border-radius:10px 10px 0 0;background:repeating-linear-gradient(135deg,var(--status-attention-fg) 0 2px,var(--status-attention-bg) 2px 7px)}
+.aga-fee b{padding:4px 7px;border-radius:99px;background:#fff;color:var(--ink);font:500 15px/1 var(--font-display);white-space:nowrap;box-shadow:var(--sh-1)}
+.aga-xl{display:flex;justify-content:space-around;gap:14px;margin-left:36px;padding:7px 10px 0}
+.aga-xl span{flex:1;max-width:108px;text-align:center;font:600 12.5px/1.2 var(--font-text);color:var(--ink)}
+.aga-lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font:500 11.5px/1 var(--font-text);color:var(--slate)}
+.aga-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--blue-button)}
+.aga-lg i.n{background:var(--navy-3)}.aga-lg i.h{background:repeating-linear-gradient(135deg,var(--status-attention-fg) 0 1.5px,var(--status-attention-bg) 1.5px 4px)}
+.aga-fl{flex:none;display:flex;flex-direction:column;gap:8px}
+.aga-flh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--navy);color:#fff;box-shadow:var(--sh-2)}
+.aga-flh img{width:34px;height:34px;flex:none}
+.aga-flh div{flex:1;min-width:0}
+.aga-flh b{display:block;font:500 18px/1.1 var(--font-display)}
+.aga-flh small{display:block;margin-top:2px;font-size:12px;color:var(--blue-300);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aga-n{flex:none;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.14);font:600 12px/1 var(--font-text)}
+.aga-lc{text-transform:lowercase}
+.aga-fx{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh-1)}
+.aga-th{flex:none;width:46px;height:46px;border-radius:11px;object-fit:cover;display:grid;place-items:center;background:var(--blue-50);color:var(--blue-700)}
+.aga-th .agx-btn{padding:5px 7px;font-size:10.5px}
+.aga-th svg{width:24px;height:24px;fill:#FFB627;stroke:#FFB627}
+.aga-th-r{background:#FFF1C9}
+.aga-fx>div{flex:1;min-width:0}
+.aga-fx .agx-t{font-size:13.5px;line-height:1.25}
+.aga-to{display:flex;align-items:center;gap:5px;margin-top:5px;font:600 12px/1 var(--font-text);color:var(--slate)}
+.aga-to img{width:20px;height:20px}
+.aga-to svg{width:13px;height:13px;color:var(--blue-700)}
+.aga-ok{flex:none;padding:7px 10px;border-radius:99px;border:1.5px solid var(--blue-button);color:var(--blue-700);font:600 12px/1 var(--font-text)}
+/* v2 weekly report cards (scale with the tile, like .sp) */
+.sp.aga-r{background:#fff;color:var(--ink);padding:7%;display:flex;flex-direction:column}
+.aga-rk{display:block;font:600 max(8px,2.9cqw)/1 var(--font-text);letter-spacing:0;color:var(--blue-700)}
+.aga-rt{display:block;margin-top:2.4cqw;font:500 9.4cqw/1 var(--font-display);letter-spacing:-.02em}
+.aga-rt em{font-style:italic;color:var(--blue-button)}
+.aga-rs{position:absolute;z-index:2;right:5cqw;top:5cqw;padding:1.6cqw 2.6cqw;border-radius:99px;background:var(--ink);color:#fff;font:600 max(8px,2.7cqw)/1 var(--font-text)}
+.aga-rf{display:block;flex:none;margin-top:3cqw;font:500 max(8px,2.8cqw)/1.2 var(--font-text);color:var(--slate)}
+.sp.aga-r1{background:radial-gradient(120% 90% at 100% 0,#1c3a9c 0,transparent 55%),var(--navy);color:#fff}
+.aga-r1 .aga-rk,.aga-r1 .aga-rt em{color:var(--blue-300)}.aga-r1 .aga-rs{background:rgba(255,255,255,.16)}.aga-r1 .aga-rf{color:#aab4dc}
+.aga-vb{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5cqw;margin-top:4cqw;border-bottom:.5cqw solid rgba(255,255,255,.34);padding:0 3cqw}
+.aga-vb div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-height:0}
+.aga-vb b{font:500 8cqw/1 var(--font-display);margin-bottom:1.6cqw}
+.aga-vb i{flex:none;width:100%;height:calc(var(--h)*1%);border-radius:2.4cqw 2.4cqw 0 0;background:var(--blue-button)}
+.aga-vb i.p{background:var(--blue-300)}.aga-vb i.a{background:#D5DCF3}
+.aga-vl{display:grid;grid-template-columns:repeat(3,1fr);gap:5cqw;padding:2.4cqw 3cqw 0;text-align:center;font:600 max(8px,3.1cqw)/1.2 var(--font-text);color:#dfe5fa}
+.aga-r2 ol{list-style:none;margin:4cqw 0 0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+.aga-r2 li{display:grid;grid-template-columns:6cqw 13cqw minmax(0,1fr);gap:3cqw;align-items:center}
+.aga-r2 li>i{font:italic 500 8cqw/1 var(--font-display);color:var(--blue-button)}
+.aga-r2 li img{width:13cqw;height:13cqw;border-radius:50%}
+.aga-r2 li b{display:block;font:600 max(9px,3.8cqw)/1.15 var(--font-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aga-r2 li span{display:flex;align-items:center;gap:2cqw;margin-top:1.5cqw;font:600 max(8px,2.9cqw)/1 var(--font-text);color:var(--slate);white-space:nowrap}
+.aga-r2 li em{display:block;flex:none;height:1.6cqw;width:calc(var(--w)*.36cqw);border-radius:99px;background:var(--blue-button)}
+.sp.aga-r3{background:#F4EFE6}
+.aga-q{position:absolute;right:4%;bottom:-30%;font:500 60cqw/1 var(--font-display);color:var(--blue-button);opacity:.1;pointer-events:none}
+.aga-rl{margin:6cqw 0 2.6cqw;font:600 max(8px,3.3cqw)/1 var(--font-text);color:var(--slate);position:relative}
+.aga-tags{position:relative;display:flex;flex-wrap:wrap;gap:2.2cqw;align-items:center}
+.aga-tags>span{display:inline-flex;align-items:center;gap:2cqw;padding:2.4cqw 2.4cqw 2.4cqw 3.8cqw;border-radius:99px;background:var(--blue-button);color:#fff;font:600 max(8px,4.1cqw)/1 var(--font-text);white-space:nowrap}
+.aga-tags>span.lg{font:500 7.4cqw/1 var(--font-display);padding:2.6cqw 2.6cqw 2.6cqw 4.4cqw;background:var(--navy)}
+.aga-tags b{font:600 max(8px,2.8cqw)/1 var(--font-text);padding:1.2cqw 1.8cqw;border-radius:99px;background:rgba(255,255,255,.22)}
+.aga-tags.bad>span{background:var(--status-attention-bg);color:var(--status-attention-fg)}.aga-tags.bad b{background:rgba(122,58,99,.14)}
+.aga-r3 .aga-rf{margin-top:auto;position:relative}
+.sp.aga-r4{background:var(--blue-100)}
+.aga-sr{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;margin-top:4cqw}
+.aga-sr div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.6cqw 2cqw}
+.aga-sr div>span{display:inline-flex;align-items:center;gap:1.8cqw;justify-self:start;max-width:100%;padding:1.8cqw 3cqw;border-radius:99px;background:#fff;font:600 max(8px,3.4cqw)/1.1 var(--font-text);text-transform:lowercase;white-space:nowrap}
+.aga-sr svg{width:3.6cqw;height:3.6cqw;flex:none;color:var(--slate)}
+.aga-sr b{font:500 5.4cqw/1 var(--font-display)}
+.aga-sr i{grid-column:1/-1;height:1.4cqw;border-radius:99px;background:rgba(45,104,247,.18);position:relative;overflow:hidden}
+.aga-sr i::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--w)*1%);border-radius:99px;background:var(--blue-button)}
+.sp.aga-r5{background:var(--blue-button);color:#fff}
+.aga-r5 .aga-rk{color:#dfe8ff}.aga-r5 .aga-rt em{color:var(--navy)}.aga-r5 .aga-rf{color:#dfe8ff}
+.aga-dn{position:relative;flex:1;min-height:0;display:grid;place-items:center;margin-top:3cqw}
+.aga-dn svg{height:100%;aspect-ratio:1;rotate:-90deg}
+.aga-dn div{position:absolute;text-align:center}
+.aga-dn b{display:block;font:500 13cqw/1 var(--font-display);letter-spacing:-.03em}
+.aga-dn small{font:600 max(8px,3cqw)/1 var(--font-text)}
+.aga-lg5{display:flex;justify-content:space-between;gap:3cqw;margin-top:3cqw;font:600 max(8px,3.1cqw)/1.2 var(--font-text)}
+.aga-lg5 i{display:inline-block;width:2.6cqw;height:2.6cqw;border-radius:50%;margin-right:1.4cqw;background:#fff}.aga-lg5 i.f{background:rgba(10,18,48,.5)}
+.sp.aga-r6{padding:0}
+.aga-r6h{position:relative;height:34%;flex:none}
+.aga-r6h img{width:100%;height:100%}
+.aga-r6h::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,32,.25),rgba(8,12,32,.82))}
+.aga-r6h div{position:absolute;z-index:1;left:7cqw;right:7cqw;bottom:4cqw;color:#fff}
+.aga-r6h .aga-rk{color:#dfe8ff}.aga-r6h .aga-rt em{color:var(--blue-300)}
+.aga-r6h .aga-rs{background:rgba(255,255,255,.92);color:var(--ink)}
+.aga-r6 ul{list-style:none;margin:0;padding:1cqw 7cqw 0;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around}
+.aga-r6 li{display:grid;grid-template-columns:minmax(0,1fr) 24cqw 15cqw;gap:3cqw;align-items:center}
+.aga-r6 li b{display:block;font:600 max(9px,4cqw)/1.1 var(--font-text)}
+.aga-r6 li small{display:block;margin-top:1cqw;font:500 max(8px,2.8cqw)/1 var(--font-text);color:var(--slate)}
+.aga-r6 svg{width:24cqw;height:8cqw;color:var(--blue-button);overflow:visible}
+.aga-r6 strong{font:500 7cqw/1 var(--font-display);text-align:right}
+.aga-r6 .aga-rf{padding:0 7cqw 5cqw;margin-top:1cqw}
+/* v2 "can do" mocks */
+.aga-smp{position:absolute;right:0;top:0;font-size:11px;padding:3px 8px;opacity:.9}
+.agb-vis.aga-v-list,.agb-vis.aga-v-guests,.agb-vis.aga-v-web,.agb-vis.aga-v-week{padding-top:26px}
+.agb-dk .aga-smp{background:rgba(255,255,255,.16)}
+.aga-v-audit{padding:6px 22px 6px 0}
+.aga-au{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-3);overflow:hidden;rotate:1.5deg}
+.aga-auw{position:relative}
+.aga-f1{right:-12px;top:-12px}.aga-f2{left:-14px;bottom:-13px;background:var(--blue-button);animation-delay:-2s}
+.aga-aup{margin:0;padding:12px 14px 14px;font:500 16px/1.35 var(--font-display);color:var(--ink);background:var(--blue-50)}
+.aga-aup small{display:block;margin-bottom:5px;font:600 12px/1 var(--font-text);color:var(--blue-700)}
+.aga-auh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.aga-auh img{width:36px;height:36px;flex:none}
+.aga-auh div{min-width:0}
+.aga-auh small{display:block;font:600 12px/1 var(--font-text);color:var(--slate);margin-bottom:3px}
+.aga-auh b{display:block;font:500 18px/1.15 var(--font-display);letter-spacing:-.01em}
+.aga-aur{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:600 13.5px/1.2 var(--font-text);color:var(--ink)}
+.aga-aur svg{width:18px;height:18px;color:var(--blue-700);flex:none}
+.aga-aur .chip-status{margin-left:auto;font-size:12px;padding:5px 8px}
+.aga-auf{display:flex;align-items:center;gap:7px;padding:12px 14px;background:var(--navy);color:#fff;font:500 17px/1 var(--font-display)}
+.aga-auf i{font:600 12px/1 var(--font-text);width:22px;height:22px;border-radius:50%;background:var(--blue-button);display:grid;place-items:center}
+.aga-auf i:first-of-type{margin-left:4px}
+.aga-auf span{margin-left:auto;display:flex}
+.aga-auf img{width:26px;height:26px;margin-left:-7px;border-radius:50%;border:2px solid var(--navy);background:#fff}
+.aga-v-list{gap:8px}
+.aga-diff{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:12px;border-radius:16px;background:#fff;color:var(--ink)}
+.aga-diff div{padding:11px 8px;border-radius:12px;background:var(--canvas);text-align:center}
+.aga-diff small{display:block;font:600 12px/1 var(--font-text);color:var(--slate)}
+.aga-diff b{display:block;margin-top:7px;font:500 21px/1 var(--font-display);letter-spacing:-.01em}
+.aga-diff>i{font:600 20px/1 var(--font-text);color:var(--status-attention-fg)}
+.aga-diff>span{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13.5px/1.2 var(--font-text)}
+.aga-diff .chip-status{background:var(--status-attention-bg);color:var(--status-attention-fg)}
+.aga-lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.08);font:600 13.5px/1.2 var(--font-text);color:#eef1ff}
+.aga-lrow>span:first-child{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.aga-lrow svg{width:14px;height:14px;color:var(--blue-300)}
+.aga-lrow .chip-status,.aga-diff .chip-status{font-size:12px;padding:5px 8px}
+.aga-v-list .agb-q span{text-transform:lowercase}
+.aga-v-list .agb-q em{margin-left:auto;font:600 12px/1 var(--font-text);color:var(--blue-300);font-style:normal}
+.aga-rev{margin-bottom:10px;padding:12px 14px;border-radius:16px 16px 16px 4px;background:var(--canvas);font:500 15.5px/1.5 var(--font-display);color:var(--ink)}
+.aga-rvh{display:flex;align-items:center;gap:8px;margin-bottom:6px;font:600 12px/1 var(--font-text);color:var(--slate)}
+.aga-rvh b{color:#FFB627;font-size:13px;letter-spacing:.08em}
+.aga-rev mark{background:var(--blue-100);color:var(--blue-800);padding:1px 3px;border-radius:5px}
+.aga-rev mark.bad{background:var(--status-attention-bg);color:var(--status-attention-fg)}
+.aga-lb{margin:0 0 7px;font:600 12px/1 var(--font-text);color:var(--slate)}
+.aga-ct{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}
+.aga-ct>span{padding:7px 10px;border-radius:99px;background:var(--blue-100);color:var(--blue-800);font:600 12.5px/1 var(--font-text)}
+.aga-ct.bad>span{background:var(--status-attention-bg);color:var(--status-attention-fg)}
+.aga-split{display:flex;gap:2px;height:32px}
+.aga-split span{display:grid;place-items:center;font:600 12px/1 var(--font-text);color:#fff;white-space:nowrap}
+.aga-split span:first-child{flex:58;background:var(--navy);border-radius:9px 4px 4px 9px}.aga-split span:last-child{flex:42;background:var(--blue-button);border-radius:4px 9px 9px 4px}
+.aga-fn{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.aga-fn span{box-sizing:border-box;display:flex;align-items:center;height:28px;padding:0 10px;border-radius:4px 9px 9px 4px;background:var(--blue-button);color:#fff;font:600 12.5px/1 var(--font-text);width:calc(var(--w)*1%);white-space:nowrap}
+.aga-fn span.lo{background:var(--blue-100);color:var(--blue-800)}
+.aga-fn em{font:600 12px/1 var(--font-text);font-style:normal;padding:5px 8px;border-radius:99px;background:var(--status-attention-bg);color:var(--status-attention-fg)}
+.aga-most{gap:10px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line);align-items:flex-start}
+.aga-most>div{flex:1;min-width:0}
+.aga-most .agx-s{font-size:12px}
+.aga-wkh{display:flex;align-items:center;gap:9px}
+.aga-wkh img{width:28px;height:28px}
+.aga-hb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 10px;align-items:center;margin-top:11px;font:600 12px/1 var(--font-text);color:var(--slate)}
+.aga-hb i{height:12px;width:calc(var(--w)*1%);border-radius:2px 6px 6px 2px;background:var(--blue-button)}.aga-hb i.n{background:var(--navy-3)}
+.aga-top3{list-style:none;margin:11px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;counter-reset:t}
+.aga-top3 li{counter-increment:t;display:flex;gap:8px;align-items:center;font:600 12.5px/1.25 var(--font-text);color:var(--ink)}
+.aga-top3 li::before{content:counter(t);flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--font-text)}
+body.line .aga-calc-h{font:500 clamp(24px,2.6vw,32px)/1.1 var(--font-display);letter-spacing:-.01em;color:#fff;margin:0 0 20px}
+@media(max-width:1180px){#action .agx-st{height:480px}}
+@media(max-width:900px){.aga-v-audit{padding:6px 10px 14px}}
+@media(max-width:600px){
+  .spg.aga-spg{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+  .aga-spg::-webkit-scrollbar{display:none}
+  .aga-spg figure{scroll-snap-align:center}
+  .aga-spg figure:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.aga-st2{transform:none!important;animation:none!important}}
+</style>
+<link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/kit/logo/apple-touch-icon-180.png">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="line" data-frame="a">
+
+<div class="nav wrap"><div class="bar">
+  <a class="brand" href="home.html"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a>
+  <nav aria-label="Main">
+    <div class="dd wide"><button type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu mega live"><div class="lgrid"><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></div><a class="lphoto" href="home.html#top"><img src="assets/live/menu-kitchen.jpg" alt="Restaurant kitchen team" loading="lazy"><span><b>Powered by Antler AI</b><small>Run my free AI audit →</small></span></a></div></div>
+    <a href="home.html#results">Results</a><a href="home.html#math">Pricing</a>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Partners <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></div></div>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></div></div>
+  </nav>
+  <div class="r"><a class="tel" href="tel:+16506293578">(650) 629-3578</a><a class="login" href="login.html">Log in</a><a class="btn dark" href="home.html#top">Free AI audit</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</div>
+<div class="mnav" hidden><details open><summary>Services</summary><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></details><a class="ml" href="home.html#results">Results</a><a class="ml" href="home.html#math">Pricing</a><details><summary>Partners</summary><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></details><details><summary>Resources</summary><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></details><a class="ml" href="login.html">Log in</a><a class="ml" href="tel:+16506293578">(650) 629-3578</a></div></div>
+
+<main>
+
+<div class="wrap">
+  <header class="agp-hero">
+    <div>
+      <span class="agp-kick"><i></i><span data-a>On shift at your restaurant, every day</span></span>
+      <h1 data-a>Meet the Analyst. <em>It finds what is costing you orders and what to fix first.</em></h1>
+      <p class="agp-sub" data-a>One AI agent that audits your Google listing, reviews, website and nearby competitors, keeps track of your orders, dishes, delivery-app fees and repeat guests, and tells you in plain words what to fix first. Nothing changes without your OK.</p>
+      <form class="ask" id="agp-hero-form" onsubmit="return false"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg><label class="sr" for="agp-h">Your restaurant’s name</label><input id="agp-h" type="text" placeholder="Your restaurant’s name" autocomplete="organization"><button class="btn" type="submit"><span data-a>Put the Analyst to work</span></button></form>
+      <p class="agp-fine">The AI audit is free. The Analyst is the agent that runs it.</p>
+    </div>
+    <div class="agp-stage" aria-hidden="true">
+      <button type="button" class="agp-char agp-live sig-analyst" id="agp-char" aria-label="The Analyst. Tap to see its bar-chart antlers rise" data-hello="Hi, I’m the Analyst." data-lines="Checking the books.|Found one. Easy fix.|Reviews, read.|Wrong hours on Google. Noted.|Adding it to your fix list." data-done="Your audit is ready to read."><span class="agp-pose" data-pose="working"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 116 116" role="img" aria-labelledby="ana-working-dark-title"><title id="ana-working-dark-title">Antler Analyst, the manager, working, on navy</title><g id="ana-working-dark-tine-1" class="tine" style="--i:1;transform-origin:30px 56px"><rect x="26" y="46" width="8" height="14" rx="3.4" fill="#FFFFFF"/></g><g id="ana-working-dark-tine-2" class="tine" style="--i:2;transform-origin:41px 56px"><rect x="37" y="39" width="8" height="21" rx="3.4" fill="#FFFFFF"/></g><g id="ana-working-dark-tine-3" class="tine" style="--i:3;transform-origin:52px 56px"><rect x="48" y="31" width="8" height="29" rx="3.4" fill="#FFFFFF"/></g><g id="ana-working-dark-tine-4" class="tine" style="--i:4;transform-origin:63px 56px"><rect x="59" y="21" width="8" height="39" rx="3.4" fill="#2F6BFF"/></g><g id="ana-working-dark-feet"><ellipse cx="30" cy="101.5" rx="11" ry="4.5" fill="#4468C8"/><ellipse cx="70" cy="101.5" rx="11" ry="4.5" fill="#4468C8"/></g><g id="ana-working-dark-ears"><ellipse cx="7" cy="66" rx="8" ry="5.5" fill="#5C86F0" transform="rotate(25 7 66)"/><ellipse cx="93" cy="66" rx="8" ry="5.5" fill="#5C86F0" transform="rotate(-25 93 66)"/><ellipse cx="7" cy="66" rx="4" ry="2.6" fill="#DCE6FF" transform="rotate(25 7 66)"/><ellipse cx="93" cy="66" rx="4" ry="2.6" fill="#DCE6FF" transform="rotate(-25 93 66)"/></g><g id="ana-working-dark-body"><ellipse cx="50" cy="77" rx="45" ry="24" fill="#5C86F0"/></g><g id="ana-working-dark-face"><ellipse cx="35" cy="72" rx="6.6" ry="7.6" fill="#FFFFFF"/><ellipse cx="37.2" cy="75" rx="3.696" ry="4.256" fill="#0D1326"/><ellipse cx="36.144000000000005" cy="73.328" rx="0.9899999999999999" ry="0.9899999999999999" fill="#FFFFFF"/><ellipse cx="65" cy="72" rx="6.6" ry="7.6" fill="#FFFFFF"/><ellipse cx="67.2" cy="75" rx="3.696" ry="4.256" fill="#0D1326"/><ellipse cx="66.144" cy="73.328" rx="0.9899999999999999" ry="0.9899999999999999" fill="#FFFFFF"/><path fill="#0D1326" d="M29 60.400000000000006Q35 56.400000000000006 41 60.400000000000006Q35 58.00000000000001 29 60.400000000000006Z"/><path fill="#0D1326" d="M59 60.400000000000006Q65 56.400000000000006 71 60.400000000000006Q65 58.00000000000001 59 60.400000000000006Z"/><path fill="#0D1326" d="M42.0 87Q50.0 97 58.0 87Q50.0 92 42.0 87Z"/><path fill="#0D1326" fill-rule="evenodd" d="M24.2 72a10.8 10.8 0 1 0 21.6 0a10.8 10.8 0 1 0 -21.6 0ZM28.6 72a6.3999999999999995 6.3999999999999995 0 1 0 12.799999999999999 0a6.3999999999999995 6.3999999999999995 0 1 0 -12.799999999999999 0Z"/><path fill="#0D1326" fill-rule="evenodd" d="M54.2 72a10.8 10.8 0 1 0 21.6 0a10.8 10.8 0 1 0 -21.6 0ZM58.6 72a6.3999999999999995 6.3999999999999995 0 1 0 12.799999999999999 0a6.3999999999999995 6.3999999999999995 0 1 0 -12.799999999999999 0Z"/><path fill="#0D1326" d="M55.90 69.70L56.40 69.80L56.82 70.08L57.10 70.50L57.20 71.00L57.10 71.50L56.82 71.92L56.40 72.20L55.90 72.30L44.10 72.30L43.60 72.20L43.18 71.92L42.90 71.50L42.80 71.00L42.90 70.50L43.18 70.08L43.60 69.80L44.10 69.70Z"/></g><g id="ana-working-dark-arm-r"><path fill="#5C86F0" d="M90.25 92.00L89.93 93.63L89.01 95.01L87.63 95.93L86.00 96.25L84.37 95.93L82.99 95.01L82.07 93.63L81.75 92.00L81.75 88.00L82.07 86.37L82.99 84.99L84.37 84.07L86.00 83.75L87.63 84.07L89.01 84.99L89.93 86.37L90.25 88.00Z"/><ellipse cx="86" cy="92" rx="5" ry="5" fill="#5C86F0"/></g><g id="ana-working-dark-prop-clipboard"><rect x="72" y="70" width="22" height="30" rx="3.5" fill="#0D1326"/><rect x="75" y="74" width="16" height="23" rx="2" fill="#FFFFFF"/><rect x="79" y="68" width="8" height="5" rx="2" fill="#6B7385"/><rect x="78" y="79" width="10" height="2.8" rx="1.4" fill="#B9C6E6"/><rect x="78" y="85" width="8" height="2.8" rx="1.4" fill="#B9C6E6"/><rect x="78" y="91" width="12" height="2.8" rx="1.4" fill="#2F6BFF"/></g><g id="ana-working-dark-prop-magnifier"><ellipse cx="86" cy="70" rx="12" ry="12" fill="#DCE6FF"/><path fill="#0D1326" d="M91.00 64.40L91.61 64.52L92.13 64.87L92.48 65.39L92.60 66.00L92.48 66.61L92.13 67.13L91.61 67.48L91.00 67.60L80.00 67.60L79.39 67.48L78.87 67.13L78.52 66.61L78.40 66.00L78.52 65.39L78.87 64.87L79.39 64.52L80.00 64.40Z"/><path fill="#7C8DB5" d="M88.00 70.40L88.61 70.52L89.13 70.87L89.48 71.39L89.60 72.00L89.48 72.61L89.13 73.13L88.61 73.48L88.00 73.60L80.00 73.60L79.39 73.48L78.87 73.13L78.52 72.61L78.40 72.00L78.52 71.39L78.87 70.87L79.39 70.52L80.00 70.40Z"/><path fill="#2F6BFF" fill-rule="evenodd" d="M72 70a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM75.4 70a10.6 10.6 0 1 0 21.2 0a10.6 10.6 0 1 0 -21.2 0Z"/><path fill="#2F6BFF" d="M101.84 86.42L102.23 87.63L102.12 88.89L101.55 90.02L100.58 90.84L99.37 91.23L98.11 91.12L96.98 90.55L96.16 89.58L91.16 80.58L90.77 79.37L90.88 78.11L91.45 76.98L92.42 76.16L93.63 75.77L94.89 75.88L96.02 76.45L96.84 77.42Z"/></g></svg></span><span class="agp-pose" data-pose="done" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 116 116" role="img" aria-labelledby="ana-done-dark-title"><title id="ana-done-dark-title">Antler Analyst, the manager, done, on navy</title><g id="ana-done-dark-tine-1" class="tine" style="--i:1;transform-origin:30px 56px"><rect x="26" y="46" width="8" height="14" rx="3.4" fill="#FFFFFF"/></g><g id="ana-done-dark-tine-2" class="tine" style="--i:2;transform-origin:41px 56px"><rect x="37" y="39" width="8" height="21" rx="3.4" fill="#FFFFFF"/></g><g id="ana-done-dark-tine-3" class="tine" style="--i:3;transform-origin:52px 56px"><rect x="48" y="31" width="8" height="29" rx="3.4" fill="#FFFFFF"/></g><g id="ana-done-dark-tine-4" class="tine" style="--i:4;transform-origin:63px 56px"><rect x="59" y="21" width="8" height="39" rx="3.4" fill="#2F6BFF"/></g><g id="ana-done-dark-feet"><ellipse cx="30" cy="101.5" rx="11" ry="4.5" fill="#4468C8"/><ellipse cx="70" cy="101.5" rx="11" ry="4.5" fill="#4468C8"/></g><g id="ana-done-dark-arm-l"><path fill="#5C86F0" d="M0.01 57.45L-0.25 55.81L0.15 54.20L1.13 52.87L2.55 52.01L4.19 51.75L5.80 52.15L7.13 53.13L7.99 54.55L15.99 76.55L16.25 78.19L15.85 79.80L14.87 81.13L13.45 81.99L11.81 82.25L10.20 81.85L8.87 80.87L8.01 79.45Z"/><ellipse cx="4" cy="56" rx="5" ry="5" fill="#5C86F0"/></g><g id="ana-done-dark-ears"><ellipse cx="7" cy="66" rx="8" ry="5.5" fill="#5C86F0" transform="rotate(25 7 66)"/><ellipse cx="93" cy="66" rx="8" ry="5.5" fill="#5C86F0" transform="rotate(-25 93 66)"/><ellipse cx="7" cy="66" rx="4" ry="2.6" fill="#DCE6FF" transform="rotate(25 7 66)"/><ellipse cx="93" cy="66" rx="4" ry="2.6" fill="#DCE6FF" transform="rotate(-25 93 66)"/></g><g id="ana-done-dark-body"><ellipse cx="50" cy="77" rx="45" ry="24" fill="#5C86F0"/></g><g id="ana-done-dark-face"><path fill="#0D1326" d="M27 76Q35 64 43 76Q35 69.5 27 76Z"/><path fill="#0D1326" d="M57 76Q65 64 73 76Q65 69.5 57 76Z"/><path fill="#0D1326" d="M41.0 86Q50.0 100 59.0 86Z"/><path fill="#8FB0FF" d="M46.0 93Q50.0 98 54.0 93Q50.0 91 46.0 93Z"/><path fill="#0D1326" fill-rule="evenodd" d="M24.2 72a10.8 10.8 0 1 0 21.6 0a10.8 10.8 0 1 0 -21.6 0ZM28.6 72a6.3999999999999995 6.3999999999999995 0 1 0 12.799999999999999 0a6.3999999999999995 6.3999999999999995 0 1 0 -12.799999999999999 0Z"/><path fill="#0D1326" fill-rule="evenodd" d="M54.2 72a10.8 10.8 0 1 0 21.6 0a10.8 10.8 0 1 0 -21.6 0ZM58.6 72a6.3999999999999995 6.3999999999999995 0 1 0 12.799999999999999 0a6.3999999999999995 6.3999999999999995 0 1 0 -12.799999999999999 0Z"/><path fill="#0D1326" d="M55.90 69.70L56.40 69.80L56.82 70.08L57.10 70.50L57.20 71.00L57.10 71.50L56.82 71.92L56.40 72.20L55.90 72.30L44.10 72.30L43.60 72.20L43.18 71.92L42.90 71.50L42.80 71.00L42.90 70.50L43.18 70.08L43.60 69.80L44.10 69.70Z"/></g><g id="ana-done-dark-arm-r"><path fill="#5C86F0" d="M90.05 58.42L90.96 57.03L92.33 56.09L93.95 55.75L95.58 56.05L96.97 56.96L97.91 58.33L98.25 59.95L97.95 61.58L89.95 81.58L89.04 82.97L87.67 83.91L86.05 84.25L84.42 83.95L83.03 83.04L82.09 81.67L81.75 80.05L82.05 78.42Z"/><ellipse cx="94" cy="60" rx="5" ry="5" fill="#5C86F0"/></g><g id="ana-done-dark-prop-clipboard"><rect x="70" y="50" width="22" height="30" rx="3.5" fill="#0D1326"/><rect x="73" y="54" width="16" height="23" rx="2" fill="#FFFFFF"/><rect x="77" y="48" width="8" height="5" rx="2" fill="#6B7385"/><rect x="76" y="59" width="10" height="2.8" rx="1.4" fill="#B9C6E6"/><rect x="76" y="65" width="8" height="2.8" rx="1.4" fill="#B9C6E6"/><path fill="#2F6BFF" d="M80.13 72.87L80.48 73.39L80.60 74.00L80.48 74.61L80.13 75.13L79.61 75.48L79.00 75.60L78.39 75.48L77.87 75.13L74.87 72.13L74.52 71.61L74.40 71.00L74.52 70.39L74.87 69.87L75.39 69.52L76.00 69.40L76.61 69.52L77.13 69.87Z"/><path fill="#2F6BFF" d="M84.87 65.87L85.39 65.52L86.00 65.40L86.61 65.52L87.13 65.87L87.48 66.39L87.60 67.00L87.48 67.61L87.13 68.13L80.13 75.13L79.61 75.48L79.00 75.60L78.39 75.48L77.87 75.13L77.52 74.61L77.40 74.00L77.52 73.39L77.87 72.87Z"/></g><g id="ana-done-dark-spark-1" class="spark" style="--i:1;transform-origin:14px 40px"><path fill="#8FB0FF" d="M14 35.5Q14 40 18.5 40Q14 40 14 44.5Q14 40 9.5 40Q14 40 14 35.5Z"/></g><g id="ana-done-dark-spark-2" class="spark" style="--i:2;transform-origin:96px 38px"><path fill="#8FB0FF" d="M96 34.2Q96 38 99.8 38Q96 38 96 41.8Q96 38 92.2 38Q96 38 96 34.2Z"/></g><g id="ana-done-dark-spark-3" class="spark" style="--i:3;transform-origin:4px 88px"><path fill="#8FB0FF" d="M4 85Q4 88 7 88Q4 88 4 91Q4 88 1 88Q4 88 4 85Z"/></g></svg></span></button><span class="agp-say" id="agp-say" aria-hidden="true">Hi, I’m the Analyst.</span>
+      <span class="agp-chip c1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9.5"/><path d="M3 9.5 4.6 4h14.8L21 9.5"/><path d="M3 9.5c0 1.4 1.2 2.5 2.6 2.5s2.6-1.1 2.6-2.5c0 1.4 1.2 2.5 2.6 2.5h.4c1.4 0 2.6-1.1 2.6-2.5 0 1.4 1.2 2.5 2.6 2.5s2.6-1.1 2.6-2.5"/><path d="M10 20v-4.5h4V20"/></svg>
+Google listing checked</span>
+      <span class="agp-chip c2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.1l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8Z"/></svg>
+Reviews read</span>
+      <span class="agp-chip c3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5h-5Z"/><path d="M8.5 11h5M8.5 14.5h2.5"/><circle cx="16" cy="16" r="3"/><path d="M18.2 18.2 20.5 20.5"/></svg>
+Fix list ready</span>
+    </div>
+  </header>
+</div>
+
+<section class="wrap" id="action">
+  <div class="head"><h2>Watch the Analyst at work</h2><p class="sub">Three of its jobs, replayed. Add your restaurant and they use your name and dishes.</p></div>
+  <div class="agp-tailor agb-tailor">
+    <div class="agp-trow"><label for="agp-n2">Your restaurant</label><input id="agp-n2" type="text" placeholder="Restaurant name" autocomplete="organization"></div>
+    <div class="agp-trow"><span>You serve</span><div class="agp-chips" id="agp-cuisine" role="group" aria-label="Cuisine">
+      <button type="button" data-c="med" aria-pressed="true">Mediterranean</button><button type="button" data-c="pizza" aria-pressed="false">Pizza</button><button type="button" data-c="thai" aria-pressed="false">Thai</button><button type="button" data-c="sushi" aria-pressed="false">Sushi</button><button type="button" data-c="mexican" aria-pressed="false">Tacos</button><button type="button" data-c="icecream" aria-pressed="false">Ice cream</button></div></div>
+  </div>
+  <div id="agp-goal" hidden></div><div id="agp-vals" hidden></div>
+  <div class="agx">
+    <article class="agx-sc"><div class="agx-top"><img src="assets/kit/characters/avatars/analyst-avatar-24-light.svg" alt=""><span><b>Analyst</b> · reading your Google listing</span></div>
+      <div class="agx-st aga-s1">
+        <div class="aga-gl agx-scan">
+          <div class="aga-glp"><img data-ph="0" src="assets/food/kabob-plate.jpg" alt=""><img data-ph="1" src="assets/food/shawarma.jpg" alt=""><img data-ph="2" src="assets/food/falafel.jpg" alt=""><span class="aga-glb">Google listing</span></div>
+          <div class="aga-glh"><b data-rn>Maira Mediterranean Grill</b><small>Restaurant · Pickup · Delivery</small></div>
+          <div class="aga-gla"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12.2a1 1 0 0 1-1 .8h-9a1 1 0 0 1-1-.8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Order<em class="agx-a agx-pop" style="--d:2.5"></em></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9.5l3 3v14H6Z"/><path d="M9 9h6M9 12.500h6M9 16h3.500"/></svg>Menu<em class="agx-a agx-pop" style="--d:3"></em></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18"/></svg>Website</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4.500 6.200 2 2 0 0 1 6.500 4Z"/></svg>Call</span></div>
+          <div class="aga-glr"><span>Hours</span><b>Differ from your website</b><span class="chip-status chip-attention agx-a" style="--d:1.9">Flagged</span></div><div class="aga-glr"><span>Order button</span><b>Goes to a delivery app</b><span class="chip-status chip-attention agx-a" style="--d:2.4">Flagged</span></div><div class="aga-glr"><span>Menu link</span><b>Missing</b><span class="chip-status chip-attention agx-a" style="--d:2.9">Flagged</span></div><div class="aga-glr"><span>Photos</span><b>Up to date</b><span class="chip-status chip-positive agx-a" style="--d:3.4">In sync</span></div>
+        </div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.7">Reading the listing</span><span class="chip-status chip-attention agx-a" style="--d:3.9">3 problems flagged</span><span class="chip-status chip-new agx-a" style="--d:4.3">Added to your fix list</span></div>
+      </div>
+      <div class="agx-cap"><h3>Your Google listing, checked line by line</h3><p>Anything that sends a hungry guest somewhere else gets flagged.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><img src="assets/kit/characters/avatars/analyst-avatar-24-light.svg" alt=""><span><b>Analyst</b> · comparing your orders</span></div>
+      <div class="agx-st aga-s2">
+        <div class="aga-ch">
+          <div class="aga-chh"><b>Commission by channel</b><small>Share of each order</small></div>
+          <div class="aga-plot" role="img" aria-label="Direct orders: 0% commission. Delivery apps: up to 30% commission.">
+            <div class="aga-ax"><span>100%</span><span>50%</span><span>0%</span></div>
+            <div class="aga-st2" style="--d:.4"><i class="aga-keep"><span class="agx-a" style="--d:1.2"><b>0%</b>commission</span></i></div>
+            <div class="aga-st2" style="--d:.8"><i class="aga-fee"><b class="agx-a agx-pop" style="--d:1.9">up to 30%</b></i><i class="aga-keep aga-app"><span class="agx-a" style="--d:1.6">what is left</span></i></div>
+          </div>
+          <div class="aga-xl"><span>Direct orders</span><span>Delivery apps</span></div>
+          <div class="aga-lg"><span><i></i>Direct order</span><span><i class="n"></i>App order</span><span><i class="h"></i>Commission</span></div>
+        </div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.5">Comparing your channels</span><span class="chip-status chip-positive agx-a" style="--d:2.7">0% on direct orders</span><span class="chip-status chip-attention agx-a" style="--d:3.1">Apps keep up to 30%</span></div>
+      </div>
+      <div class="agx-cap"><h3>What delivery apps are costing you</h3><p>Direct orders next to app orders, and what the commission added up to.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><img src="assets/kit/characters/avatars/analyst-avatar-24-light.svg" alt=""><span><b>Analyst</b> · writing your fix list</span></div>
+      <div class="agx-st aga-s3">
+        <div class="aga-fl">
+          <div class="aga-flh"><img src="assets/kit/characters/avatars/analyst-avatar-48-dark.svg" alt=""><div><b>This week’s fix list</b><small data-rn>Maira Mediterranean Grill</small></div><span class="aga-n">3 fixes</span></div>
+          <div class="aga-fx agx-a" style="--d:0.7"><span class="aga-th"><span class="agx-btn">Order</span></span><div><div class="agx-t">Point the order button at your own site</div><div class="aga-to agx-a" style="--d:1.2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg><img src="assets/kit/characters/avatars/builder-avatar-24-light.svg" alt="">Builder</div></div><span class="aga-ok">OK?</span></div><div class="aga-fx agx-a" style="--d:1.6"><img class="aga-th" data-ph="0" src="assets/food/kabob-plate.jpg" alt=""><div><div class="agx-t">Put the <span class="aga-lc" data-dn="0">Mixed grill kabob plate</span> in this week’s posts</div><div class="aga-to agx-a" style="--d:2.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg><img src="assets/kit/characters/avatars/marketer-avatar-24-light.svg" alt="">Marketer</div></div><span class="aga-ok">OK?</span></div><div class="aga-fx agx-a" style="--d:2.5"><span class="aga-th aga-th-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.1l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8Z"/></svg></span><div><div class="agx-t">Reply to two new reviews</div><div class="aga-to agx-a" style="--d:3.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg><img src="assets/kit/characters/avatars/phone-avatar-24-light.svg" alt="">Receptionist</div></div><span class="aga-ok">OK?</span></div>
+        </div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.5">Writing the fix list</span><span class="chip-status chip-positive agx-a" style="--d:3.7">Handed to three agents</span><span class="chip-status chip-neutral agx-a" style="--d:4.1">Each waits for your OK</span></div>
+      </div>
+      <div class="agx-cap"><h3>A short list of what to fix first</h3><p>Each fix is handed to the agent that does it, and waits for you.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="can">
+  <div class="head"><h2>Everything the Analyst can do</h2><p class="sub">21 jobs, one agent. Each one reads your own listing, reviews and orders, and no fix goes ahead without your OK.</p></div>
+  <div class="agb">
+    <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>4 jobs</small><h3>The free AI audit</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Audits your Google profile, reviews, website and nearby competitors</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tells you in plain words what is costing you orders</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Puts the fixes in order, so you know what to do first</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hands each fix to the Builder, the Marketer or the Receptionist</span></li></ul></div>
+      <div class="agb-vis aga-v-audit"><div class="aga-auw"><div class="aga-au"><div class="aga-auh"><img src="assets/kit/characters/avatars/analyst-avatar-48-light.svg" alt=""><div><small>AI audit</small><b data-rn>Maira Mediterranean Grill</b></div></div><div class="aga-aur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9.5"/><path d="M3 9.5 4.6 4h14.8L21 9.5"/><path d="M10 20v-4.5h4V20"/></svg><span>Google profile</span><span class="chip-status chip-attention">Two to fix</span></div><div class="aga-aur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.1l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8Z"/></svg><span>Reviews</span><span class="chip-status chip-positive">Read</span></div><div class="aga-aur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18"/></svg><span>Website</span><span class="chip-status chip-attention">One to fix</span></div><div class="aga-aur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.6a6.5 6.5 0 0 1 13 0C18.500 15.400 12 21 12 21Z"/><circle cx="12" cy="10.300" r="2.300"/></svg><span>Nearby competitors</span><span class="chip-status chip-neutral">Compared</span></div><p class="aga-aup"><small>In plain words</small>Your order button sends hungry guests to a delivery app. Point it at your own site first.</p><div class="aga-auf">Fix first<i>1</i><i>2</i><i>3</i><span><img src="assets/kit/characters/avatars/builder-avatar-24-light.svg" alt=""><img src="assets/kit/characters/avatars/marketer-avatar-24-light.svg" alt=""></span></div></div><span class="agb-fl aga-f1">Free</span><span class="agb-fl aga-f2">Fixes in order</span></div></div></article>
+    <article class="agb-c agb-w5 agb-dk rv"><div class="agb-tx"><small>5 jobs</small><h3>Your Google listing</h3></div>
+      <div class="agb-vis aga-v-list on-navy"><div class="aga-diff"><div><small>On Google</small><b>Closes 9 pm</b></div><i>≠</i><div><small>On your website</small><b>Closes 10 pm</b></div><span>Hours do not match<span class="chip-status chip-attention">Flagged</span></span></div><div class="aga-lrow"><span>Order button<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>delivery app</span><span class="chip-status chip-attention">Flagged</span></div><div class="aga-lrow"><span>Menu link · Photos</span><span class="chip-status chip-attention">Missing</span></div><div class="agb-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20"/></svg><span data-tg="0">Kabobs near me</span><em>showed you</em></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Checks your hours on Google against your website</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Spots a missing menu link</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Spots missing photos</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Catches an order button that points at a delivery app</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shows which Google searches show your restaurant</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>3 jobs</small><h3>Your guests</h3></div>
+      <div class="agb-vis aga-v-guests"><div class="aga-rev"><span class="aga-rvh"><b>★★★★★</b>Review, being read</span>“The <mark><span data-dish2>kabob plate</span> was the best I have had</mark>. <mark class="bad">Pickup took a while</mark>, but the <mark>staff were lovely</mark>.”</div><div class="agx-card"><p class="aga-lb">Guests praise</p><div class="aga-ct"><span>The <span data-dish2>kabob plate</span></span><span>Friendly staff</span><span>Big portions</span></div><p class="aga-lb">Guests complain about</p><div class="aga-ct bad"><span>Slow pickup</span><span>Parking</span></div><div class="aga-split"><span>First-timers</span><span>Repeat guests</span></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Reads your reviews for what guests praise</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Picks out what guests complain about</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Counts repeat guests next to first-timers</span></li></ul></article>
+    <article class="agb-c agb-w4 agb-bl rv"><div class="agb-tx"><small>4 jobs</small><h3>Your website and menu</h3></div>
+      <div class="agb-vis aga-v-web"><div class="agx-card"><div class="aga-fn"><span style="--w:100">Visited your website</span><span style="--w:84">Opened the menu</span><em>↓ Guests drop off here</em><span class="lo" style="--w:58">Started an order</span><span class="lo" style="--w:42">Ordered</span></div><div class="agx-row aga-most"><img class="agx-ph" data-ph="0" src="assets/food/kabob-plate.jpg" alt=""><div><div class="agx-s">Ordered most</div><div class="agx-t" data-dn="0">Mixed grill kabob plate</div></div><div><div class="agx-s">Searched most</div><div class="agx-t aga-cap" data-dish>shawarma</div></div></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tracks visits to your website</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shows where guests drop off before ordering</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shows which dishes are ordered most</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shows which dishes are searched most</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>5 jobs</small><h3>Your numbers, every week</h3></div>
+      <div class="agb-vis aga-v-week"><div class="agx-card"><div class="aga-wkh"><img src="assets/kit/characters/avatars/analyst-avatar-24-light.svg" alt=""><div><div class="agx-t">Your week, in plain words</div><div class="agx-s">Weekly summary</div></div></div><div class="aga-hb"><span>Direct orders</span><i style="--w:56"></i><span>Delivery apps</span><i class="n" style="--w:82"></i></div><ol class="aga-top3"><li>Point the order button at your own site</li><li>Add the menu link to Google</li><li>Reply to new reviews</li></ol><div class="agb-sch"><span class="on">Downtown</span><span>Westside</span><span>Uptown</span></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Compares direct orders with delivery-app orders</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Works out what delivery-app commission cost you</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Writes a weekly summary in plain words</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Lists the top things to fix</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Reports results for each location</span></li></ul></article>
+  </div>
+  <div class="agb-cta rv"><span>Want to see it on your restaurant? The free AI audit is the Analyst’s first job for you. It shows which of these need fixing today.</span><a class="btn" href="free-ai-audit.html">Run my free AI audit</a></div>
+</section>
+</main>
+
+<div class="wrap"><div class="cta">
+  <h2>Find out what is costing you orders</h2>
+  <p class="sub">A free AI audit of your Google profile, reviews, website and nearby competitors.</p>
+  <form class="ask" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.500"/></svg><label class="sr" for="name2">Your restaurant’s name</label><input id="name2" type="text" placeholder="Your restaurant’s name"><button class="btn" type="submit">Run my free AI audit</button></form>
+</div></div>
+
+<div class="wrap"><form class="news" onsubmit="return false"><div><h3>Stay connected with our newsletter</h3><p>The latest updates and insights, straight to your inbox.</p></div><div class="ask"><label class="sr" for="email">Email</label><input id="email" type="email" placeholder="Enter email" autocomplete="email"><button class="btn" type="submit">Submit</button></div></form></div>
+<footer class="wrap foot">
+  <div><a class="brand" href="home.html" style="color:var(--ink)"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a><p style="margin-top:14px;max-width:30ch">The AI that builds your website, runs your marketing and grows direct orders.</p></div>
+  <div><b>Services</b><a href="service-delivery-ordering.html">Delivery &amp; Ordering</a><a href="service-high-converting-website.html">High Converting Website</a><a href="service-customer-loyalty-engine.html">Customer Loyalty Engine</a><a href="service-business-insights.html">Business Insights</a><a href="service-instant-menu-control.html">Instant Menu Control</a><a href="service-social-media-automation.html">Social Media Automation</a><a href="service-smart-retargeting-campaigns.html">Smart Retargeting Campaigns</a></div>
+  <div><b>Company</b><a href="partners.html">Partner program</a><a href="white-label.html">White label</a><a href="login.html">Log in</a><a href="#">Pricing</a><a href="#">Blog</a><a href="#">Help and support</a><a href="#">Refund and cancellation policy</a></div>
+  <div><b>Contact</b><a href="tel:+16506293578">(650) 629-3578</a><a href="mailto:restaurants@tryantler.com">restaurants@tryantler.com</a></div>
+</footer>
+
+
+<script src="assets/site.js"></script>
+<script src="assets/line.js"></script>
+<script src="assets/agents.js"></script>
+<script>
+// Analyst page: what delivery apps cost you (visitor's own numbers)
+(function(){
+  var s=document.getElementById('aga-sales'),r=document.getElementById('aga-rate');if(!s||!r)return;
+  var f=function(n){return'$'+Math.round(n).toLocaleString('en-US')};
+  function up(){var m=s.value*r.value/100;
+    document.getElementById('aga-sales-o').textContent=f(+s.value);document.getElementById('aga-rate-o').textContent=r.value+'%';
+    document.getElementById('aga-m').textContent=f(m);document.getElementById('aga-y').textContent=f(m*12)}
+  s.addEventListener('input',up);r.addEventListener('input',up);up();
+})();
+</script>
+</body>
+</html>

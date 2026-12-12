@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Customer Loyalty Engine — Antler</title>
+<meta name="description" content="A rewards program built into your own restaurant website and order page. Guests earn points on every direct order and Antler AI keeps them coming back.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kit/tokens.css">
+<link rel="stylesheet" href="assets/line.css">
+<link rel="stylesheet" href="assets/agents.css">
+<link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml">
+<style>
+/* Customer Loyalty Engine page (prefix scl-) */
+.scl-hero::before{background:radial-gradient(38% 46% at 78% 30%,rgba(47,107,255,.18),transparent 70%),radial-gradient(30% 40% at 97% 66%,rgba(47,107,255,.17),transparent 70%),radial-gradient(34% 44% at 56% 74%,rgba(47,107,255,.1),transparent 70%)}
+.scl-tag{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-weight:500;font-size:14.5px;color:var(--ink2)}
+.scl-tile{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--blue-50);color:var(--blue-700)}
+.scl-tile svg{width:17px;height:17px}
+.scl-tile.scl-o{background:var(--blue-100);color:var(--blue-700)}.scl-tile.scl-p{background:var(--blue-50);color:var(--blue-700)}.scl-tile.scl-bl{background:var(--sky);color:var(--blue)}
+.scl-tile.scl-lg{width:46px;height:46px;border-radius:14px}.scl-tile.scl-lg svg{width:23px;height:23px}
+
+
+/* hero mock-up */
+.scl-stage{position:relative;padding-top:18px;min-height:520px}
+.scl-order{position:relative;width:calc(100% - 246px);background:#fff;border-radius:28px;box-shadow:var(--sh2),0 0 0 1px var(--line);overflow:hidden;font-size:14px;line-height:1.35;animation:rise .9s var(--ease) .2s backwards}
+.scl-url{display:flex;align-items:center;gap:5px;padding:11px 14px;background:#F3F4F7}
+.scl-url i{width:8px;height:8px;border-radius:50%;background:#D5D8E0}
+.scl-url span{margin-left:6px;flex:1;min-width:0;background:#fff;border-radius:99px;padding:5px 12px;color:var(--ink2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scl-oh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 8px}
+.scl-oh b{display:block;font-size:17px;font-weight:600;letter-spacing:-.025em}
+.scl-oh small{display:block;color:var(--ink3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scl-oh>div{min-width:0}
+.scl-replay{flex:none;border:0;background:#F1F2F5;color:var(--ink2);border-radius:99px;padding:7px 12px;font:500 12.5px/1 var(--font-text);cursor:pointer;transition:background .2s,color .2s}
+.scl-replay:hover{background:var(--blue-50);color:var(--blue-700)}
+.scl-li{display:flex;align-items:center;gap:12px;padding:8px 18px}
+.scl-li img{width:50px;height:50px;border-radius:13px;object-fit:cover;flex:none}
+.scl-li div{flex:1;min-width:0}
+.scl-li b{display:block;font-weight:600;letter-spacing:-.015em}
+.scl-li span{color:var(--ink3);font-size:12.5px}
+.scl-li u{text-decoration:none;color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
+.scl-tot{display:flex;justify-content:space-between;margin:8px 18px 0;padding-top:12px;border-top:1px dashed #DADDE5;font-weight:600}
+.scl-earn{margin:14px 14px 0;padding:14px;border-radius:18px;background:var(--blue-50);color:var(--ink)}
+.scl-earn .scl-r{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.015em}
+.scl-earn .scl-r em{margin-left:auto;font-style:normal;font-size:20px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--blue-700)}
+.scl-bar{height:10px;border-radius:99px;background:rgba(47,107,255,.16);overflow:hidden;margin:12px 0 8px}
+.scl-bar i{display:block;height:100%;width:87.2%;border-radius:99px;background:linear-gradient(90deg,var(--blue-300),var(--blue-700));transition:width 1.3s var(--ease)}
+.scl-earn small{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--slate)}
+.scl-place{display:flex;align-items:center;justify-content:space-between;margin:14px;height:48px;padding:0 20px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600}
+.scl-card{position:absolute;right:0;top:-6px;z-index:2;width:246px;padding:18px;border-radius:24px;color:#fff;rotate:4deg;background:radial-gradient(70% 90% at 100% 0%,rgba(110,149,255,.5),transparent 62%),linear-gradient(140deg,#0A1230 0%,#17389E 58%,#2F6BFF 100%);box-shadow:0 30px 50px -22px rgba(10,18,48,.6),0 0 0 1px rgba(255,255,255,.14) inset;animation:pop .7s var(--ease) .55s backwards,bob 7s ease-in-out -2s infinite}
+.scl-card .scl-t{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#C9D6FF;line-height:1.25}
+.scl-card .scl-t b{display:block;color:#fff;font-weight:600;font-size:13.5px;letter-spacing:-.015em}
+.scl-card .scl-t .scl-tile{background:rgba(255,255,255,.16);color:#8FB0FF}
+.scl-card .scl-n{margin-top:18px;font-size:44px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.scl-card .scl-n small{font-size:15px;font-weight:500;letter-spacing:-.01em;color:#C9D6FF;margin-left:6px}
+.scl-dots{display:flex;justify-content:space-between;align-items:center;margin-top:16px;position:relative}
+.scl-dots::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.22)}
+.scl-dots i{position:relative;width:10px;height:10px;border-radius:50%;background:#8FB0FF;box-shadow:0 0 0 3px rgba(143,176,255,.2)}
+.scl-dots i:last-child{background:#31427c;box-shadow:0 0 0 2px rgba(255,255,255,.3);transition:background .4s,box-shadow .4s,scale .5s var(--ease)}
+.scl-done .scl-dots i:last-child{background:#8FB0FF;box-shadow:0 0 0 5px rgba(143,176,255,.28);scale:1.25}
+.scl-card .scl-f{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:#AEBCEB;font-variant-numeric:tabular-nums}
+.scl-chip{position:absolute;right:0;z-index:3;width:226px;background:#fff;border-radius:20px;padding:13px 15px;box-shadow:var(--sh2);display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.3;opacity:0;scale:.86;transition:opacity .5s,scale .6s var(--ease)}
+.scl-chip b{display:block;font-weight:600;letter-spacing:-.015em}
+.scl-chip small{display:block;color:var(--ink3);font-size:12.5px}
+.scl-chip.scl-c1{top:232px}.scl-chip.scl-c2{top:322px;transition-delay:.25s}
+.scl-done .scl-chip{opacity:1;scale:1}
+.scl-sample{display:inline-block;padding:3px 9px;border-radius:99px;background:rgba(13,19,38,.06);color:var(--ink3);font-weight:500;font-size:11.5px;letter-spacing:0}
+
+/* related */
+.scl-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scl-rel a{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:28px;padding:24px;box-shadow:var(--sh1);transition:transform .5s var(--ease),box-shadow .4s}
+.scl-rel a:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.scl-rel b{display:block;font-weight:600;font-size:1.125rem;letter-spacing:-.025em;line-height:1.2}
+.scl-rel small{display:block;color:var(--ink2);font-size:15px;line-height:1.45;margin-top:6px}
+.scl-rel em{display:inline-block;font-style:normal;color:var(--blue);font-weight:600;font-size:14.5px;margin-top:12px;transition:transform .3s var(--ease)}
+.scl-rel a:hover em{transform:translateX(4px)}
+
+@media (max-width:1180px){
+  .scl-stage{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-top:0}
+  .scl-card{position:relative;order:-1;align-self:flex-end;margin:0 14px -34px 0;rotate:3deg}
+  .scl-order{width:100%}
+  .scl-chip{position:relative;top:auto!important;right:auto!important;width:auto;margin-top:12px}
+}
+@media (max-width:560px){
+  .scl-card{width:232px;padding:16px}.scl-card .scl-n{font-size:38px}
+  .scl-oh{padding:14px 14px 6px}.scl-li{padding:8px 14px}.scl-tot{margin-inline:14px}
+}
+/* ===== v2: scenes, included grid, rewards band, numbers ===== */
+.scl-sp{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue-700)}
+.scl-sp svg{width:13px;height:13px}
+.scl-jn{flex:1;display:flex;flex-direction:column;gap:7px;padding:12px;border-top:1px solid var(--line);background:var(--blue-50)}
+.scl-jn>b{font:500 18px/1.15 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
+.scl-fd{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--slate)}
+.scl-fd b{color:var(--ink);font-weight:600}
+.scl-jn .agx-btn{margin-top:auto;text-align:center}
+.scl-rc{border-radius:20px;padding:16px 18px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#1c3a9c 0,transparent 55%),var(--navy);box-shadow:var(--sh-3)}
+.scl-rc>small{display:block;font:600 13px/1.2 var(--font-text);color:var(--blue-300)}
+.scl-rc>small b{display:block;color:#fff;font:500 18px/1.2 var(--font-display)}
+.scl-num{position:relative;height:58px;margin-top:14px;font:500 58px/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.scl-num span{position:absolute;left:0;top:0}
+.scl-num em{position:absolute;right:0;bottom:6px;font:600 13px/1 var(--font-text);letter-spacing:0;color:var(--blue-300)}
+.scl-pb{height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin:12px 0 0}
+.scl-pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue-300),#fff);transform-origin:left;transform:scaleX(.872)}
+.agx-sc.on .scl-pb i{animation:scl-fill 1.2s var(--ease-out) 1.7s both}
+@keyframes scl-fill{from{transform:scaleX(.872)}to{transform:none}}
+.scl-plus{margin-left:auto;flex:none;padding:6px 10px;border-radius:99px;background:var(--blue-button);color:#fff;font:600 13px/1 var(--font-text)}
+.scl-co{display:flex;flex-direction:column;gap:9px}
+.scl-co h4{margin:0;font:500 19px/1.1 var(--font-display);letter-spacing:-.01em}
+.scl-co .agx-row u{margin-left:auto;text-decoration:none;font:600 13px/1 var(--font-text);color:var(--slate)}
+.scl-co .agx-row u.scl-free{padding:5px 9px;border-radius:99px;background:var(--blue-100);color:var(--blue-700)}
+.scl-rw2{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--blue-50);border:1.5px dashed var(--blue-300)}
+.scl-rw2 .scl-sp{width:30px;height:30px;background:#fff}.scl-rw2 .scl-sp svg{width:15px;height:15px}
+.scl-rw2 .agx-btn{margin-left:auto;flex:none}
+.scl-tot2{display:flex;justify-content:space-between;padding-top:9px;border-top:1px dashed var(--line);font:600 14px/1.2 var(--font-text)}
+/* included */
+.agb-w4>.agb-vis,.agb-w5>.agb-vis{flex:1}
+.scl-v1 .agx-hero{height:104px}
+.scl-v1 .scl-rw2{margin:8px 10px 10px}
+.scl-set{font-size:14px;line-height:1.35;color:var(--ink)}
+.scl-lb{display:block;color:var(--slate);font-weight:600;font-size:13px;margin:12px 0 6px}
+.scl-lb:first-child{margin-top:0}
+.scl-stepper{display:flex;align-items:center;gap:10px;padding:4px;border-radius:99px;background:var(--canvas)}
+.scl-stepper button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:var(--sh-1);color:var(--ink);font:600 20px/1 var(--font-text);cursor:pointer;transition:transform .2s var(--ease-out)}
+.scl-stepper button:active{transform:scale(.92)}
+.scl-stepper output{flex:1;text-align:center;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.scl-prev{margin-top:8px;font-size:13px;color:var(--slate)}.scl-prev b{color:var(--ink);font-weight:600}
+.scl-tog{display:flex;flex-wrap:wrap;gap:6px}
+.scl-tog button{height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 13.5px/1 var(--font-text);color:var(--slate);cursor:pointer;transition:background .2s,color .2s}
+.scl-tog button[aria-pressed=true]{background:var(--blue-100);border-color:transparent;color:var(--blue-700)}
+.scl-rule{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;background:var(--canvas);font-size:13.5px}
+.scl-rule b{font-weight:600}
+.scl-vj{flex-direction:row;align-items:center;gap:12px}
+.scl-mc{flex:none;width:124px;padding:14px 12px 12px;border-radius:14px;background:radial-gradient(120% 90% at 100% 0,#1c3a9c 0,transparent 55%),var(--navy);color:#fff;rotate:-4deg;box-shadow:var(--sh-2)}
+.scl-mc small{display:block;font:600 13px/1.2 var(--font-text);color:var(--blue-300)}
+.scl-mc b{display:block;margin:22px 0 2px;font:500 24px/1 var(--font-display)}
+.scl-mc span{font-size:13px;color:#cfd7f7}
+.scl-jf{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.scl-jf .agx-btn{align-self:flex-start;margin-top:3px}
+.scl-mb{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.scl-mb:first-child{border:0;padding-top:0}.scl-mb:last-child{padding-bottom:0}
+.scl-mb>i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font:500 17px/1 var(--font-display);font-style:normal}
+.scl-mb:nth-child(2)>i{background:var(--blue-button)}.scl-mb:nth-child(3)>i{background:var(--blue-100);color:var(--blue-700)}
+.scl-mb>div{flex:1;min-width:0}
+.scl-mbar{display:block;height:5px;border-radius:9px;background:var(--blue-100);margin-top:6px;overflow:hidden}
+.scl-mbar i{display:block;height:100%;border-radius:9px;background:var(--blue-button)}
+.scl-mb em{flex:none;font:500 22px/1 var(--font-display);font-style:normal;color:var(--ink)}
+.scl-mb em small{font:600 13px/1 var(--font-text);color:var(--slate);margin-left:3px}
+.scl-ml{padding:0;overflow:hidden}
+.scl-ml header{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--slate)}
+.scl-ml header b{color:var(--ink);font-weight:600}
+.scl-ml img{display:block;width:100%;height:84px;object-fit:cover}
+.scl-ml>div{padding:10px 12px 12px}
+.scl-ml>div b{display:block;font:500 19px/1.15 var(--font-display);letter-spacing:-.01em}
+.scl-ml>div p{margin:4px 0 9px;font-size:13px;line-height:1.4;color:var(--slate)}
+/* rewards band */
+.scl-rwg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.scl-rwg figure{margin:0;transition:transform .3s var(--ease-out)}
+@media(hover:hover){.scl-rwg figure:hover{transform:translateY(-6px) rotate(-.6deg)}}
+.scl-rwg figcaption{margin-top:10px;font:600 13.5px/1.2 var(--font-text);color:var(--slate)}
+.scl-rwd{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;container-type:inline-size;box-shadow:var(--sh-2);color:#fff;background:var(--navy);font-family:var(--font-text)}
+.scl-rwd .k{position:absolute;z-index:2;left:7cqw;top:8cqw;font:600 max(9px,3.6cqw)/1 var(--font-text);letter-spacing:0;}
+.scl-rwd .p{position:absolute;z-index:2;right:6cqw;top:5.6cqw;padding:2.6cqw 4cqw;border-radius:99px;background:#fff;color:var(--ink);font:600 max(9px,4.2cqw)/1 var(--font-text)}
+.scl-rwd .bt{position:absolute;z-index:2;left:7cqw;right:7cqw;bottom:7cqw}
+.scl-rwd .bt b{display:block;font:500 13cqw/.95 var(--font-display);letter-spacing:-.02em}
+.scl-rwd .bt b em{font-style:italic;color:var(--blue-300)}
+.scl-rwd .bt span{display:block;margin-top:3cqw;font:500 max(11px,5cqw)/1.25 var(--font-text)}
+.scl-r1>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scl-r1::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,32,.45) 0,rgba(8,12,32,0) 34%,rgba(8,12,32,.9) 100%)}
+.scl-r1 .bt b{font-size:24cqw;font-style:italic}
+.scl-r2{background:var(--blue-button)}
+.scl-r2 .xl{position:absolute;left:6cqw;top:22cqw;font:500 50cqw/.9 var(--font-display);letter-spacing:-.05em}
+.scl-r2 .xl i{color:var(--navy);font-style:normal}
+.scl-r2 .bt span{font:italic 500 9cqw/1.05 var(--font-display)}
+.scl-r3{background:radial-gradient(120% 90% at 100% 0,#1c3a9c 0,transparent 55%),var(--navy)}
+.scl-r3 .rg{position:absolute;left:50%;top:44%;translate:-50% -50%;width:56cqw;height:56cqw;border-radius:50%;border:1.6cqw solid rgba(255,255,255,.16);display:grid;place-items:center}
+.scl-r3 .rg::before{content:"";position:absolute;inset:4cqw;border-radius:50%;border:.8cqw dashed var(--blue-300);opacity:.6}
+.scl-r3 .rg b{font:italic 500 22cqw/1 var(--font-display);color:var(--blue-300)}
+.scl-r3 .bt{text-align:center}.scl-r3 .bt span{margin:0}
+.scl-r4{background:#F4EFE6;color:var(--ink)}
+.scl-r4 .k{color:var(--blue-700)}
+.scl-r4 .p{background:var(--navy);color:#fff}
+.scl-r4 .hd{position:absolute;left:7cqw;top:24cqw;right:7cqw;font:500 15cqw/.98 var(--font-display);letter-spacing:-.02em}
+.scl-r4 .hd em{font-style:italic;color:var(--blue-button)}
+.scl-r4 img{position:absolute;right:-13cqw;bottom:-13cqw;width:70cqw;height:70cqw;border-radius:50%;object-fit:cover;border:2.4cqw solid #fff;box-shadow:0 10px 30px rgba(4,8,40,.25)}
+.scl-r4 .bt{right:auto;width:30cqw}.scl-r4 .bt span{font-weight:600;color:var(--slate)}
+/* numbers */
+.scl-calc .agn-out b.big{font-size:clamp(46px,6.2vw,88px)}
+.scl-calc .agn-out b{white-space:nowrap}
+@media (max-width:980px){.scl-rel{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .scl-rwg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scl-rwd{border-radius:16px}
+  .agn-in label{align-items:flex-end}
+}
+@media (max-width:420px){.scl-mc{width:108px}}
+@media (max-width:900px){.scl-v1{padding-bottom:40px!important}.scl-v1 .agb-fl3{bottom:0;right:8px}.scl-v1 .agb-fl2{bottom:auto;top:17%;left:-6px}}
+@media (prefers-reduced-motion:reduce){.scl-pb i{transform:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="line trim">
+
+<div class="nav wrap"><div class="bar">
+  <a class="brand" href="home.html"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a>
+  <nav aria-label="Main">
+    <div class="dd wide"><button type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu mega live"><div class="lgrid"><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></div><a class="lphoto" href="home.html#top"><img src="assets/live/menu-kitchen.jpg" alt="Restaurant kitchen team" loading="lazy"><span><b>Powered by Antler AI</b><small>Run my free AI audit →</small></span></a></div></div>
+    <a href="home.html#results">Results</a><a href="home.html#math">Pricing</a>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Partners <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></div></div>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></div></div>
+  </nav>
+  <div class="r"><a class="tel" href="tel:+16506293578">(650) 629-3578</a><a class="login" href="login.html">Log in</a><a class="btn dark" href="home.html#top">Free AI audit</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</div>
+<div class="mnav" hidden><details open><summary>Services</summary><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></details><a class="ml" href="home.html#results">Results</a><a class="ml" href="home.html#math">Pricing</a><details><summary>Partners</summary><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></details><details><summary>Resources</summary><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></details><a class="ml" href="login.html">Log in</a><a class="ml" href="tel:+16506293578">(650) 629-3578</a></div></div>
+
+<main>
+<header class="hero scl-hero wrap" id="top">
+  <div class="hgrid">
+    <div class="hl">
+      <h1>Turn first-time visitors into <em>repeat customers.</em></h1>
+      <p class="sub">A rewards program inspired by the big brands, built into your own order page. Guests earn points on every direct order and Antler AI keeps them coming back.</p>
+      <form class="ask" onsubmit="return false">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>
+        <label class="sr" for="name">Your restaurant’s name</label>
+        <input id="name" type="text" placeholder="Your restaurant’s name" autocomplete="organization">
+        <button class="btn" type="submit">Run my free AI audit</button>
+      </form>
+      <p class="fine"><b>Free AI audit</b> plus <b>a working demo of your new site</b>, rewards included. Nothing for guests to download.</p>
+    </div>
+
+    <div class="scl-stage" id="scl-stage" aria-label="A guest earning points on a direct order">
+      <div class="scl-order">
+        <div class="scl-url"><i></i><i></i><i></i><span>mobpizza.com/order</span></div>
+        <div class="scl-oh"><div><b>Your order</b><small data-name>MOB Pizza</small></div><button class="scl-replay" type="button">Replay</button></div>
+        <div class="scl-li"><img src="assets/food/pizza.jpg" alt=""><div><b>Margherita pizza</b><span>Pickup in 20 min</span></div><u>× 2</u></div>
+        <div class="scl-li"><img src="assets/food/pizza-slice.jpg" alt=""><div><b>Pepperoni slice</b><span>Pickup in 20 min</span></div><u>× 1</u></div>
+        <div class="scl-tot"><span>Total</span><span>$64.50</span></div>
+        <div class="scl-earn">
+          <div class="scl-r"><i class="scl-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.300 5 5.200.600-3.900 3.600 1.100 5.300L12 15.800 7.300 18.500l1.100-5.300L4.500 9.600 9.700 9z"/></svg></i><span>Points on this order</span><em>+<span id="scl-plus">64</span></em></div>
+          <div class="scl-bar"><i id="scl-fill"></i></div>
+          <small><span id="scl-msg">Reward unlocked</span><span><span id="scl-bal2">500</span> / 500 points</span></small>
+        </div>
+        <div class="scl-place"><span>Place order</span><span>0% commission</span></div>
+      </div>
+
+      <div class="scl-card">
+        <div class="scl-t"><i class="scl-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></i><span><b data-name>MOB Pizza</b>Rewards</span></div>
+        <div class="scl-n"><span id="scl-bal">500</span><small>points</small></div>
+        <div class="scl-dots"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="scl-f"><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
+      </div>
+      <div class="scl-chip scl-c1"><span class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7.500h18V11H3zM12 7.500V20M12 7.500C10 4 6.500 4.500 7 6.500s3 1 5 1zM12 7.500c2-3.500 5.500-3 5-1s-3 1-5 1z"/></svg></span><div><b>Reward unlocked</b><small>Free pepperoni slice</small></div></div>
+      <div class="scl-chip scl-c2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/></svg></span><div><b>Ready for next time</b><small>Applies at checkout on the next order</small></div></div>
+    </div>
+  </div>
+
+  <div class="names"><span>Growing restaurants like</span><span>Wicked Sushi</span><span>Tulsi Indian Cuisine</span><span>MOB Pizza</span><span>Aunthentikka Indian Cuisine</span></div>
+</header>
+
+<section class="wrap" id="action" style="padding-top:clamp(48px,6vw,88px)">
+  <div class="head"><h2>Watch a guest become a <em>regular</em></h2><p class="sub">Join, earn and redeem, all on your own order page. No punch cards and nothing to install.</p></div>
+  <div class="agx">
+    <article class="agx-sc"><div class="agx-top"><span class="agx-pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg></span><span><b>Guest</b> · joining at checkout</span></div>
+      <div class="agx-st"><div class="agx-card agx-br"><div class="agx-url"><i></i><i></i><i></i><span>mobpizza.com/order</span></div>
+        <div class="agx-row" style="border-top:0"><img class="agx-ph" src="assets/food/pizza.jpg" alt=""><div><div class="agx-t">Margherita pizza</div><div class="agx-s">Pickup in 20 min</div></div></div>
+        <div class="scl-jn"><b>Earn points on this order</b>
+          <div class="scl-fd agx-a" style="--d:.5"><span>Name</span><b>Max</b></div>
+          <div class="scl-fd agx-a" style="--d:1.1"><span>Phone</span><b>(•••) •••-••42</b></div>
+          <div class="scl-fd agx-a" style="--d:1.7"><span>Email</span><b>max@•••••.com</b></div>
+          <span class="agx-btn agx-wide agx-a agx-pop" style="--d:2.4">Join rewards</span></div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.1">Signing up while ordering</span><span class="chip-status chip-positive agx-a" style="--d:3.3">Joined in seconds</span><span class="chip-status chip-neutral agx-a" style="--d:3.7">Nothing to download</span></div></div>
+      <div class="agx-cap"><h3>Join in seconds</h3><p>Guests enter a name, phone number and email while they order. That is the whole sign-up.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="scl-sp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>Rewards</b> · adding points</span></div>
+      <div class="agx-st"><div class="scl-rc"><small><b data-name>MOB Pizza</b>Rewards · Max</small>
+          <div class="scl-num"><span class="agx-out" style="--d:1.7">436</span><span class="agx-a agx-pop" style="--d:1.8">500</span><em>points</em></div>
+          <div class="scl-pb"><i></i></div></div>
+        <div class="agx-list"><div class="agx-row agx-a" style="--d:.6"><img class="agx-ph" src="assets/food/pizza.jpg" alt=""><div><div class="agx-t">Margherita pizza × 2</div><div class="agx-s">Direct order · pickup</div></div></div>
+          <div class="agx-row agx-a" style="--d:1"><img class="agx-ph" src="assets/food/pizza-slice.jpg" alt=""><div><div class="agx-t">Pepperoni slice</div><div class="agx-s">Direct order · pickup</div></div><span class="scl-plus agx-a agx-pop" style="--d:1.5">+64 points</span></div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.9">Counting this order</span><span class="chip-status chip-positive agx-a" style="--d:3.1">Reward unlocked</span><span class="chip-status chip-neutral agx-a" style="--d:3.5">Profile updated instantly</span></div></div>
+      <div class="agx-cap"><h3>Earn on every direct order</h3><p>Once a guest is enrolled, every direct order adds points automatically. Nobody stamps or scans anything.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="agx-pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg></span><span><b>Guest</b> · redeeming a reward</span></div>
+      <div class="agx-st"><div class="agx-card scl-co"><h4>Checkout</h4>
+          <div class="agx-row"><img class="agx-ph" src="assets/food/pizza.jpg" alt=""><div><div class="agx-t">Margherita pizza</div><div class="agx-s">Delivery</div></div><u>× 1</u></div>
+          <div class="agx-row"><img class="agx-ph" src="assets/food/pizza-slice.jpg" alt=""><div><div class="agx-t">Pepperoni slice</div><div class="agx-s">Delivery</div></div><u class="agx-out" style="--d:2.2">× 1</u><u class="scl-free agx-a agx-pop" style="--d:2.3">Free</u></div>
+          <div class="scl-rw2 agx-a" style="--d:.7"><span class="scl-sp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.300 5 5.200.600-3.900 3.600 1.100 5.300L12 15.800 7.300 18.500l1.100-5.300L4.500 9.600 9.700 9z"/></svg></span><div><div class="agx-t">You have a reward</div><div class="agx-s">Free pepperoni slice</div></div><span class="agx-btn agx-a agx-pop" style="--d:1.4">Apply</span></div>
+          <div class="scl-tot2"><span>Place order</span><span>0% commission</span></div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.6">Reward ready</span><span class="chip-status chip-positive agx-a" style="--d:2.8">Reward applied at checkout</span><span class="chip-status chip-neutral agx-a" style="--d:3.2">Pickup or delivery</span></div></div>
+      <div class="agx-cap"><h3>Redeem at checkout</h3><p>When a reward is ready it shows up at checkout. Guests can track their points and progress any time.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="included">
+  <div class="head"><h2>What’s included in the Loyalty Engine</h2><p class="sub">Wherever a guest orders from you directly, the order lands on the same loyalty profile.</p></div>
+  <div class="agb">
+    <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>Every direct order</small><h3>Points wherever guests order direct</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Website orders collect points with every purchase</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Orders from Instagram, Facebook and link-in-bio links connect to the same profile</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pickup and delivery orders earn and redeem too</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Rewards appear right at checkout when they apply</span></li></ul></div>
+      <div class="agb-vis agb-v-site scl-v1"><div class="agx-card agx-br"><div class="agx-url"><i></i><i></i><i></i><span>mobpizza.com/order</span></div><div class="agx-hero"><img src="assets/food/pizza.jpg" alt=""><div><b data-name>MOB Pizza</b><span><span class="agx-btn">Order and earn points</span></span></div></div><div class="agx-row"><img class="agx-ph" src="assets/food/pizza-slice.jpg" alt=""><div><div class="agx-t">Pepperoni slice</div><div class="agx-s">Points added automatically</div></div></div><div class="scl-rw2"><span class="scl-sp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.300 5 5.200.600-3.900 3.600 1.100 5.300L12 15.800 7.300 18.500l1.100-5.300L4.500 9.600 9.700 9z"/></svg></span><div><div class="agx-t">You have a reward</div><div class="agx-s">Ready at checkout</div></div><span class="agx-btn">Apply</span></div></div><span class="agb-fl agb-fl1">Website orders</span><span class="agb-fl agb-fl2">Link in bio</span><span class="agb-fl agb-fl3">Pickup and delivery</span></div></article>
+    <article class="agb-c agb-w5 agb-dk rv"><div class="agb-tx"><small>You set the rules</small><h3>Rewards that fit your margins</h3></div>
+      <div class="agb-vis"><div class="agx-card scl-set" aria-label="Rewards settings. Try the buttons.">
+        <span class="scl-lb" id="scl-rate-l">Earn rate</span>
+        <div class="scl-stepper" role="group" aria-labelledby="scl-rate-l"><button type="button" id="scl-minus" aria-label="Fewer points per dollar">−</button><output id="scl-rate">1 point per $1</output><button type="button" id="scl-plusb" aria-label="More points per dollar">+</button></div>
+        <div class="scl-prev">A $40 order earns <b id="scl-ex">40 points</b>. Try the buttons.</div>
+        <span class="scl-lb">Reward types</span>
+        <div class="scl-tog"><button type="button" aria-pressed="true">Discounts</button><button type="button" aria-pressed="true">Free items</button><button type="button" aria-pressed="false">VIP perks</button></div>
+        <span class="scl-lb">Redemption rule</span>
+        <div class="scl-rule"><span>Free pepperoni slice</span><b>at 500 points</b></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Set the earn rate per item or per dollar spent</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose discounts, free items or VIP perks</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Set redemption rules that line up with your costs</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>Sign-up</small><h3>Enrolled in seconds</h3></div>
+      <div class="agb-vis scl-vj"><div class="scl-mc"><small><span data-name>MOB Pizza</span> Rewards</small><b>Max</b><span>Member</span></div><div class="scl-jf"><div class="scl-fd"><span>Name</span><b>Max</b></div><div class="scl-fd"><span>Phone</span><b>••42</b></div><div class="scl-fd"><span>Email</span><b>max@•••</b></div><span class="agx-btn">Join rewards</span></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Name, phone and email at checkout is the whole sign-up</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nothing for guests to download</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No punch cards to print or stamp</span></li></ul></article>
+    <article class="agb-c agb-w4 agb-bl rv"><div class="agb-tx"><small>Your members</small><h3>Guests you know by name</h3></div>
+      <div class="agb-vis"><div class="agx-card">
+        <div class="scl-mb"><i>M</i><div><div class="agx-t">Max</div><span class="scl-mbar"><i style="width:100%"></i></span></div><em>500<small>pts</small></em></div>
+        <div class="scl-mb"><i>D</i><div><div class="agx-t">Daniel</div><span class="scl-mbar"><i style="width:64%"></i></span></div><em>320<small>pts</small></em></div>
+        <div class="scl-mb"><i>+</i><div><div class="agx-t">New member</div><span class="scl-mbar"><i style="width:13%"></i></span></div><em>64<small>pts</small></em></div>
+        <div class="agx-s" style="margin-top:9px">Members</div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every member is a guest you can reach again, not an anonymous delivery-app order</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Profiles update instantly with every direct order</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Guests can track their points and progress any time</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>Run by Antler AI</small><h3>A program you do not have to run</h3></div>
+      <div class="agb-vis"><div class="agx-card scl-ml"><header><span class="scl-sp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span>From <b data-name>MOB Pizza</b></span></header><img src="assets/food/salad.jpg" alt="" loading="lazy"><div><b>Your points are adding up</b><p>You are close to a free pepperoni slice.</p><span class="agx-btn">Order direct</span></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Built into your website and order page from day one</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Antler AI writes and sends the follow-up emails that bring guests back</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shows what is selling, so rewards point guests at the right dishes</span></li></ul></article>
+  </div>
+</section>
+
+<section class="wrap" id="faq" style="padding-top:0">
+  <div class="head c"><h2>Questions owners ask</h2></div>
+  <div class="faq">
+    <details open><summary>How will this loyalty program help increase my sales?</summary><p>Loyalty motivates guests to return. When they know they are collecting points and unlocking rewards, they have a stronger reason to order from you again, which means more repeat orders and more value from every customer over time.</p></details>
+    <details><summary>How do customers join my loyalty program?</summary><p>Sign-up is easy. Guests enter minimal info (name, phone and email) with no extra hoops. Once they are enrolled, every order earns points automatically.</p></details>
+    <details><summary>Can I customize the rewards to match my restaurant’s style and margins?</summary><p>Yes. You control the earn rate per item or spend, the reward types (discounts, free items, VIP perks) and the redemption rules, so rewards line up with your costs and your goals.</p></details>
+    
+    
+  </div>
+</section>
+</main>
+
+<div class="wrap"><div class="cta">
+  <h2>See what your restaurant could keep</h2>
+  <p class="sub">A free AI audit and a working demo of your new site.</p>
+  <form class="ask" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.500"/></svg><label class="sr" for="name2">Your restaurant’s name</label><input id="name2" type="text" placeholder="Your restaurant’s name"><button class="btn" type="submit">Run my free AI audit</button></form>
+</div></div>
+
+<div class="wrap"><form class="news" onsubmit="return false"><div><h3>Stay connected with our newsletter</h3><p>The latest updates and insights, straight to your inbox.</p></div><div class="ask"><label class="sr" for="email">Email</label><input id="email" type="email" placeholder="Enter email" autocomplete="email"><button class="btn" type="submit">Submit</button></div></form></div>
+<footer class="wrap foot">
+  <div><a class="brand" href="home.html" style="color:var(--ink)"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a><p style="margin-top:14px;max-width:30ch">The AI that builds your website, runs your marketing and grows direct orders.</p></div>
+  <div><b>Services</b><a href="service-delivery-ordering.html">Delivery &amp; Ordering</a><a href="service-high-converting-website.html">High Converting Website</a><a href="service-customer-loyalty-engine.html">Customer Loyalty Engine</a><a href="service-business-insights.html">Business Insights</a><a href="service-instant-menu-control.html">Instant Menu Control</a><a href="service-social-media-automation.html">Social Media Automation</a><a href="service-smart-retargeting-campaigns.html">Smart Retargeting Campaigns</a></div>
+  <div><b>Company</b><a href="partners.html">Partner program</a><a href="white-label.html">White label</a><a href="login.html">Log in</a><a href="#">Pricing</a><a href="#">Blog</a><a href="#">Help and support</a><a href="#">Refund and cancellation policy</a></div>
+  <div><b>Contact</b><a href="tel:+16506293578">(650) 629-3578</a><a href="mailto:restaurants@tryantler.com">restaurants@tryantler.com</a></div>
+</footer>
+
+
+<script>
+// Customer Loyalty Engine page
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// hero: sample guest earning points
+var stage=document.getElementById('scl-stage'),bal=document.getElementById('scl-bal'),bal2=document.getElementById('scl-bal2'),fill=document.getElementById('scl-fill'),msg=document.getElementById('scl-msg'),plus=document.getElementById('scl-plus'),run=0;
+function setBal(v){bal.textContent=v;bal2.textContent=v}
+function finish(){setBal(500);plus.textContent=64;fill.style.width='100%';msg.textContent='Reward unlocked';stage.classList.add('scl-done')}
+function play(){var id=++run,from=436,add=64,t0=null;
+  stage.classList.remove('scl-done');setBal(from);plus.textContent=0;fill.style.width=(from/5)+'%';msg.textContent='64 points to your next reward';
+  setTimeout(function(){if(id!==run)return;fill.style.width='100%';
+    requestAnimationFrame(function step(t){if(id!==run)return;if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3),n=Math.round(add*e);
+      setBal(from+n);plus.textContent=n;if(k<1)requestAnimationFrame(step);else finish()})},900)}
+if(reduce)finish();else play();
+document.querySelector('.scl-replay').addEventListener('click',function(){if(reduce)finish();else play()});
+// sample rewards settings
+var rate=1,out=document.getElementById('scl-rate'),ex=document.getElementById('scl-ex');
+function draw(){out.textContent=rate+(rate===1?' point':' points')+' per $1';ex.textContent=(40*rate)+' points'}
+document.getElementById('scl-minus').addEventListener('click',function(){rate=Math.max(1,rate-1);draw()});
+document.getElementById('scl-plusb').addEventListener('click',function(){rate=Math.min(10,rate+1);draw()});
+[].forEach.call(document.querySelectorAll('.scl-tog button'),function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})});
+})();
+</script>
+<script>
+// numbers: members x extra visits x average order
+(function(){var m=document.getElementById('scl-m'),v=document.getElementById('scl-v'),a=document.getElementById('scl-a');if(!m)return;
+function n(x){return Math.round(x).toLocaleString('en-US')}
+function up(){var o=m.value*v.value,y=o*a.value;[m,v,a].forEach(function(e){e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')});
+document.getElementById('scl-m-o').textContent=n(+m.value);document.getElementById('scl-v-o').textContent=v.value;document.getElementById('scl-a-o').textContent='$'+a.value;
+document.getElementById('scl-o').textContent=n(o);document.getElementById('scl-y').textContent='$'+n(y)}
+[m,v,a].forEach(function(e){e.addEventListener('input',up)});up()})();
+// scenes: play while on screen, replay on a loop
+(function(){var sc=document.querySelectorAll('.agx-sc');if(!sc.length)return;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(rm||!('IntersectionObserver' in window)){sc.forEach(function(s){s.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;
+if(e.isIntersecting){if(!s._t){s.classList.add('on');s._t=setInterval(function(){s.classList.remove('on');void s.offsetWidth;s.classList.add('on')},9000)}}
+else{clearInterval(s._t);s._t=0;s.classList.remove('on')}})},{threshold:.35});
+sc.forEach(function(s){io.observe(s)})})();
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/line.js"></script>
+</body>
+</html>

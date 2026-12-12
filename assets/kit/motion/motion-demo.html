@@ -1,0 +1,93 @@
+<!doctype html><html lang="en" class="no-js-off"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Antler motion demo</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="motion.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font-text);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:56px 32px 96px}
+h1{font:500 44px/1.06 var(--font-display);letter-spacing:-.015em}
+.sub{color:var(--slate);font-size:17px;margin-top:10px;max-width:720px}
+.bar{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+button{font:600 14px var(--font-text);border:0;border-radius:999px;padding:11px 18px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(13,19,38,.16);cursor:pointer}
+button.primary{background:var(--blue-button);color:#fff;box-shadow:none}
+button:focus-visible{outline:none;box-shadow:var(--focus)}
+h2{font:500 28px/1.12 var(--font-display);margin:64px 0 6px}
+.spec{font-size:14px;color:var(--slate);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:var(--sh-1);min-height:150px}
+.card h3{font:600 18px/1.3 var(--font-text);margin-bottom:8px}
+.card p{color:var(--slate);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#fff;border-radius:20px;box-shadow:var(--sh-1);overflow:hidden}
+.panel .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.panel .hd span{font-weight:500;font-size:13px;color:var(--slate)}
+.steps{display:grid;gap:18px;padding:22px 20px}
+.ai-step .t{font-weight:600;font-size:15px}
+.ai-step .ai-step-detail{font-size:13.5px;color:var(--slate);margin-top:2px}
+.chat{padding:20px;display:grid;gap:12px;background:#FCFBF9;min-height:250px;align-content:start}
+.msg{max-width:86%;padding:12px 15px;border-radius:16px;font-size:15px;line-height:1.5}
+.msg.user{justify-self:end;background:var(--blue-button);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{justify-self:start;background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-bottom-left-radius:6px;min-height:46px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--sh-1);font-size:14px}
+td,th{padding:11px 16px;text-align:left;border-top:1px solid var(--line)}
+th{border-top:0;color:var(--slate);font-weight:600;font-size:13px}
+td code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+@media (max-width:760px){.grid,.two{grid-template-columns:1fr}.wrap{padding:40px 20px 72px}}
+</style></head><body><div class="wrap">
+<h1>Motion demo</h1>
+<p class="sub">Scroll reveal, AI console steps and chat answer typing, using the values in motion.css and the helpers in motion.js. If your system asks for reduced motion, everything appears in its finished state.</p>
+<div class="bar"><button class="primary" id="replay">Replay steps and chat</button><button id="replayReveal">Replay scroll reveal</button></div>
+
+<h2>Scroll reveal</h2>
+<p class="spec">640ms, cubic-bezier(.16, 1, .3, 1), 16px rise, 80ms stagger between siblings, starts when 15% is visible, plays once.</p>
+<div class="grid" data-stagger>
+  <div class="card reveal"><h3>Website built</h3><p>Ordering and rewards connected, 0% commission on direct orders.</p></div>
+  <div class="card reveal"><h3>Campaign drafted</h3><p>Ready for you to approve before anything is sent.</p></div>
+  <div class="card reveal"><h3>Audit ready</h3><p>What is costing you orders, with the fixes listed.</p></div>
+</div>
+
+<h2>AI console steps</h2>
+<p class="spec">One step every 900ms. Active step: spinner 800ms per turn, linear. Done: tick in 240ms, label to ink in 320ms.</p>
+<div class="two">
+  <div class="panel"><div class="hd">Antler AI <span>Working on Maira Mediterranean Grill, sample</span></div>
+    <div class="steps" id="console">
+      <div class="ai-step" data-state="done"><div class="ai-step-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><div class="t">Reading the Google profile</div><div class="ai-step-detail">Reviews, hours, photos and menu checked</div></div></div>
+      <div class="ai-step" data-state="done"><div class="ai-step-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><div class="t">Comparing nearby competitors</div><div class="ai-step-detail">Ranked against nearby Mediterranean spots</div></div></div>
+      <div class="ai-step" data-state="active"><div class="ai-step-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><div class="t">Writing menu and search pages</div><div class="ai-step-detail">Every dish, plus pages built for Google</div></div></div>
+      <div class="ai-step" data-state="todo"><div class="ai-step-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><div class="t">Building the website</div><div class="ai-step-detail">Ordering and rewards connected, 0% commission</div></div></div>
+      <div class="ai-step" data-state="todo"><div class="ai-step-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><div class="t">Drafting the first campaign</div><div class="ai-step-detail">Ready to send</div></div></div>
+    </div></div>
+  <div class="panel"><div class="hd">Website assistant <span>Sample conversation</span></div>
+    <div class="chat">
+      <div class="msg user">Do you have vegetarian options?</div>
+      <div class="msg ai"><span class="typing-dots" id="dots" hidden><i></i><i></i><i></i></span><span id="answer"></span></div>
+    </div></div>
+</div>
+
+<h2>Chat answer typing</h2>
+<p class="spec">Dots pulse on a 1000ms cycle for at least 300ms, then 22ms per character, capped at 2400ms for long answers. Caret blinks every 900ms and fades 200ms after the last character.</p>
+
+<h2>Values</h2>
+<table><tr><th>Pattern</th><th>Token</th><th>Value</th></tr>
+<tr><td>Scroll reveal</td><td><code>--m-reveal-duration / --m-reveal-ease</code></td><td>640ms, cubic-bezier(.16, 1, .3, 1)</td></tr>
+<tr><td>Scroll reveal</td><td><code>--m-reveal-distance / --m-reveal-stagger</code></td><td>16px, 80ms (max 5 steps)</td></tr>
+<tr><td>AI console steps</td><td><code>--m-step-interval</code></td><td>900ms between steps</td></tr>
+<tr><td>AI console steps</td><td><code>--m-step-spin-duration</code></td><td>800ms, linear</td></tr>
+<tr><td>AI console steps</td><td><code>--m-step-check-duration</code></td><td>240ms, cubic-bezier(.16, 1, .3, 1)</td></tr>
+<tr><td>Chat typing</td><td><code>--m-typing-dots-duration / --m-typing-dots-delay</code></td><td>1000ms cycle, 300ms minimum</td></tr>
+<tr><td>Chat typing</td><td><code>--m-typing-char / --m-typing-max</code></td><td>22ms per character, 2400ms cap</td></tr>
+</table>
+</div>
+<script src="motion.js"></script>
+<script>
+var TEXT = "Yes. The falafel plate, the lentil soup and the fattoush salad are all vegetarian, and the kitchen can make the mezze platter without feta.";
+function run(){
+  AntlerMotion.runSteps(document.getElementById('console'));
+  AntlerMotion.typeAnswer(document.getElementById('answer'), TEXT, {dots: document.getElementById('dots')});
+}
+document.getElementById('replay').onclick = run;
+document.getElementById('replayReveal').onclick = function(){
+  document.querySelectorAll('.reveal').forEach(function(e){e.classList.remove('is-in')});
+  setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-in')})}, 60);
+};
+setTimeout(run, 500);
+</script></body></html>

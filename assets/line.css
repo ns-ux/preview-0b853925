@@ -1,0 +1,65 @@
+/* "Antler line" trial restyle. Loaded after site.css and kit/tokens.css. Scoped to body.line */
+body.line{font-family:var(--font-text);--ink2:#535C70;--blue-d:#2456D6}
+body.line button,body.line input{font-family:var(--font-text)}
+body.line h1,body.line h2,body.line .hero h1,body.line .cta h2,body.line blockquote,body.line .num,body.line .big{font-family:var(--font-display);font-weight:500;letter-spacing:-.015em}
+body.line h1{font-size:clamp(2.6rem,5vw,4.25rem);line-height:1.03}
+body.line h2{font-size:clamp(1.9rem,3.3vw,2.9rem);line-height:1.08}
+body.line h3{font-family:var(--font-text);font-weight:600;letter-spacing:-.01em}
+body.line .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+body.line .btn:not([class*="-"]):not(.dark){background:var(--blue-button)}
+body.line a.brand{font-size:0;gap:0}
+body.line .ln-logo{height:34px;width:auto;display:block}
+body.line footer .ln-logo{height:38px}
+/* hero */
+body.line .hero .names b{font-family:var(--font-display);font-weight:500;color:var(--ink);margin-left:4px}
+/* agents band */
+.ln-band{position:relative;overflow:hidden;border-radius:32px;padding:clamp(28px,5vw,64px);background:var(--ai-gradient);color:#fff}
+.ln-band::before{content:"";position:absolute;inset:0;background:url(kit/backgrounds/tine-field-tile.svg) 0 0/320px;opacity:.08;filter:invert(1);pointer-events:none}
+.ln-bh{position:relative;max-width:640px;margin-bottom:clamp(24px,4vw,44px)}
+.ln-bh h2{color:#fff}.ln-bh p{margin-top:14px;color:var(--mist);font-size:19px;line-height:1.5}
+.ln-ags{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ln-ag{position:relative;padding:26px;border-radius:24px;background:var(--navy-2);border:1px solid var(--line-dark)}
+.ln-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--navy-3);color:var(--blue-300);margin-bottom:18px}
+.ln-ic svg{width:24px;height:24px}
+.ln-ag h3{font-family:var(--font-display)!important;font-weight:500!important;font-size:28px;color:#fff}
+.ln-ag p{margin-top:8px;color:var(--mist);font-size:15.5px;line-height:1.5}
+.ln-ag ul{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line-dark);display:grid;gap:10px}
+.ln-ag li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:#E7ECF8}
+.ln-ag li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue-400)}
+.ln-smp{position:absolute;top:22px;right:22px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--mist);font-size:12px;font-weight:600}
+@media(max-width:860px){.ln-ags{grid-template-columns:1fr}.ln-band{border-radius:24px}}
+/* one colour: blue-only tints */
+body.line .steps .st::after{background:var(--blue-50);opacity:1}
+body.line .steps .st::before{background:var(--blue-50)!important;color:var(--blue-700);font-family:var(--font-display);font-size:22px}
+body.line .bento .b1,body.line .bento .b6{background:#fff}
+body.line .bento .b3,body.line .bento .b5{background:#fff}
+body.line .bento .b4{background:var(--blue-50)}
+body.line .news{background:var(--canvas-2)}
+/* no green: positive states use blue */
+body.line{--green:#2456D6}
+body.line h1{font-size:clamp(2.5rem,4.6vw,3.9rem)}
+body.line .tp .tx h3,body.line .split .tx h2,body.line .q blockquote{font-family:var(--font-display);font-weight:500;letter-spacing:-.015em}
+body.line .chip2,body.line .ic.g{background:var(--blue-50);color:var(--blue-700)}
+body.line .mi .ic,body.line .mi.k-o .ic,body.line .mi.k-p .ic,body.line .mi.k-g .ic{background:var(--blue-50);color:var(--blue-700)}
+body.line .cta .btn,body.line .cta .btn:not(.dark){background:var(--ink)}
+body.line .q footer > :last-child{font-family:var(--font-display);font-weight:500}
+.ln-ch{display:block;height:124px;width:auto;margin:-6px 0 14px -6px}
+.ln-ag{transition:transform .32s var(--ease-out)}
+@media(hover:hover){.ln-ag:hover{transform:translateY(-4px)}}
+@media(min-width:861px) and (max-width:1100px){.ln-ags{grid-template-columns:1fr}.ln-ag{display:grid;grid-template-columns:130px 1fr;column-gap:20px}.ln-ag .ln-ch{grid-row:span 3}.ln-ag ul{grid-column:1/-1}}
+
+/* kit v2 */
+body.line h1 em,body.line h2 em{font-style:italic;font-weight:500;color:var(--blue-700)}
+body.line .agp-hero h1 em{color:var(--blue-300)}
+body.line .hero .names span:not(:first-child){font-family:var(--font-display);font-size:18px}
+
+/* AI Agents: serif names in the menu, agent tags in the hero run, four-card band */
+body.line .agm-i b{font-family:var(--font-display);font-weight:500;font-size:22px}
+.run li b{display:flex!important;align-items:center;justify-content:space-between;gap:10px}
+.ln-by{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:99px;background:var(--blue-50);font:600 12px/1 var(--font-text);font-style:normal;color:var(--blue-700);opacity:.45;transition:opacity .3s}
+.ln-by img{width:20px;height:20px;display:block}
+.run li.go .ln-by,.run li.ok .ln-by{opacity:1}
+@media(min-width:1101px){.ln-ags.four{grid-template-columns:repeat(4,minmax(0,1fr))}.ln-ags.four .ln-ag{padding:22px}.ln-ags.four .ln-ag h3{font-size:25px}}
+@media(min-width:861px) and (max-width:1100px){.ln-ags.four{grid-template-columns:repeat(2,minmax(0,1fr))}.ln-ags.four .ln-ag{display:block}}
+a.ln-ag{display:block;text-decoration:none;color:inherit}
+.ln-go{display:inline-block;margin-top:16px;font:600 14.5px/1 var(--font-text);color:var(--blue-300)}

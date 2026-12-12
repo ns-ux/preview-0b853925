@@ -1,0 +1,152 @@
+/* Antler design tokens, direction "Antler line". v2.0, 12 Dec 2026.
+   Fonts (SIL OFL 1.1), self-hosted woff2, Latin subset, in ./fonts:
+     Newsreader, variable wght 200-800 and opsz 6-72. Used at 500 only (headlines, big numbers).
+     Newsreader Italic 500 (static). Optional: only for italic emphasis inside headlines. Skip it if unused.
+     Hanken Grotesk, variable wght 100-900. Used at 400, 500, 600 and 700 (text and UI).
+   Paths below are relative to this file at the kit root. If you move tokens.css, fix the url() paths.
+   Google Fonts alternative:
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"> */
+@font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Latin-Variable.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/Newsreader-Italic-500-Latin.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("fonts/HankenGrotesk-Latin-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  /* Neutrals */
+  --canvas:#F6F4F0;      /* page background */
+  --canvas-2:#EEEBE5;    /* recessed panels on canvas */
+  --stone:#E6E2DA;       /* "don't" panels, quiet fills */
+  --card:#FFFFFF;
+  --ink:#0D1326;         /* text, dark UI */
+  --navy:#0A1230;        /* the AI band, dark sections */
+  --navy-2:#141C3A;      /* cards on navy */
+  --navy-3:#1B2547;      /* raised tiles on navy */
+  --slate:#535C70;       /* secondary text on light, 6.7:1 on white */
+  --slate-2:#6B7385;     /* placeholder text, 4.8:1 on white */
+  --mist:#A9B2C7;        /* secondary text on navy, 8.7:1 */
+  --line:rgba(13,19,38,.10);
+  --line-dark:rgba(255,255,255,.12);
+
+  /* Antler blue: the one brand colour, plus tints */
+  --blue:#2F6BFF;        /* marks, fills, focus, charts */
+  --blue-button:#2D68F7; /* any fill carrying white text: 4.7:1 */
+  --blue-hover:#2456D6;
+  --blue-700:#2456D6;    /* blue text on light: 6.2:1 on white */
+  --blue-800:#1B44B8;
+  --blue-400:#6E95FF;    /* blue on navy for marks */
+  --blue-300:#7EA2FF;    /* blue text on navy: 7.4:1 */
+  --blue-100:#DCE6FF;
+  --blue-50:#E9F0FF;     /* sky: tints, AI-drafted panels */
+
+  /* Feedback (UI states only, never decoration) */
+  --danger:#C8381A;      /* errors: 5.4:1 on white */
+  --danger-50:#FFE3D6;
+
+  /* The AI gradient: only on navy surfaces that show AI at work */
+  --ai-gradient:radial-gradient(120% 90% at 88% 0%,rgba(47,107,255,.32) 0%,rgba(47,107,255,0) 58%),linear-gradient(180deg,#0A1230 0%,#0D1638 100%);
+  --ai-gradient-soft:radial-gradient(90% 80% at 85% 0%,rgba(47,107,255,.14) 0%,rgba(47,107,255,0) 60%),#F6F4F0;
+
+  /* Type */
+  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* size / line-height / weight / tracking. Display = Newsreader 500, rest = Hanken Grotesk */
+  --t-display:clamp(2.5rem,4.4vw,3.75rem);   /* 40-60px, lh 1.04, 500, -0.015em */
+  --t-h1:clamp(2rem,3.2vw,2.75rem);          /* 32-44px, lh 1.08, 500, -0.012em */
+  --t-h2:clamp(1.625rem,2.4vw,2.125rem);     /* 26-34px, lh 1.12, 500, -0.01em */
+  --t-h3:1.375rem;                           /* 22px Hanken 600, lh 1.25, -0.01em */
+  --t-lead:1.1875rem;                        /* 19px Hanken 400, lh 1.5 */
+  --t-body:1rem;                             /* 16px Hanken 400, lh 1.55 */
+  --t-small:0.875rem;                        /* 14px Hanken 400/500, lh 1.45 */
+  --t-micro:0.8125rem;                       /* 13px Hanken 600, lh 1.35, sentence case, never tracked caps */
+  --lh-display:1.04; --lh-heading:1.12; --lh-body:1.55;
+  --w-regular:400; --w-medium:500; --w-semibold:600; --w-bold:700;
+  --track-display:-0.015em;
+
+  /* Spacing: 4px base */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+  --wrap:1216px; --gutter:clamp(16px,4vw,40px);
+
+  /* Radii */
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:32px; --r-pill:999px;
+
+  /* Shadows: navy-tinted, offset + blur */
+  --sh-1:0 1px 2px rgba(13,19,38,.05),0 6px 16px -8px rgba(13,19,38,.14);
+  --sh-2:0 2px 4px rgba(13,19,38,.05),0 18px 40px -18px rgba(13,19,38,.26);
+  --sh-3:0 4px 8px rgba(13,19,38,.06),0 32px 64px -24px rgba(13,19,38,.36);
+  --focus:0 0 0 3px #FFFFFF,0 0 0 5px #2F6BFF;
+
+  /* Motion */
+  --ease-out:cubic-bezier(.16,1,.3,1);       /* default for entering and responding */
+  --ease-in-out:cubic-bezier(.65,0,.35,1);   /* moving between two states */
+  --ease-draw:cubic-bezier(.33,0,.15,1);     /* the tine draw-on */
+  --d-instant:120ms; --d-quick:200ms; --d-base:320ms; --d-slow:560ms; --d-draw:900ms;
+  /* ---------- v2 additions ---------- */
+
+  /* Status palette (product mock-up states). No green, no amber. Each pair = text/icon on its tint, measured WCAG contrast. */
+  --status-positive-fg:#157A52;  --status-positive-bg:#DDF4EA;  /* deep blue-teal on pale teal, 6.9:1. Live, In sync, Fixed */
+  --status-attention-fg:#C8381A; --status-attention-bg:#FFE3D6; /* muted plum on pale rose, 6.7:1. Flagged, Waiting for you */
+  --status-neutral-fg:#454D60;  --status-neutral-bg:#E9E6E0;   /* slate on warm grey, 6.8:1. Draft, Paused, Queued */
+  --status-new-fg:#1B44B8;      --status-new-bg:#E3EBFF;       /* Antler blue 800 on sky, 6.9:1. New */
+  --status-danger-fg:#C8381A;   --status-danger-bg:#FFE3D6;    /* errors and failures only, 6.0:1 */
+  /* Same states on navy surfaces */
+  --status-positive-fg-dark:#8FD3DE;  --status-positive-bg-dark:#12303A;  /* 8.3:1 */
+  --status-attention-fg-dark:#E3AFCB; --status-attention-bg-dark:#3A2233; /* 7.7:1 */
+  --status-neutral-fg-dark:#C9CFDC;   --status-neutral-bg-dark:#1B2547;   /* 9.6:1 */
+  --status-new-fg-dark:#A9C2FF;       --status-new-bg-dark:#172554;       /* 8.3:1 */
+
+  /* Card surfaces: four quiet treatments so a grid of six cards is not flat. Ink text 15.5:1 or better, slate text 5.6:1 or better. */
+  --surface-white:#FFFFFF;        /* default card, hairline border + --sh-1 */
+  --surface-sky:#E9F0FF;          /* pale Antler blue tint */
+  --surface-mist:#E6ECF5;         /* cool blue-grey tint */
+  --surface-stone:#EEEBE5;        /* warm recessed tint */
+  --surface-navy:#0D1326;         /* one dark card per grid, white text */
+  --surface-border:rgba(13,19,38,.08);
+
+  /* Food photo treatment */
+  --photo-radius:var(--r-md);          /* 16px in cards and mock-ups */
+  --photo-radius-sm:var(--r-xs);       /* 8px for thumbnails under 96px */
+  --photo-radius-lg:var(--r-lg);       /* 24px for large editorial photos */
+  --photo-ratio-thumb:1/1;             /* menu item thumbnails */
+  --photo-ratio-card:4/3;              /* dish cards, listing photos */
+  --photo-ratio-wide:3/2;              /* feature photos */
+  --photo-ratio-hero:16/9;             /* banners, hero media */
+  --photo-ratio-story:4/5;             /* phone-first tall crops */
+  --photo-overlay:linear-gradient(180deg,rgba(10,18,48,0) 38%,rgba(10,18,48,.72) 100%); /* text sits in the bottom third */
+  --photo-placeholder:#E6E2DA;         /* empty photo slot */
+}
+
+/* Status chips */
+.chip-status{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--font-text);padding:6px 10px;border-radius:var(--r-pill);white-space:nowrap}
+.chip-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.chip-status.no-dot::before{display:none}
+.chip-positive{background:var(--status-positive-bg);color:var(--status-positive-fg)}
+.chip-attention{background:var(--status-attention-bg);color:var(--status-attention-fg)}
+.chip-neutral{background:var(--status-neutral-bg);color:var(--status-neutral-fg)}
+.chip-new{background:var(--status-new-bg);color:var(--status-new-fg)}
+.chip-danger{background:var(--status-danger-bg);color:var(--status-danger-fg)}
+.on-navy .chip-positive,.chip-positive.on-navy{background:var(--status-positive-bg-dark);color:var(--status-positive-fg-dark)}
+.on-navy .chip-attention,.chip-attention.on-navy{background:var(--status-attention-bg-dark);color:var(--status-attention-fg-dark)}
+.on-navy .chip-neutral,.chip-neutral.on-navy{background:var(--status-neutral-bg-dark);color:var(--status-neutral-fg-dark)}
+.on-navy .chip-new,.chip-new.on-navy{background:var(--status-new-bg-dark);color:var(--status-new-fg-dark)}
+
+/* Card surfaces */
+.surface-white{background:var(--surface-white);border:1px solid var(--surface-border);box-shadow:var(--sh-1);color:var(--ink)}
+.surface-sky{background:var(--surface-sky);color:var(--ink)}
+.surface-mist{background:var(--surface-mist);color:var(--ink)}
+.surface-stone{background:var(--surface-stone);color:var(--ink)}
+.surface-navy{background:var(--surface-navy);color:#fff}
+/* Suggested cycle for a six-card grid: white, sky, mist, stone, white, navy. Never two navy cards side by side. */
+
+/* Food photos */
+.photo{display:block;position:relative;overflow:hidden;border-radius:var(--photo-radius);background:var(--photo-placeholder);aspect-ratio:var(--photo-ratio-card)}
+.photo>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.photo-thumb{border-radius:var(--photo-radius-sm);aspect-ratio:var(--photo-ratio-thumb)}
+.photo-square{aspect-ratio:var(--photo-ratio-thumb)}
+.photo-wide{aspect-ratio:var(--photo-ratio-wide)}
+.photo-hero{aspect-ratio:var(--photo-ratio-hero);border-radius:var(--photo-radius-lg)}
+.photo-story{aspect-ratio:var(--photo-ratio-story)}
+.photo-overlay::after{content:"";position:absolute;inset:0;background:var(--photo-overlay);pointer-events:none}
+.photo-overlay>.photo-caption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff}
+.photo-placeholder{display:grid;place-items:center;background:var(--photo-placeholder);color:var(--slate);border:1px dashed rgba(13,19,38,.18)}
+
+@media (prefers-reduced-motion:reduce){:root{--d-quick:0ms;--d-base:0ms;--d-slow:0ms;--d-draw:0ms}}
+::selection{background:#DCE6FF;color:#0D1326}

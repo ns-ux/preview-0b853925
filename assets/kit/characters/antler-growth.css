@@ -1,0 +1,36 @@
+/* Antler characters: Marketer antler growth. v2, 12 Dec 2026.
+   Use with an INLINE <svg> from svg/marketer-working-*.svg (or any file with .tine groups).
+   (An <img> or CSS background plays no CSS animation: inline the SVG, or use <object>.)
+
+   <div class="antler-grow"> ...inline marketer SVG... </div>
+
+   Every antler piece is a <g class="tine" style="--i:N; transform-origin:Xpx Ypx">, and every spark is
+   <g class="spark">. --i is the growth order: 1-6 the base antlers, 7-10 the newest lighter tines that
+   grow out of the tips, then the sparks. The origin sits on the joint where the tine meets the antler,
+   so each piece grows out of the one before it and nothing floats. Add the class "antler-grow" to the wrapper to play; remove and re-add it to replay. Reduced motion: no animation, the antlers show fully grown. */
+.antler-grow{
+  --grow-step:110ms;      /* gap between tines */
+  --grow-dur:520ms;       /* one tine */
+  --grow-ease:cubic-bezier(.16,1,.3,1);   /* ease-out: same as --ease-out in tokens.css */
+  --grow-delay:0ms;
+}
+.antler-grow .tine,
+.antler-grow .spark{
+  transform-box:view-box;     /* transform-origin is then in the SVG's own units */
+  animation:antler-tine-grow var(--grow-dur) var(--grow-ease) both;
+  animation-delay:calc(var(--grow-delay) + var(--i,1) * var(--grow-step));
+}
+.antler-grow .spark{animation-name:antler-spark;animation-duration:420ms;animation-delay:calc(var(--grow-delay) + 10 * var(--grow-step) + var(--i,1) * 70ms)}
+@keyframes antler-tine-grow{
+  0%{transform:scale(0);opacity:0}
+  25%{opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes antler-spark{
+  0%{transform:scale(0) rotate(-45deg);opacity:0}
+  60%{transform:scale(1.25) rotate(0);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .antler-grow .tine,.antler-grow .spark{animation:none;transform:none;opacity:1}
+}

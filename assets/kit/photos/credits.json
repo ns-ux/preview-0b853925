@@ -1,0 +1,36 @@
+[
+ {
+  "file": "assets/food/plated.jpg",
+  "title": "Restaurant Food",
+  "creator": "Jay Wennington",
+  "via": "StockSnap",
+  "license": "cc0",
+  "page": "https://stocksnap.io/photo/restaurant-food-47E77904CB"
+ },
+ {
+  "file": "assets/food/salad.jpg",
+  "title": "Salad Lettuce",
+  "creator": "Jeffrey Betts",
+  "via": "StockSnap",
+  "license": "cc0",
+  "page": "https://stocksnap.io/photo/salad-lettuce-Z0133GNPXT"
+ },
+ {
+  "file": "kabob-plate.jpg",
+  "source": "https://www.rawpixel.com/image/6031668/photo-image-public-domain-food-free",
+  "creator": "rawpixel",
+  "license": "CC0"
+ },
+ {
+  "file": "shawarma.jpg",
+  "source": "https://wordpress.org/photos/photo/8636a6d0de/",
+  "creator": "WordPress Photos / Joan Namunina",
+  "license": "CC0"
+ },
+ {
+  "file": "falafel.jpg",
+  "source": "https://www.rawpixel.com/image/6036468/photo-image-public-domain-food-free",
+  "creator": "rawpixel",
+  "license": "CC0"
+ }
+]

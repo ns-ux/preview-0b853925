@@ -1,0 +1,106 @@
+/* Antler characters: signature animations. v2, 12 Dec 2026.
+   One move per character, each tied to what the character does:
+     Builder    .sig-builder    plating: the plate slides in, the piece drops on, the cloche lid lifts and settles
+     Marketer   .sig-marketer   growth: antlers grow tine by tine out of their own tips, then sparks
+     Analyst    .sig-analyst    bars rising: the four bars grow up from the baseline, one after another
+     Receptionist .sig-phone    ringing: the headset rings (three signal arcs pulse out) and the head tilts to answer
+
+   USE
+   1. Inline the SVG (svg/<agent>-<pose>-<light|dark>.svg). An <img> or CSS background cannot be animated; inline it or use <object>.
+   2. Wrap it:  <div class="sig-phone"> ...inline svg... </div>
+   3. Play: add the class "is-playing" to the wrapper. Replay: remove it, force a reflow, add it again (see demo-antler-signatures.html).
+   Without "is-playing" nothing moves and the character shows its normal final pose.
+
+   REDUCED MOTION: under prefers-reduced-motion: reduce every rule below is switched off, nothing moves, and each character shows its final state.
+   Every animation ends exactly on the static drawing (fill-mode both), so playing never changes the final look.
+   Pieces: Builder .plate / .piece / .lid (working and done poses), Analyst and Marketer .tine and .spark, Receptionist .ring and .phone-head (working pose). */
+
+:root{
+  --sig-ease-out:cubic-bezier(.16,1,.3,1);     /* same ease-out as the site tokens */
+  --sig-ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+.sig-builder .plate,.sig-builder .piece,.sig-builder .lid,
+.sig-marketer .tine,.sig-marketer .spark,
+.sig-analyst .tine,
+.sig-phone .ring,.sig-phone .phone-head{transform-box:view-box}
+
+/* ---------- Builder: plating (about 1.3 s) ---------- */
+.sig-builder.is-playing .plate{animation:sig-plate-in 560ms var(--sig-ease-out) both}
+.sig-builder.is-playing .piece{animation:sig-piece-drop 520ms var(--sig-ease-spring) 520ms both}
+.sig-builder.is-playing .lid{animation:sig-lid-lift 900ms var(--sig-ease-out) 560ms both}
+@keyframes sig-plate-in{
+  0%{transform:translateX(16px);opacity:0}
+  100%{transform:none;opacity:1}
+}
+@keyframes sig-piece-drop{
+  0%{transform:translateY(-16px);opacity:0}
+  60%{transform:translateY(1.5px);opacity:1}
+  100%{transform:none;opacity:1}
+}
+@keyframes sig-lid-lift{
+  0%{transform:none}
+  35%{transform:translateY(-9px) rotate(-16deg)}
+  65%{transform:translateY(-9px) rotate(-16deg)}
+  100%{transform:none}
+}
+
+/* ---------- Analyst: bars rising (about 1.3 s) ---------- */
+.sig-analyst.is-playing .tine{
+  animation:sig-bar-rise 640ms var(--sig-ease-out) both;
+  animation-delay:calc(var(--i,1) * 160ms);
+}
+@keyframes sig-bar-rise{
+  0%{transform:scaleY(0)}
+  100%{transform:scaleY(1)}
+}
+
+/* ---------- Receptionist: ringing (about 2.3 s, then it rests) ---------- */
+.sig-phone.is-playing .ring{
+  animation:sig-ring 760ms ease-out 3 both;
+  animation-delay:calc(var(--i,1) * 110ms);
+}
+.sig-phone.is-playing .phone-head{
+  animation:sig-head-tilt 700ms ease-in-out 3 both;
+}
+@keyframes sig-ring{
+  0%{opacity:.12;transform:translateX(5px)}
+  35%{opacity:1;transform:none}
+  100%{opacity:1;transform:none}
+}
+@keyframes sig-head-tilt{
+  0%{transform:rotate(0)}
+  25%{transform:rotate(-5deg)}
+  60%{transform:rotate(3deg)}
+  100%{transform:rotate(0)}
+}
+
+/* ---------- Marketer: antlers grow (about 1.8 s). Same behaviour as antler-growth.css ---------- */
+.sig-marketer{--grow-step:110ms;--grow-dur:520ms}
+.sig-marketer.is-playing .tine,.sig-marketer.is-playing .spark{
+  animation:sig-tine-grow var(--grow-dur) var(--sig-ease-out) both;
+  animation-delay:calc(var(--i,1) * var(--grow-step));
+}
+.sig-marketer.is-playing .spark{
+  animation-name:sig-spark;animation-duration:420ms;
+  animation-delay:calc(10 * var(--grow-step) + var(--i,1) * 70ms);
+}
+@keyframes sig-tine-grow{
+  0%{transform:scale(0);opacity:0}
+  25%{opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes sig-spark{
+  0%{transform:scale(0) rotate(-45deg);opacity:0}
+  60%{transform:scale(1.25) rotate(0);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+
+/* ---------- Reduced motion: no movement, final state ---------- */
+@media (prefers-reduced-motion:reduce){
+  .sig-builder.is-playing .plate,.sig-builder.is-playing .piece,.sig-builder.is-playing .lid,
+  .sig-marketer.is-playing .tine,.sig-marketer.is-playing .spark,
+  .sig-analyst.is-playing .tine,
+  .sig-phone.is-playing .ring,.sig-phone.is-playing .phone-head{
+    animation:none;transform:none;opacity:1;
+  }
+}

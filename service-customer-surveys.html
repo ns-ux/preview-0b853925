@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Customer Surveys | Antler AI for restaurants</title>
+<meta name="description" content="Antler sends guests a short survey after a direct order, brings their feedback straight to you and sends 5-star guests on to Google. Run a free AI audit of your restaurant.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kit/tokens.css">
+<link rel="stylesheet" href="assets/line.css">
+<link rel="stylesheet" href="assets/agents.css">
+<link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml">
+<style>
+.agp-smp,.agb-tx small,.agn-out small,.agx-url,.agb-fl{font-size:13px}
+.agn-in output{white-space:nowrap;flex:none}
+/* Customer Surveys page (prefix scs-) */
+.scs-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-weight:600;font-size:14.5px;color:var(--blue-700);letter-spacing:-.01em}
+.scs-tile{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--blue-50);color:var(--blue-700)}
+.scs-tile svg{width:17px;height:17px}
+.scs-hero::before{background:radial-gradient(36% 44% at 80% 30%,rgba(47,107,255,.18),transparent 70%),radial-gradient(30% 40% at 97% 66%,rgba(47,107,255,.12),transparent 70%)}
+.scs-sample{flex:none;display:inline-block;padding:5px 10px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:13px;letter-spacing:0;white-space:nowrap;line-height:1.2}
+.scs-stars{display:inline-flex;gap:2px;color:#FFB627;vertical-align:middle}
+.scs-stars svg{width:15px;height:15px;fill:currentColor}
+.scs-stars .scs-off{color:#DADDE4}
+.scs-g{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);font-weight:700;font-size:17px;color:#4285F4;letter-spacing:0}
+
+/* hero stage */
+.scs-stage{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:34px 26px 34px 30px;border-radius:36px;background:linear-gradient(150deg,var(--blue-50) 0%,var(--blue-100) 100%);animation:rise .9s var(--ease) .2s backwards}
+.scs-stage::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(50% 40% at 85% 8%,rgba(255,255,255,.75),transparent 70%);pointer-events:none}
+.scs-stage>.scs-sample{position:absolute;right:18px;top:16px;z-index:4;background:rgba(255,255,255,.85);color:var(--ink2)}
+.scs-phone{position:relative;z-index:2;width:284px;border-radius:46px;background:#0b0f1a;padding:10px;box-shadow:0 40px 70px -30px rgba(5,10,30,.6),0 0 0 1.5px #2a3147 inset}
+.scs-screen{position:relative;border-radius:37px;background:#fff;overflow:hidden;font-size:13px;line-height:1.35;padding-bottom:16px}
+.scs-island{position:absolute;left:50%;top:9px;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#0b0f1a;z-index:3}
+.scs-sbar{display:flex;justify-content:space-between;padding:13px 24px 0;font-weight:600;font-size:12.5px}
+.scs-ph{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.scs-ph img{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 8%}
+.scs-ph div{min-width:0}
+.scs-ph b{display:block;font-weight:600;font-size:14px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scs-ph small{display:block;color:var(--ink3);font-size:11.5px}
+.scs-dish{display:block;width:calc(100% - 28px);height:92px;margin:0 14px;border-radius:16px;object-fit:cover}
+.scs-q{padding:14px 18px 0;text-align:center;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.scs-tap{display:flex;justify-content:center;gap:5px;margin-top:11px;color:#FFB627}
+.scs-tap svg{width:33px;height:33px;fill:currentColor;transition:color .25s,transform .45s var(--ease)}
+.scs-word{display:block;text-align:center;margin-top:5px;color:var(--blue-700);font-weight:600;font-size:12.5px}
+.scs-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:11px 12px 0}
+.scs-chip{padding:6px 11px;border-radius:99px;background:#F1F2F5;color:var(--ink2);font-weight:500;font-size:12px;transition:background .3s,color .3s,box-shadow .3s}
+.scs-chip.scs-pk{background:var(--blue-100);color:var(--blue-800);box-shadow:0 0 0 1.5px rgba(45,104,247,.4)}
+.scs-note{margin:11px 14px 0;padding:10px 12px;border-radius:14px;background:#F6F7FA;box-shadow:0 0 0 1px var(--line);color:var(--ink);font-size:12.5px;line-height:1.4}
+.scs-thanks{margin:11px 14px 0;padding:11px 12px 12px;border-radius:16px;background:var(--blue-50);text-align:center}
+.scs-thanks b{display:block;font-weight:600;font-size:13px;letter-spacing:-.015em}
+.scs-thanks span{display:flex;align-items:center;justify-content:center;gap:7px;height:38px;margin-top:9px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:13px;box-shadow:0 6px 14px -6px rgba(47,107,255,.7)}
+.scs-thanks span i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#4285F4;font-style:normal;font-weight:700;font-size:12px}
+.scs-side{position:relative;z-index:3;display:grid;gap:14px;margin-left:-22px;min-width:0}
+.scs-fc{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--sh2);font-size:13.5px;line-height:1.4;min-width:0}
+.scs-fc small{display:block;color:var(--slate);font-size:13px}
+.scs-msg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;margin-right:22px}
+.scs-msg .scs-tile{width:36px;height:36px;border-radius:11px}
+.scs-msg b{font-weight:600;letter-spacing:-.015em}
+.scs-msg p{color:var(--ink2);margin-top:2px}
+.scs-own{margin-left:14px;border:1.5px solid var(--blue-button)}
+.scs-oh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.scs-oh b{font-weight:600;font-size:14px;letter-spacing:-.02em;margin-right:auto}
+.scs-oh i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue-button);box-shadow:0 0 0 4px rgba(45,104,247,.16)}
+.scs-od{display:flex;gap:10px;align-items:center}
+.scs-od img{flex:none;width:42px;height:42px;border-radius:12px;object-fit:cover}
+.scs-od b{display:block;font-weight:600;font-size:13.5px;letter-spacing:-.015em}
+.scs-own blockquote{margin:10px 0 0;padding:10px 12px;border-radius:13px;background:#F6F7FA;color:var(--ink);font-size:13px}
+.scs-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scs-tags span{padding:3px 9px;border-radius:99px;background:var(--blue-100);color:var(--blue-800);font-weight:600;font-size:13px}
+.scs-gr{display:flex;align-items:center;gap:11px;margin-right:30px;padding:11px 14px}
+.scs-gr b{display:block;font-weight:600;letter-spacing:-.015em;font-size:13.5px}
+/* hero timeline states (only when the script is running it) */
+.scs-live [data-at]{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.scs-live [data-at]:not(.scs-on){opacity:0;transform:translateY(12px) scale(.96)}
+.scs-live .scs-tap svg:not(.scs-on){color:#DADDE4;transform:scale(.86)}
+.scs-live .scs-chip.scs-pk:not(.scs-on){background:#F1F2F5;color:var(--ink2);box-shadow:none}
+/* problem */
+.scs-prob{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+.scs-prob .sub{margin-top:18px}
+.scs-pts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.scs-pts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:13px;align-items:start;font-size:16px;color:var(--ink2);line-height:1.45}
+.scs-pts b{display:block;color:var(--ink);font-weight:600;letter-spacing:-.015em}
+.scs-pts .scs-tile{margin-top:2px}
+.scs-quiet{border-radius:36px;padding:clamp(16px,3vw,36px);background:linear-gradient(150deg,var(--canvas-2),var(--blue-50))}
+.scs-qc{background:#fff;border-radius:24px;box-shadow:var(--sh2);padding:clamp(14px,2vw,22px);font-size:14px;line-height:1.35}
+.scs-qh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.scs-qh b{font-weight:600;font-size:16px;letter-spacing:-.02em;margin-right:auto}
+.scs-ord{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
+.scs-ord img{width:38px;height:38px;border-radius:11px;object-fit:cover}
+.scs-ord b{display:block;font-weight:500;font-size:14px;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scs-ord small{display:block;color:var(--slate);font-size:13px}
+.scs-ord u{text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:#F1F2F5;color:var(--slate);font-weight:500;font-size:13px;white-space:nowrap}
+.scs-ord u::before{content:"";width:6px;height:6px;border-radius:50%;background:#C3C8D2}
+.scs-pub{margin-top:12px;padding:13px 14px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:var(--sh-2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;transition:opacity .7s var(--ease) .9s,transform .7s var(--ease) .9s}
+.js .rv:not(.in) .scs-pub{opacity:0;transform:translateY(14px) scale(.97)}
+.scs-pub b{font-weight:600;letter-spacing:-.015em;color:#fff}
+.scs-pub p{color:#eef1ff;font-size:13.5px;margin-top:4px}
+.scs-pub small{display:block;color:var(--blue-300);font-size:13px;margin-top:5px}
+.scs-fair{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;background:var(--navy);color:#fff;border-radius:36px;padding:clamp(28px,5vw,72px)}
+.scs-fair::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 100% 0%,rgba(47,107,255,.5),transparent 70%),radial-gradient(45% 60% at 0% 100%,rgba(47,107,255,.22),transparent 70%);pointer-events:none}
+.scs-fair>*{position:relative}
+.scs-fair h2{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+.scs-fair .sub{color:#AEB8D6;margin-top:16px}
+.scs-paths{display:grid;gap:12px}
+.scs-path{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.1) inset;font-size:14.5px;line-height:1.4}
+.scs-path .scs-stars svg{width:14px;height:14px}
+.scs-path .scs-stars .scs-off{color:rgba(255,255,255,.22)}
+.scs-path b{display:block;font-weight:600;letter-spacing:-.015em;margin-top:5px}
+.scs-path small{display:block;color:#AEB8D6;font-size:13.5px}
+.scs-path em{font-style:normal;color:var(--blue-300);font-weight:600}
+.scs-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scs-rl{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:28px;padding:26px;box-shadow:var(--sh1);transition:transform .5s var(--ease),box-shadow .4s}
+.scs-rl:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.scs-rl .scs-tile{width:46px;height:46px;border-radius:14px;margin-bottom:8px}
+.scs-rl .scs-tile svg{width:22px;height:22px}
+.scs-rl b{font-weight:600;font-size:1.25rem;letter-spacing:-.025em}
+.scs-rl small{color:var(--ink2);font-size:15.5px;line-height:1.45}
+.scs-rl span:last-child{margin-top:auto;padding-top:14px;color:var(--blue-700);font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.scs-rl span:last-child::after{content:"→";transition:transform .3s var(--ease)}
+.scs-rl:hover span:last-child::after{transform:translateX(4px)}
+.scs-ai{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff}
+.scs-ai svg{width:13px;height:13px}
+.scs-ord u{padding:5px 9px}
+/* scenes */
+.scs-x .agx-st{height:440px}
+.scs-x .agx-card,.scs-x .agx-bub{flex:none}
+.scs-x .agx-bub b{display:block;font:600 13px/1.3 var(--font-text)}
+.scs-sq{padding:0;overflow:hidden;text-align:center;padding-bottom:14px}
+.scs-sq>img{display:block;width:100%;height:96px;object-fit:cover}
+.scs-sq>b{display:block;padding:12px 14px 0;font:500 20px/1.15 var(--font-display);letter-spacing:-.01em}
+.scs-tp{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.scs-tp span{position:relative;width:32px;height:32px}
+.scs-tp svg{position:absolute;inset:0;width:100%;height:100%;fill:#DADDE4}
+.scs-tp svg+svg{fill:#FFB627}
+.scs-wd{display:block;margin-top:6px;font:600 13.5px/1 var(--font-text);color:var(--blue-700)}
+.scs-pks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scs-pks span{padding:6px 11px;border-radius:99px;background:var(--blue-100);color:var(--blue-800);font:600 13px/1 var(--font-text)}
+.scs-pks span.off{background:var(--canvas);color:var(--slate)}
+.scs-x .agx-row .scs-stars{display:flex;margin-bottom:3px}
+.scs-ty{text-align:center;background:var(--blue-50);border-color:transparent}
+.scs-ty b{display:block;font:500 19px/1.2 var(--font-display)}
+.scs-gb{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;margin-top:10px;border-radius:99px;background:var(--blue-button);color:#fff;font:600 13.5px/1 var(--font-text)}
+.scs-gb i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#4285F4;font:700 13px/1 var(--font-text)}
+.agx-sc.on .scs-tapb{animation:scs-tap .55s ease both;animation-delay:calc(var(--d,0)*1s)}
+@keyframes scs-tap{0%{transform:none;box-shadow:0 0 0 0 rgba(45,104,247,.5)}50%{transform:scale(.95);box-shadow:0 0 0 9px rgba(45,104,247,.2)}100%{transform:none;box-shadow:0 0 0 0 rgba(45,104,247,0)}}
+.scs-grv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.scs-grv p{margin:5px 0 0;font-size:13.5px;line-height:1.4}
+.scs-grv small{display:block;font-size:13px;color:var(--slate)}
+.scs-pf{display:grid;gap:8px}
+.scs-pfh{display:flex;align-items:center;gap:7px;font:600 13px/1.2 var(--font-text);color:var(--blue-800)}
+.scs-pfh svg{width:15px;height:15px;flex:none}
+.scs-pf>b{font:500 19px/1.15 var(--font-display)}
+.scs-pf p{margin:0;padding:10px 12px;border-radius:12px;background:var(--canvas);border:1px solid var(--line);font-size:13.5px;line-height:1.4;min-height:62px}
+.scs-pf .scs-gb{margin-top:0;background:var(--navy)}
+.scs-al{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:var(--sh-2);flex:none}
+.scs-al svg{width:30px;height:30px;padding:7px;border-radius:50%;background:rgba(255,255,255,.14);flex:none}
+.scs-al b{display:block;font:600 13.5px/1.25 var(--font-text)}
+.scs-al small{display:block;font-size:13px;color:var(--blue-300)}
+/* showcase */
+.scs-svg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scs-svg figure{margin:0;transition:transform .3s var(--ease-out)}
+@media(hover:hover){.scs-svg figure:hover{transform:translateY(-5px)}}
+.scs-svg figcaption{margin-top:10px;font:600 13.5px/1.2 var(--font-text);color:var(--slate)}
+.scs-sv{position:relative;height:330px;border-radius:24px;overflow:hidden;box-shadow:var(--sh-2);background:#fff;display:flex;flex-direction:column;padding:22px;color:var(--ink)}
+.scs-sv>small{font:600 13px/1 var(--font-text);letter-spacing:0;color:var(--blue-700)}
+.scs-sv>b{display:block;font:500 clamp(26px,2.6vw,34px)/1.05 var(--font-display);letter-spacing:-.02em}
+.scs-sv .scs-tp{justify-content:flex-start;margin-top:14px}
+.scs-sv .scs-tp svg{position:static;width:34px;height:34px;fill:#FFB627}
+.scs-sv .scs-tp svg.o{fill:rgba(255,255,255,.35)}
+.scs-sv .scs-pks{justify-content:flex-start}
+.scs-sv1{justify-content:flex-end;color:#fff;gap:6px}
+.scs-sv1>img,.scs-sv4>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scs-sv1::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,32,.1) 20%,rgba(8,12,32,.9) 100%)}
+.scs-sv1>*:not(img){position:relative;z-index:1}
+.scs-sv1>small{color:#fff}
+.scs-sv2{background:radial-gradient(120% 90% at 100% 0,#1c3a9c 0,transparent 55%),var(--navy);color:#fff;gap:8px}
+.scs-sv2>small{color:var(--blue-300)}
+.scs-sv2>img{position:absolute;right:-40px;bottom:-40px;width:200px;height:200px;border-radius:50%;object-fit:cover;border:6px solid #fff}
+.scs-sv2 .scs-wd{color:var(--blue-300);font-size:15px}
+.scs-sv3{background:#F4EFE6;gap:8px}
+.scs-sv3>img{position:absolute;left:0;right:0;bottom:0;width:100%;height:124px;object-fit:cover}
+.scs-sv3 .scs-pkss span{background:var(--navy);color:#fff;padding:9px 13px}
+.scs-sv3 .scs-pkss span.off{background:#fff;color:var(--slate)}
+.scs-sv4{padding:0;justify-content:flex-end}
+.scs-sv4>div{position:relative;margin:12px;padding:16px;border-radius:18px;background:#fff;text-align:center;box-shadow:var(--sh-2)}
+.scs-sv4 b{display:block;font:500 22px/1.15 var(--font-display)}
+.scs-sv4 .scs-stars{justify-content:center;display:flex;margin-bottom:8px}
+.scs-sv5{background:var(--blue-100);gap:8px}
+.scs-sv5 .scs-pfh{margin-bottom:2px}
+.scs-sv5 p{margin:6px 0 0;padding:12px;border-radius:14px;background:#fff;font-size:14px;line-height:1.4;flex:1}
+.scs-sv5 .scs-gb{background:var(--navy);flex:none}
+.scs-sv6{background:var(--blue-button);color:#fff;gap:8px}
+.scs-sv6>small{color:#dbe5ff}
+.scs-sv6 .scs-row{display:flex;align-items:center;gap:10px;margin-top:auto;padding:10px;border-radius:16px;background:#fff;color:var(--ink);font:600 14px/1.25 var(--font-text)}
+.scs-sv6 .scs-row img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.scs-sv6 .scs-row small{display:block;font-weight:500;font-size:13px;color:var(--slate)}
+.scs-sv6 .scs-note2{padding:12px 14px;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.16);font-size:14.5px;line-height:1.4}
+/* included grid mocks */
+.scs-cardh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.scs-cardh b{font:600 15px/1.2 var(--font-text);margin-right:auto}
+.scs-dr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.scs-dr img{grid-row:span 2;width:46px;height:46px;border-radius:12px;object-fit:cover}
+.scs-dr b{font:600 14px/1.2 var(--font-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scs-dr u{text-decoration:none;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:5px}
+.scs-dr u svg{width:14px;height:14px;fill:#FFB627}
+.scs-bar{grid-column:2/-1;display:block;height:8px;border-radius:99px;background:var(--canvas);overflow:hidden}
+.scs-bar i{display:block;height:100%;width:var(--v);border-radius:99px;background:linear-gradient(90deg,var(--blue-400),var(--blue-button));transform-origin:left;transition:transform 1.1s var(--ease);transition-delay:calc(var(--k,0)*90ms + .2s)}
+.js .rv:not(.in) .scs-bar i{transform:scaleX(0)}
+.scs-dr.scs-low .scs-bar i{background:var(--navy)}
+.scs-hint{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:11px 12px;border-radius:14px;background:var(--blue-50);font-size:13.5px;line-height:1.4}
+.scs-hint::before{content:"";flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px rgba(10,18,48,.12)}
+.scs-hint b{font-weight:600}
+.scs-v-dish{padding:8px 4px 8px 0}
+.scs-v-dish .agx-card{box-shadow:var(--sh-3);rotate:1deg;padding:16px}
+.scs-lock{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#C9D1E8;font-size:13.5px;font-weight:500}
+.scs-lock svg{width:16px;height:16px;flex:none}
+.scs-lock .scs-sample{margin-left:auto;background:rgba(255,255,255,.14)}
+.scs-alert{position:relative;background:#fff;color:var(--ink);border-radius:20px;padding:16px;font-size:14px;line-height:1.35}
+.scs-alert::after{content:"";position:absolute;inset:-6px;border-radius:26px;box-shadow:0 0 0 2px rgba(126,162,255,.8);opacity:0;animation:scs-ring 3.2s ease-out 1s infinite;pointer-events:none}
+@keyframes scs-ring{0%{opacity:.9;transform:scale(.985)}60%,100%{opacity:0;transform:scale(1.03)}}
+.scs-ah{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.scs-ah img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
+.scs-ah b{display:block;font-weight:600;font-size:15px;letter-spacing:-.02em}
+.scs-ah small{display:block;color:var(--slate);font-size:13px}
+.scs-need{display:inline-block;margin-left:8px;padding:4px 10px;border-radius:99px;background:var(--navy);color:#fff;font-weight:600;font-size:13px;white-space:nowrap;vertical-align:middle}
+.scs-alert blockquote{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--canvas);font-size:14px;line-height:1.45}
+.scs-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scs-acts span{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:99px;background:var(--blue-button);color:#fff;font-weight:600;font-size:13.5px}
+.scs-acts span+span{background:var(--canvas);color:var(--ink)}
+.scs-inv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--canvas);font-size:13.5px}
+.scs-inv+.scs-inv{margin-top:8px}
+.scs-inv b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scs-inv .scs-stars{grid-column:1}
+.scs-inv u{grid-column:2;grid-row:1/3;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:var(--blue-button);color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+.scs-inv u.p{background:var(--navy)}
+.scs-inv u svg{width:13px;height:13px}
+.scs-inv u i{font:700 13px/1 var(--font-text);font-style:normal}
+.scs-chart{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
+.scs-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.scs-chart text{font:500 24px var(--font-text);fill:var(--slate)}
+.scs-line{fill:none;stroke:var(--blue-button);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s var(--ease) .3s}
+.js .rv:not(.in) .scs-line{stroke-dashoffset:1}
+.scs-themes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scs-themes span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--blue-50);font-weight:600;font-size:13px}
+.scs-themes i{font-style:normal;font-weight:500;color:var(--slate)}
+.scs-flow{display:flex;flex-direction:column;gap:8px}
+.scs-flow .agx-bub{align-self:flex-start;max-width:92%}
+.scs-flow .agx-bub .scs-stars{display:flex;margin-top:6px}
+.scs-flow .agx-bub .scs-stars svg{width:20px;height:20px}
+.scs-arrow{align-self:center;display:flex;align-items:center;gap:8px;font:600 13px/1 var(--font-text);color:var(--slate)}
+.scs-arrow::before{content:"";width:2px;height:20px;background:repeating-linear-gradient(var(--blue-button) 0 4px,transparent 4px 8px)}
+.scs-calc b.big{color:#fff}
+@media (max-width:1180px){
+  .scs-stage{grid-template-columns:minmax(0,1fr);justify-items:center;padding:44px 20px 24px}
+  .scs-side{margin:16px 0 0;width:100%;max-width:420px}
+  .scs-msg,.scs-gr{margin-right:0}.scs-own{margin-left:0}
+}
+@media (max-width:980px){
+  .scs-prob,.scs-rel,.scs-fair{grid-template-columns:minmax(0,1fr)}
+  .scs-svg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){.scs-v-dish{padding:0}.scs-v-dish .agx-card{rotate:none}}
+@media (max-width:640px){.scs-svg{grid-template-columns:minmax(0,1fr)}.scs-sv{height:300px}}
+@media (max-width:560px){
+  .scs-stage,.scs-quiet{border-radius:28px}
+  .scs-phone{width:min(284px,100%)}
+}
+@media (min-width:981px) and (max-width:1180px){.scs-hero .hgrid{align-items:start}.scs-hero .hl{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){.scs-alert::after,.scs-tapb{animation:none!important}}
+</style>
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="line trim">
+
+<div class="nav wrap"><div class="bar">
+  <a class="brand" href="home.html"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a>
+  <nav aria-label="Main">
+    <div class="dd wide"><button type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu mega live"><div class="lgrid"><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Survey ratings and what guests keep bringing up, next to your sales.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></div><a class="lphoto" href="home.html#top"><img src="assets/live/menu-kitchen.jpg" alt="Restaurant kitchen team" loading="lazy"><span><b>Powered by Antler AI</b><small>Run my free AI audit →</small></span></a></div></div>
+    <a href="home.html#results">Results</a><a href="home.html#math">Pricing</a>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Partners <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></div></div>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></div></div>
+  </nav>
+  <div class="r"><a class="tel" href="tel:+16506293578">(650) 629-3578</a><a class="login" href="login.html">Log in</a><a class="btn dark" href="home.html#top">Free AI audit</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</div>
+<div class="mnav" hidden><details open><summary>Services</summary><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Survey ratings and what guests keep bringing up, next to your sales.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></details><a class="ml" href="home.html#results">Results</a><a class="ml" href="home.html#math">Pricing</a><details><summary>Partners</summary><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></details><details><summary>Resources</summary><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></details><a class="ml" href="login.html">Log in</a><a class="ml" href="tel:+16506293578">(650) 629-3578</a></div></div>
+
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="scs-s" viewBox="0 0 24 24"><path d="M12 2.6l2.75 5.9 6.45.8-4.75 4.45 1.25 6.4L12 17l-5.7 3.150 1.250-6.400L2.800 9.300l6.450-.8z"/></symbol></svg>
+<header class="hero wrap scs-hero" id="top">
+  <div class="hgrid">
+    <div class="hl">
+      <h1>Hear from every guest, <em>not only the ones who post.</em></h1>
+      <p class="sub">After a direct order, Antler sends your guest a short survey. Five-star guests are sent on to Google. Anything lower comes to you on a private form.</p>
+      <form class="ask" onsubmit="return false">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>
+        <label class="sr" for="name">Your restaurant’s name</label>
+        <input id="name" type="text" placeholder="Your restaurant’s name" autocomplete="organization">
+        <button class="btn" type="submit">Run my free AI audit</button>
+      </form>
+      <p class="fine"><b>Free AI audit</b> of your Google profile, reviews, website and competitors.</p>
+    </div>
+
+    <div class="scs-stage" id="scs-stage" aria-label="A guest rates their order on their phone, the feedback reaches the owner, and the guest leaves a Google review">
+      
+      <div class="scs-phone"><div class="scs-screen">
+        <span class="scs-island"></span>
+        <div class="scs-sbar"><span>7:48</span><span>5G</span></div>
+        <div class="scs-ph"><img src="assets/live/maira.png" alt=""><div><b data-name>Maira Mediterranean Grill</b><small>Your pickup order, tonight</small></div></div>
+        <img class="scs-dish" src="assets/food/kabob-plate.jpg" alt="Mixed grill kabob plate">
+        <p class="scs-q">How was your mixed grill kabob plate?</p>
+        <div class="scs-tap" role="img" aria-label="5 out of 5 stars tapped">
+          <svg data-lit="2"><use href="#scs-s"/></svg><svg data-lit="2"><use href="#scs-s"/></svg><svg data-lit="2"><use href="#scs-s"/></svg><svg data-lit="2"><use href="#scs-s"/></svg><svg data-lit="2"><use href="#scs-s"/></svg>
+        </div>
+        <span class="scs-word" data-at="3">Loved it</span>
+        <div class="scs-chips"><span class="scs-chip scs-pk" data-lit="3">Hot and fresh</span><span class="scs-chip">Portion</span><span class="scs-chip scs-pk" data-lit="3">Ready on time</span></div>
+        <p class="scs-note" data-at="4">Kabobs were juicy and the rice was still hot when I got home.</p>
+        <div class="scs-thanks" data-at="5"><b>Thank you. Want to share it on Google?</b><span><i>G</i>Leave a Google review</span></div>
+      </div></div>
+
+      <div class="scs-side">
+        <div class="scs-fc scs-msg" data-at="1"><span class="scs-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><div><b data-name>Maira Mediterranean Grill</b><p>Thanks for ordering with us. How was everything tonight?</p><small>Message, after the order</small></div></div>
+        <div class="scs-fc scs-own" data-at="6">
+          <div class="scs-oh"><i></i><b>New feedback</b><span class="scs-stars" role="img" aria-label="5 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg></span></div>
+          <div class="scs-od"><img src="assets/food/kabob-plate.jpg" alt=""><div><b>Mixed grill kabob plate</b><small>Pickup order, tonight</small></div></div>
+          <blockquote>“Kabobs were juicy and the rice was still hot when I got home.”</blockquote>
+          <div class="scs-tags"><span>Hot and fresh</span><span>Ready on time</span></div>
+        </div>
+        <div class="scs-fc scs-gr" data-at="7"><span class="scs-g">G</span><div><b>Guest left a Google review</b><span class="scs-stars" role="img" aria-label="5 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg></span></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="action" style="padding-top:0">
+  <div class="head"><h2>Watch one survey, both ways it can go</h2><p class="sub">The guest rates their order in a few taps. Five stars are sent on to Google. Anything lower opens a private form only you see. None of it is yours to do.</p></div>
+  <div class="agx scs-x">
+    <article class="agx-sc"><div class="agx-top"><span class="agx-pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg></span><span><b>Guest</b> · rating the order</span></div>
+      <div class="agx-st">
+        <div class="agx-bub agx-a" style="--d:.3"><b>Maira Mediterranean Grill</b>Thanks for ordering with us. How was everything tonight?</div>
+        <div class="agx-card scs-sq agx-a" style="--d:1"><img src="assets/food/kabob-plate.jpg" alt=""><b>How was your mixed grill kabob plate?</b><div class="scs-tp" role="img" aria-label="5 out of 5 stars tapped"><span><svg><use href="#scs-s"/></svg><svg class="agx-a agx-pop" style="--d:1.80"><use href="#scs-s"/></svg></span><span><svg><use href="#scs-s"/></svg><svg class="agx-a agx-pop" style="--d:1.98"><use href="#scs-s"/></svg></span><span><svg><use href="#scs-s"/></svg><svg class="agx-a agx-pop" style="--d:2.16"><use href="#scs-s"/></svg></span><span><svg><use href="#scs-s"/></svg><svg class="agx-a agx-pop" style="--d:2.34"><use href="#scs-s"/></svg></span><span><svg><use href="#scs-s"/></svg><svg class="agx-a agx-pop" style="--d:2.52"><use href="#scs-s"/></svg></span></div><span class="scs-wd agx-a" style="--d:2.8">Loved it</span><div class="scs-pks agx-a" style="--d:3.2"><span>Hot and fresh</span><span class="off">Portion</span><span>Ready on time</span></div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.8">Survey sent after the order</span><span class="chip-status chip-positive agx-a" style="--d:3">Answered in a few taps</span></div>
+      </div>
+      <div class="agx-cap"><h3>A short survey after the order</h3><p>A guest orders direct from your Antler website, then gets a message asking how it went. A few taps and they are done.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="scs-ai"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>5 stars</b> · sent on to Google</span></div>
+      <div class="agx-st">
+        <div class="agx-card agx-row agx-a" style="--d:.3"><img class="agx-ph" src="assets/food/kabob-plate.jpg" alt=""><div><span class="scs-stars" role="img" aria-label="5 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg></span><div class="agx-t">Mixed grill kabob plate</div><div class="agx-s">Pickup order, tonight</div></div></div>
+        <div class="agx-card scs-ty agx-a" style="--d:1"><b>Thank you. Want to share it on Google?</b><span class="scs-gb scs-tapb" style="--d:2"><i>G</i>Leave a Google review</span></div>
+        <div class="agx-card scs-grv agx-a" style="--d:2.8"><span class="scs-g">G</span><div><small>The guest’s Google review</small><span class="scs-stars" role="img" aria-label="5 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg></span><p>Kabobs were juicy and the rice was still hot when I got home.</p></div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:2.2">5 stars given</span><span class="chip-status chip-positive agx-a" style="--d:2.4">Sent on to Google</span><span class="chip-status chip-new agx-a" style="--d:3.4">Feedback reaches you too</span></div>
+      </div>
+      <div class="agx-cap"><h3>Five stars go on to Google</h3><p>A 5-star guest ends the survey with a link to your Google page, so your happiest guests get asked every time.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="scs-ai"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>4 stars or lower</b> · private form</span></div>
+      <div class="agx-st">
+        <div class="agx-card agx-row agx-a" style="--d:.3"><img class="agx-ph" src="assets/food/shawarma.jpg" alt=""><div><span class="scs-stars" role="img" aria-label="2 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg></span><div class="agx-t">Chicken shawarma plate</div><div class="agx-s">Delivery order, tonight</div></div></div>
+        <div class="agx-card scs-pf agx-a" style="--d:1"><span class="scs-pfh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>Private form. Only the owner sees this.</span><b>What went wrong?</b><p><span class="agx-a" style="--d:1.7">Food was good but it arrived late and the garlic sauce was missing.</span></p></div>
+        <div class="scs-al agx-a agx-pop" style="--d:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5z"/><path d="M10.500 20.500h3"/></svg><div><b>Low rating on a delivery order</b><small>Alert to you · needs follow-up</small></div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3">2 stars given</span><span class="chip-status chip-positive agx-a" style="--d:3.2">Private form, not Google</span><span class="chip-status chip-new agx-a" style="--d:3.6">Alert sent to you</span></div>
+      </div>
+      <div class="agx-cap"><h3>Anything lower comes privately to you</h3><p>The guest fills in a private form that only you see, and you get an alert with the order and what went wrong.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="what" style="padding-top:0">
+  <div class="head"><h2>What you get from every survey</h2><p class="sub">Feedback you can act on in the kitchen, and your happiest guests asked to share it.</p></div>
+  <div class="agb">
+    <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>Feedback per dish</small><h3>Know which plates guests love</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Surveys ask about what the guest actually ordered</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ratings tied to the items in the order</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Comments in the guest’s own words</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Spot a dish that is slipping before it costs you regulars</span></li></ul></div>
+      <div class="agb-vis scs-v-dish"><div class="agx-card">
+        <div class="scs-cardh"><b>Feedback by dish</b></div>
+        <div class="scs-dr"><img src="assets/food/kabob-plate.jpg" alt=""><b>Mixed grill kabob plate</b><u><svg><use href="#scs-s"/></svg>4.8</u><span class="scs-bar"><i style="--v:96%"></i></span></div>
+        <div class="scs-dr"><img src="assets/food/shawarma.jpg" alt=""><b>Chicken shawarma plate</b><u><svg><use href="#scs-s"/></svg>4.6</u><span class="scs-bar"><i style="--v:92%;--k:1"></i></span></div>
+        <div class="scs-dr scs-low"><img src="assets/food/falafel.jpg" alt=""><b>Falafel plate</b><u><svg><use href="#scs-s"/></svg>3.7</u><span class="scs-bar"><i style="--v:74%;--k:2"></i></span></div>
+        <div class="scs-hint"><span><b>Falafel plate:</b> several guests this week said it arrived soggy on delivery orders.</span></div>
+      </div></div></article>
+    <article class="agb-c agb-w5 agb-dk rv"><div class="agb-tx"><small>Private alerts on low ratings</small><h3>Hear about a bad night while you can still fix it</h3></div>
+      <div class="agb-vis"><div class="scs-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>Only you see this</div>
+        <div class="scs-alert">
+          <div class="scs-ah"><img src="assets/food/shawarma.jpg" alt=""><div><b>Low rating on a delivery order</b><small>Chicken shawarma plate, tonight</small></div></div>
+          <span class="scs-stars" role="img" aria-label="2 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg></span><span class="scs-need">Needs follow-up</span>
+          <blockquote>“Food was good but it arrived late and the garlic sauce was missing.”</blockquote>
+          <div class="scs-acts"><span>Follow up with guest</span><span>Mark as handled</span></div>
+        </div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The alert comes to you, not to the public</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>See the order and the comment together</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The guest can still leave a public review, same as everyone else</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>More guests invited to review</small><h3>Your happiest guests get asked, every time</h3></div>
+      <div class="agb-vis"><div>
+        <div class="scs-inv"><b>Pickup, kabob plate</b><span class="scs-stars" role="img" aria-label="5 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg></span><u><i>G</i>Sent to Google</u></div>
+        <div class="scs-inv"><b>Delivery, shawarma plate</b><span class="scs-stars" role="img" aria-label="2 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg></span><u class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>Private form</u></div>
+        <div class="scs-inv"><b>Pickup, falafel plate</b><span class="scs-stars" role="img" aria-label="4 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg></span><u class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg>Private form</u></div>
+        <div class="scs-inv"><b>Delivery, kabob plate</b><span class="scs-stars" role="img" aria-label="5 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg></span><u><i>G</i>Sent to Google</u></div>
+      </div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A 5-star survey ends with a link to your Google page</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Happy guests get asked without your staff having to bring it up</span></li></ul></article>
+    <article class="agb-c agb-w4 agb-bl rv"><div class="agb-tx"><small>Trends in Business Insights</small><h3>See whether things are getting better</h3></div>
+      <div class="agb-vis"><div class="scs-chart">
+        <div class="scs-cardh"><b>Average guest rating</b></div>
+        <svg viewBox="0 0 520 176" role="img" aria-label="Line chart: average guest rating rising over eight weeks">
+          <defs><linearGradient id="scs-ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D68F7" stop-opacity=".22"/><stop offset="1" stop-color="#2D68F7" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="rgba(13,19,38,.08)" stroke-width="1"><path d="M62 22H510M62 62H510M62 102H510"/></g>
+          <g text-anchor="end"><text x="52" y="30">5.0</text><text x="52" y="70">4.5</text><text x="52" y="110">4.0</text></g>
+          <path fill="url(#scs-ag)" d="M62 88C80 84 88 92 102 90S150 74 170 72 220 80 238 76 290 58 306 56 356 60 374 52 424 42 442 40 490 34 510 32V126H62z"/>
+          <path class="scs-line" pathLength="1" d="M62 88C80 84 88 92 102 90S150 74 170 72 220 80 238 76 290 58 306 56 356 60 374 52 424 42 442 40 490 34 510 32"/>
+          <circle cx="510" cy="32" r="6" fill="#fff" stroke="#2D68F7" stroke-width="3.5"/>
+          <g text-anchor="middle"><text x="78" y="164">W1</text><text x="290" y="164">W4</text><text x="490" y="164">W8</text></g>
+        </svg>
+        <div class="scs-themes"><span>Hot and fresh <i>mentioned more</i></span><span>Missing items <i>mentioned more</i></span><span>Portion size <i>steady</i></span></div>
+      </div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Survey results sit alongside your sales in Business Insights</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Watch guest ratings over time</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>See what guests keep bringing up</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>Sent for you</small><h3>Three steps, and none of them are yours</h3></div>
+      <div class="agb-vis"><div class="scs-flow">
+        <div class="agx-card agx-row"><img class="agx-ph" src="assets/food/kabob-plate.jpg" alt=""><div><div class="agx-t">Mixed grill kabob plate</div><div class="agx-s">Direct order placed</div></div></div>
+        <span class="scs-arrow">After the order</span>
+        <div class="agx-bub">How was your order?<span class="scs-stars" role="img" aria-label="4 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg></span></div>
+      </div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Goes to guests who order pickup or delivery from your Antler website</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sent after the order, with nothing for your staff to do</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A few taps and the guest is done</span></li></ul></article>
+  </div>
+</section>
+
+<section class="wrap" id="fair" style="padding-top:0">
+  <div class="scs-fair rv">
+    <div><h2>Two paths, one survey</h2><p class="sub">A 5-star rating sends the guest on to Google. Anything lower opens a private form, so you hear what went wrong and can put it right.</p></div>
+    <div class="scs-paths">
+      <div class="scs-path"><span class="scs-g">G</span><div><span class="scs-stars" role="img" aria-label="5 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg></span><b>5 stars</b><small>Feedback reaches you. Guest is sent on to your Google page.</small></div></div>
+      <div class="scs-path"><span class="scs-g" style="color:var(--navy)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><span class="scs-stars" role="img" aria-label="2 stars"><svg><use href="#scs-s"/></svg><svg><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg><svg class="scs-off"><use href="#scs-s"/></svg></span><b>4 stars or lower</b><small>Guest fills in a private form. <em>You get an alert so you can follow up.</em></small></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="wrap" id="faq" style="padding-top:0">
+  <div class="head c"><h2>Questions owners ask</h2></div>
+  <div class="faq">
+    <details open><summary>How are surveys sent?</summary><p>By message after the order. The guest opens it on their phone, rates the order with a few taps and can add a comment if they want to.</p></details>
+    <details><summary>Which guests get a survey?</summary><p>Guests who order directly from your restaurant through your Antler website.</p></details>
+    <details><summary>Who gets sent to Google?</summary><p>Guests who give 5 stars. Anything lower goes to a private form that only you see.</p></details>
+    
+    
+    
+  </div>
+</section>
+</main>
+
+<div class="wrap"><div class="cta">
+  <h2>See what your restaurant could keep</h2>
+  <p class="sub">A free AI audit and a working demo of your new site.</p>
+  <form class="ask" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.500"/></svg><label class="sr" for="name2">Your restaurant’s name</label><input id="name2" type="text" placeholder="Your restaurant’s name"><button class="btn" type="submit">Run my free AI audit</button></form>
+</div></div>
+
+<div class="wrap"><form class="news" onsubmit="return false"><div><h3>Stay connected with our newsletter</h3><p>The latest updates and insights, straight to your inbox.</p></div><div class="ask"><label class="sr" for="email">Email</label><input id="email" type="email" placeholder="Enter email" autocomplete="email"><button class="btn" type="submit">Submit</button></div></form></div>
+<footer class="wrap foot">
+  <div><a class="brand" href="home.html" style="color:var(--ink)"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a><p style="margin-top:14px;max-width:30ch">The AI that builds your website, runs your marketing and grows direct orders.</p></div>
+  <div><b>Services</b><a href="service-delivery-ordering.html">Delivery &amp; Ordering</a><a href="service-high-converting-website.html">High Converting Website</a><a href="service-customer-loyalty-engine.html">Customer Loyalty Engine</a><a href="service-business-insights.html">Business Insights</a><a href="service-instant-menu-control.html">Instant Menu Control</a><a href="service-social-media-automation.html">Social Media Automation</a><a href="service-smart-retargeting-campaigns.html">Smart Retargeting Campaigns</a></div>
+  <div><b>Company</b><a href="partners.html">Partner program</a><a href="white-label.html">White label</a><a href="login.html">Log in</a><a href="#">Pricing</a><a href="#">Blog</a><a href="#">Help and support</a><a href="#">Refund and cancellation policy</a></div>
+  <div><b>Contact</b><a href="tel:+16506293578">(650) 629-3578</a><a href="mailto:restaurants@tryantler.com">restaurants@tryantler.com</a></div>
+</footer>
+
+
+<script>
+// Customer Surveys: hero sample timeline (rating -> owner feedback -> Google review), loops
+(function(){
+  var st=document.getElementById('scs-stage');
+  if(!st||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=[].slice.call(st.querySelectorAll('[data-at],[data-lit]')),timers=[];
+  var when={1:500,2:1500,3:2700,4:3600,5:4700,6:5800,7:7100},star=0;
+  st.classList.add('scs-live');
+  function run(){
+    timers.forEach(clearTimeout);timers=[];star=0;
+    els.forEach(function(e){e.classList.remove('scs-on')});
+    els.forEach(function(e){
+      var s=+(e.dataset.at||e.dataset.lit),d=when[s];
+      if(s===2)d+=(star++)*150;
+      timers.push(setTimeout(function(){e.classList.add('scs-on')},d));
+    });
+    timers.push(setTimeout(run,12500));
+  }
+  run();
+})();
+
+(function(){
+  var sc=[].slice.call(document.querySelectorAll('.agx-sc'));if(!sc.length)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){sc.forEach(function(s){s.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var s=e.target;
+    if(e.isIntersecting){if(!s._t){s.classList.add('on');s._t=setInterval(function(){s.classList.remove('on');void s.offsetWidth;s.classList.add('on')},9000)}}
+    else{clearInterval(s._t);s._t=0;s.classList.remove('on')}
+  })},{threshold:.35});
+  sc.forEach(function(s){io.observe(s)});
+})();
+(function(){
+  var o=document.getElementById('scs-o'),a=document.getElementById('scs-a'),f=document.getElementById('scs-f');if(!o||!a||!f)return;
+  var n=function(x){return Math.round(x).toLocaleString('en-US')};
+  function up(){var ans=o.value*a.value/100,inv=Math.round(ans*f.value/100);
+    document.getElementById('scs-o-o').textContent=n(+o.value);document.getElementById('scs-a-o').textContent=a.value+'%';document.getElementById('scs-f-o').textContent=f.value+'%';
+    document.getElementById('scs-i').textContent=n(inv);document.getElementById('scs-p').textContent=n(Math.round(ans)-inv)}
+  [o,a,f].forEach(function(e){e.addEventListener('input',up)});up();
+})();
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/line.js"></script>
+</body>
+</html>

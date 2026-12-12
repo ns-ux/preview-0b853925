@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free AI audit for your restaurant — Antler</title>
+<meta name="description" content="Type your restaurant’s name. Antler AI checks your Google profile, reviews, website, competitors and delivery fees, shows what is costing you orders and builds a working demo of your new site. Free.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kit/tokens.css">
+<link rel="stylesheet" href="assets/line.css">
+<link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml">
+<style>
+/* Free AI audit page (prefix faa-) */
+.faa-hero{position:relative;text-align:center;padding-top:clamp(36px,5vw,68px)}
+.faa-hero::before{content:"";position:absolute;inset:-110px 0 auto;height:820px;z-index:-1;pointer-events:none;background:radial-gradient(36% 44% at 20% 36%,rgba(47,107,255,.17),transparent 70%),radial-gradient(30% 40% at 52% 16%,rgba(139,92,246,.13),transparent 70%),radial-gradient(32% 42% at 82% 40%,rgba(236,107,184,.15),transparent 70%)}
+.faa-hero>*{animation:rise .8s var(--ease) backwards}
+.faa-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-weight:600;font-size:14.5px;letter-spacing:-.01em;color:var(--ink)}
+.faa-eyebrow i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(120deg,#2F6BFF,#2456D6 60%,#FF5A36);color:#fff}
+.faa-eyebrow svg{width:16px;height:16px}
+.faa-hero h1{font-size:clamp(2.4rem,4.6vw,4rem);letter-spacing:-.042em;line-height:1.03;max-width:17ch;margin:20px auto 0;animation-delay:.06s}
+.faa-hero .sub{margin:20px auto 0;max-width:58ch;animation-delay:.12s}
+.faa-ask.ask{width:min(100%,640px);margin:30px auto 0;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#2F6BFF,#2456D6 60%,#FF5A36) border-box;box-shadow:var(--sh2),0 0 0 6px rgba(139,92,246,.07);animation-delay:.18s}
+.faa-ask.ask:focus-within{box-shadow:var(--sh2),0 0 0 6px rgba(47,107,255,.16)}
+.faa-ask .spark{margin-left:16px}
+.faa-ask input{height:56px;font-size:18px}
+.faa-ask .btn{height:56px}
+.faa-fine{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:18px;color:var(--ink2);font-size:14.5px;font-weight:500;animation-delay:.24s}
+.faa-fine span{display:inline-flex;align-items:center;gap:7px}
+.faa-fine span::before{content:"";width:18px;height:18px;border-radius:50%;background:#DDF4EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B8A4F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.5 3.5L17 9'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* report panel */
+.faa-stage{position:relative;margin-top:clamp(34px,4.6vw,56px);scroll-margin-top:96px;animation-delay:.3s}
+.faa-stage::before{content:"";position:absolute;inset:18% 6% -4%;z-index:-1;border-radius:50%;background:linear-gradient(100deg,rgba(47,107,255,.34),rgba(139,92,246,.3) 55%,rgba(236,107,184,.3));filter:blur(70px)}
+.faa-rep{max-width:1120px;margin-inline:auto;text-align:left;background:rgba(255,255,255,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:32px;box-shadow:var(--sh2),0 0 0 1px rgba(255,255,255,.8) inset;overflow:hidden;font-size:14px;line-height:1.35}
+.faa-rh{display:flex;align-items:center;gap:9px;padding:16px 20px;font-size:15px}
+.faa-rh b{font-weight:600;letter-spacing:-.02em;flex:none}
+.faa-rh .faa-who{color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.faa-rh em{font-style:normal;color:var(--ink);font-weight:500}
+.faa-sample{flex:none;padding:5px 11px;border-radius:99px;background:#FFF1C9;color:#C8381A;font-weight:600;font-size:12px;white-space:nowrap}
+.faa-rh .faa-sample{margin-left:auto}
+.faa-replay{flex:none;border:0;background:#F1F2F5;color:var(--ink2);border-radius:99px;padding:8px 13px;font:500 12.5px/1 "Geist",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.faa-replay:hover{background:var(--sky);color:var(--blue)}
+.faa-track{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 20px 16px;border-bottom:1px solid var(--line)}
+.faa-seg{display:grid;gap:7px;color:var(--ink);font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.faa-seg::before{content:"";height:5px;border-radius:9px;background:linear-gradient(100deg,#2F6BFF,#2456D6 60%,#FF5A36) no-repeat left/100% 100%,#E6E8EE;transition:background-size .5s var(--ease)}
+.faa-live .faa-seg{color:var(--ink3)}
+.faa-live .faa-seg::before{background-size:0 100%,auto}
+.faa-live .faa-seg.faa-on{color:var(--ink)}
+.faa-live .faa-seg.faa-on::before{background-size:55% 100%,auto;transition-duration:1.2s}
+.faa-live .faa-seg.faa-fin{color:var(--ink)}
+.faa-live .faa-seg.faa-fin::before{background-size:100% 100%,auto}
+.faa-echo{display:flex;gap:10px;align-items:center;padding:12px 20px;background:linear-gradient(100deg,#EEF3FF,#E9F0FF 60%,#FFE3D6);color:var(--ink2);font-size:14.5px;border-bottom:1px solid var(--line)}
+.faa-echo[hidden]{display:none}
+.faa-echo b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.faa-rb{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:16px;padding:18px}
+.faa-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.faa-chk{position:relative;background:#F6F7FA;border-radius:20px;padding:16px;display:grid;gap:14px;align-content:start;box-shadow:0 0 0 1px transparent;transition:opacity .4s,background .4s,box-shadow .4s}
+.faa-ch{display:flex;align-items:center;gap:11px;min-width:0}
+.faa-ch>div{min-width:0;flex:1}
+.faa-ch b{display:block;font-weight:600;font-size:15.5px;letter-spacing:-.02em}
+.faa-ch small{display:block;color:var(--ink3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faa-tile{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--sky);color:var(--blue)}
+.faa-tile svg{width:20px;height:20px}
+.faa-tile.faa-o{background:#FFF1C9;color:#C8381A}.faa-tile.faa-p{background:#E9F0FF;color:#2456D6}.faa-tile.faa-g{background:#DDF4EA;color:#157A52}
+.faa-status{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:#DDF4EA;color:#157A52;font-weight:600;font-size:12px;white-space:nowrap}
+.faa-status i{width:12px;height:12px;border-radius:50%;background:currentColor url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/9px no-repeat;box-sizing:border-box}
+.faa-finds{list-style:none;margin:0;padding:0;display:grid;gap:7px;position:relative}
+.faa-finds li{display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:9px 11px;font-size:13.5px;font-weight:500;letter-spacing:-.008em;box-shadow:0 1px 2px rgba(13,19,38,.05);transition:opacity .45s,transform .55s var(--ease)}
+.faa-finds li span{min-width:0}
+.faa-tag{flex:none;min-width:68px;text-align:center;padding:4px 8px;border-radius:8px;font-style:normal;font-weight:600;font-size:11.5px;background:#FFE3D6;color:#C8381A;white-space:nowrap}
+.faa-tag.faa-q{background:#FFF1C9;color:#C8381A}.faa-tag.faa-n{background:var(--sky);color:#1B4FE0}
+.faa-skel{position:absolute;inset:0;display:grid;gap:7px;opacity:0;pointer-events:none;transition:opacity .3s}
+.faa-skel i{border-radius:12px;background:linear-gradient(90deg,#ECEEF3 25%,#F8F9FB 45%,#ECEEF3 65%) 0 0/300% 100%;animation:faa-shim 1.2s linear infinite}
+@keyframes faa-shim{to{background-position:-150% 0}}
+.faa-live .faa-chk{opacity:.6}
+.faa-live .faa-chk .faa-finds li{opacity:0;transform:translateY(8px)}
+.faa-live .faa-chk .faa-status{background:#ECEEF3;color:var(--ink3)}
+.faa-live .faa-chk .faa-status i{background:none;border:2px solid currentColor}
+.faa-live .faa-chk.faa-go{opacity:1;background:#fff;box-shadow:0 0 0 2px var(--blue),0 14px 30px -16px rgba(47,107,255,.5)}
+.faa-live .faa-chk.faa-go .faa-skel{opacity:1}
+.faa-live .faa-chk.faa-go .faa-status{background:var(--sky);color:var(--blue)}
+.faa-live .faa-chk.faa-go .faa-status i{border-right-color:transparent;animation:spin .7s linear infinite}
+.faa-live .faa-chk.faa-ok{opacity:1}
+.faa-live .faa-chk.faa-ok .faa-finds li{opacity:1;transform:none}
+.faa-live .faa-chk.faa-ok .faa-finds li:nth-child(2){transition-delay:.12s}
+.faa-live .faa-chk.faa-ok .faa-finds li:nth-child(3){transition-delay:.24s}
+.faa-live .faa-chk.faa-ok .faa-status{background:#DDF4EA;color:#157A52}
+.faa-live .faa-chk.faa-ok .faa-status i{border:0;background:currentColor url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/9px no-repeat}
+/* demo preview */
+.faa-side{display:grid;gap:10px;align-content:start}
+.faa-demo{border-radius:20px;background:#fff;box-shadow:var(--sh1),0 0 0 1px var(--line);overflow:hidden;font-size:12px;line-height:1.35}
+.faa-dbar{display:flex;align-items:center;gap:5px;padding:9px 10px;background:#F3F4F7}
+.faa-dbar i{width:8px;height:8px;border-radius:50%;background:#D5D8E0}
+.faa-dbar span{margin-left:6px;flex:1;background:#fff;border-radius:99px;padding:4px 10px;color:var(--ink2);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faa-site{position:relative;padding-bottom:60px;overflow:hidden}
+.faa-shd{padding:12px 12px 10px}
+.faa-shd b{display:block;font-size:16px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faa-shd span{color:var(--green);font-weight:500}.faa-shd em{font-style:normal;color:var(--ink3)}
+.faa-site>img{height:104px;width:calc(100% - 20px);margin:0 10px;border-radius:14px;object-fit:cover}
+.faa-cats{display:flex;gap:5px;padding:10px 10px 2px;white-space:nowrap}
+.faa-cats span{padding:5px 9px;border-radius:99px;background:#F1F2F5;font-weight:500;font-size:11px}
+.faa-cats span:first-child{background:var(--ink);color:#fff}
+.faa-dish{display:flex;gap:9px;align-items:center;padding:7px 10px}
+.faa-dish img{width:42px;height:42px;border-radius:10px;object-fit:cover}
+.faa-dish div{flex:1;min-width:0}
+.faa-dish b{display:block;font-weight:600;font-size:12.5px;letter-spacing:-.015em}
+.faa-dish span{color:var(--ink3);font-size:11px}
+.faa-dish u{text-decoration:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sky);color:var(--blue);font-weight:600;font-size:15px}
+.faa-cart{position:absolute;left:10px;right:10px;bottom:10px;height:40px;border-radius:99px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:600;font-size:12.5px}
+.faa-pb{transition:opacity .6s,transform .7s var(--ease),filter .6s}
+.faa-live .faa-pb{opacity:0;transform:translateY(10px) scale(.98);filter:blur(6px)}
+.faa-live .faa-pb.faa-show{opacity:1;transform:none;filter:none}
+.faa-scan{position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(180deg,transparent,rgba(139,92,246,.16));border-bottom:2px solid rgba(139,92,246,.55);opacity:0;pointer-events:none}
+.faa-building .faa-scan{opacity:1;animation:faa-scan 1.6s ease-in-out infinite}
+@keyframes faa-scan{from{transform:translateY(-70px)}to{transform:translateY(380px)}}
+.faa-wait{position:absolute;inset:0 0 60px;display:grid;place-items:center;align-content:center;gap:10px;padding:24px;text-align:center;color:var(--ink3);font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .4s}
+.faa-wait svg{width:28px;height:28px;color:#B9A2F5}
+.faa-live .faa-wait{opacity:1}.faa-live .faa-building .faa-wait,.faa-done .faa-wait{opacity:0}
+.faa-sidefee{margin-top:4px;border-radius:16px;padding:13px}
+.faa-dcap{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:13px;font-weight:500;padding:0 4px}
+.faa-dcap svg{width:16px;height:16px;color:#2456D6;flex:none}
+.faa-rf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:0 20px 20px}
+.faa-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:#DDF4EA;color:#157A52;font-weight:600;font-size:13.5px;transition:opacity .4s,scale .5s var(--ease)}
+.faa-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.faa-live .faa-chip{opacity:0;scale:.86}.faa-live .faa-chip.faa-show{opacity:1;scale:1}
+.faa-rf p{margin-left:auto;color:var(--ink3);font-size:13.5px}
+/* real audit step */
+.faa-lead{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(20px,2.6vw,30px);margin:0 10px 10px;border-radius:24px;background:var(--navy);color:#fff;position:relative;overflow:hidden;animation:rise .7s var(--ease) backwards}
+.faa-lead[hidden],.faa-lead [hidden]{display:none}
+.faa-lead::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 90% at 0% 0%,rgba(47,107,255,.5),transparent 70%),radial-gradient(40% 80% at 100% 100%,rgba(236,107,184,.28),transparent 70%);pointer-events:none}
+.faa-lead>*{position:relative;min-width:0}
+.faa-lstep{display:inline-block;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);font-weight:600;font-size:12px;margin-bottom:12px}
+.faa-lead h2{font-size:clamp(1.4rem,2.2vw,1.85rem);letter-spacing:-.03em;line-height:1.12;overflow-wrap:anywhere}
+.faa-lead p{color:#C4CDE6;font-size:15px;margin-top:10px;line-height:1.5}
+.faa-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.faa-form label{display:grid;gap:6px;font-size:13px;font-weight:500;color:#C4CDE6}
+.faa-form label:nth-of-type(3){grid-column:1/-1}
+.faa-form input{height:50px;border-radius:14px;border:0;padding:0 14px;background:#fff;color:var(--ink);font:500 16px/1.2 "Geist",-apple-system,"Helvetica Neue",Arial,sans-serif;min-width:0;width:100%;outline:0;box-shadow:0 0 0 2px transparent;transition:box-shadow .2s}
+.faa-form input:focus-visible{box-shadow:0 0 0 3px #7FA4FF}
+.faa-form input::placeholder{color:var(--ink3)}
+.faa-form .btn{grid-column:1/-1;margin-top:4px}
+.faa-form small{grid-column:1/-1;color:#98A3C4;font-size:13px;text-align:center}
+.faa-thanks{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;border-radius:20px;padding:22px;animation:rise .6s var(--ease) backwards}
+.faa-thanks i{flex:none;width:40px;height:40px;border-radius:50%;background:#1F9D6B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center/22px no-repeat}
+.faa-thanks b{display:block;font-size:1.2rem;font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere}
+.faa-thanks p{margin-top:6px;overflow-wrap:anywhere}
+.faa-thanks small{display:block;margin-top:10px;color:#98A3C4;font-size:12.5px}
+
+/* what the audit checks */
+.faa-areas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.faa-area{background:#fff;border-radius:28px;padding:28px;box-shadow:var(--sh1);display:grid;gap:22px;position:relative;overflow:hidden;min-width:0}
+.faa-a7{grid-column:span 7;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.faa-a5{grid-column:span 5;align-content:space-between}
+.faa-area:nth-child(1){background:linear-gradient(160deg,#fff 45%,#EEF3FF)}
+.faa-area:nth-child(2){background:linear-gradient(200deg,#FFF8EA,#fff 55%)}
+.faa-area:nth-child(3){background:linear-gradient(200deg,#F6EEFF,#fff 55%)}
+.faa-area:nth-child(4){background:linear-gradient(160deg,#fff 45%,#DDF4EA)}
+.faa-atx{display:grid;gap:12px;align-content:start;min-width:0}
+.faa-atx .faa-tile{width:48px;height:48px;border-radius:15px;margin-bottom:4px}.faa-atx .faa-tile svg{width:24px;height:24px}
+.faa-atx p{color:var(--ink2);font-size:16px}
+.faa-spec{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px;font-size:15px;font-weight:500}
+.faa-spec li{display:flex;gap:9px;align-items:flex-start}
+.faa-spec li::before{content:"";flex:none;margin-top:8px;width:7px;height:7px;border-radius:50%;background:var(--dot,var(--blue))}
+.faa-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+.faa-link{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.faa-link svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.faa-link:hover{text-decoration:underline;text-underline-offset:3px}.faa-link:hover svg{transform:translateX(3px)}
+.faa-mock{position:relative;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--sh1),0 0 0 1px var(--line);font-size:13.5px;line-height:1.35;min-width:0;overflow:hidden}
+.faa-mh{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
+.faa-mh img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none}
+.faa-mh div{min-width:0;flex:1}
+.faa-mh b{display:block;font-weight:600;font-size:14.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faa-mh small{display:block;color:var(--ink3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faa-cover{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:5px;margin-bottom:12px}
+.faa-cover img{width:100%;height:92px;object-fit:cover;border-radius:10px}
+.faa-cover img:first-child{border-radius:12px 10px 10px 12px}
+.faa-rows{display:grid;gap:6px;position:relative}
+.faa-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:11px;background:#F6F7FA;font-weight:500}
+.faa-row span{min-width:0}
+.faa-pill{flex:none;padding:3px 9px;border-radius:99px;font-style:normal;font-weight:600;font-size:11.5px;background:#DDF4EA;color:#157A52;white-space:nowrap}
+.faa-pill.faa-w{background:#FFF1C9;color:#C8381A}
+.faa-sweep{position:absolute;left:-14px;right:-14px;top:0;height:38px;background:linear-gradient(180deg,transparent,rgba(47,107,255,.13));border-bottom:2px solid rgba(47,107,255,.5);pointer-events:none;animation:faa-sweep 4.5s ease-in-out infinite}
+@keyframes faa-sweep{0%{transform:translateY(-40px);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(calc(var(--h,220px)));opacity:0}}
+.faa-rvw{background:#F6F7FA;border-radius:14px;padding:11px 12px;display:grid;gap:5px}
+.faa-rvw+.faa-rvw{margin-top:8px}
+.faa-rvw header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.faa-stars{color:var(--amber);letter-spacing:1px;font-size:13px}
+.faa-rvw p{color:var(--ink);font-size:13.5px}
+.faa-sum{display:flex;align-items:center;gap:9px;margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF1C9;color:#7A4A00;font-weight:500;font-size:13px}
+.faa-sum svg{width:16px;height:16px;flex:none}
+.faa-url{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;background:#F3F4F7;color:var(--ink2);font-size:12.5px;margin-bottom:10px}
+.faa-url svg{width:13px;height:13px;flex:none}
+.faa-url span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faa-cmp{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13px}
+.faa-cmp th{font-weight:500;color:var(--ink3);font-size:12px;text-align:center;padding:0 4px 2px}
+.faa-cmp th:first-child,.faa-cmp td:first-child{text-align:left;font-weight:600;letter-spacing:-.01em}
+.faa-cmp td{background:#F6F7FA;padding:9px 8px;text-align:center}
+.faa-cmp td:first-child{border-radius:11px 0 0 11px;padding-left:11px;font-weight:500}
+.faa-cmp td:last-child{border-radius:0 11px 11px 0}
+.faa-cmp tr.faa-you td{background:var(--sky)}.faa-cmp tr.faa-you td:first-child{font-weight:600;color:#1B4FE0}
+.faa-dots{display:inline-flex;gap:3px;vertical-align:middle}
+.faa-dots i{width:8px;height:8px;border-radius:50%;background:#D5D8E0}
+.faa-dots i.faa-f{background:#157A52}.faa-you .faa-dots i.faa-f{background:var(--blue)}
+.faa-fee{display:grid;gap:7px;margin-top:8px;padding:11px;border-radius:12px;background:#F6F7FA;font-size:12.5px;font-weight:500}
+.faa-fee div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.faa-fee s{grid-column:1/-1;text-decoration:none;height:7px;border-radius:9px;background:#E3E6EC;overflow:hidden}
+.faa-fee s::before{content:"";display:block;height:100%;width:var(--w);border-radius:9px;background:#FF5A36}
+.faa-fee div:last-child s::before{background:#157A52;min-width:7px}
+.faa-fee b{font-weight:600}
+
+/* what you get back */
+.faa-back{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.faa-back .sub{margin-top:18px}
+.faa-gets{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.faa-gets li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;background:#fff;border-radius:22px;padding:20px;box-shadow:var(--sh1)}
+.faa-gets i{grid-row:span 2;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#fff;background:linear-gradient(140deg,#5B8DFF,#1B4FE0)}
+.faa-gets li:nth-child(2) i{background:linear-gradient(140deg,#7EA2FF,#2456D6)}
+.faa-gets i svg{width:22px;height:22px}
+.faa-gets b{font-weight:600;font-size:1.125rem;letter-spacing:-.022em;line-height:1.2;align-self:end}
+.faa-gets span{color:var(--ink2);font-size:15.5px}
+.faa-out{position:relative;border-radius:36px;padding:clamp(18px,3.4vw,44px) clamp(14px,3.4vw,44px) clamp(70px,8vw,96px);background:linear-gradient(140deg,#E4ECFF,#EEE4FF 58%,#FFE3D6)}
+.faa-doc{position:relative;background:#fff;border-radius:22px;box-shadow:var(--sh2);padding:20px;font-size:13.5px;line-height:1.35;rotate:-1.2deg;max-width:calc(100% - 196px);transition:rotate .8s var(--ease)}
+.faa-out:hover .faa-doc{rotate:0deg}
+.faa-doc header{display:flex;align-items:center;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.faa-doc header div{min-width:0;flex:1}
+.faa-doc header b{display:block;font-weight:600;font-size:15.5px;letter-spacing:-.02em}
+.faa-doc header small{display:block;color:var(--ink3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faa-fix{list-style:none;margin:0;padding:0;counter-reset:f}
+.faa-fix li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.faa-fix li:last-child{border:0;padding-bottom:2px}
+.faa-fix li::before{counter-increment:f;content:counter(f);grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;font-weight:600;font-size:13px}
+.faa-fix b{font-weight:600;font-size:14px;letter-spacing:-.015em}
+.faa-fix small{grid-column:2;color:var(--ink3);font-size:12.5px}
+.faa-fix .faa-tag{grid-row:1/span 2;grid-column:3}
+.faa-ph{position:absolute;right:clamp(8px,2.4vw,30px);bottom:-34px;width:204px;border-radius:32px;background:#0b0f1a;padding:7px;box-shadow:0 30px 60px -24px rgba(5,10,30,.6);animation:bob 7s ease-in-out infinite}
+.faa-ph .faa-site{border-radius:26px;background:#fff;font-size:12px;line-height:1.35}
+.faa-ph .faa-shd{padding-top:16px}
+.faa-ph .faa-site>img{height:84px}
+.faa-ph .faa-dish span{display:none}
+.faa-phtag{position:absolute;z-index:2;left:-26px;top:-20px;background:#fff;border-radius:14px;padding:9px 12px;box-shadow:var(--sh2);font-weight:600;font-size:12.5px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.faa-phtag::before{content:"";width:8px;height:8px;border-radius:50%;background:#2456D6;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.faa-out>.faa-sample{position:absolute;left:clamp(14px,3.4vw,44px);bottom:26px}
+
+/* cost */
+.faa-cost{background:var(--navy);color:#fff;border-radius:36px;padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center;position:relative;overflow:hidden}
+.faa-cost::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 70% at 100% 0%,rgba(47,107,255,.5),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(139,92,246,.3),transparent 70%)}
+.faa-cost>*{position:relative;min-width:0}
+.faa-cost .sub{color:#AEB8D6;margin-top:18px}
+.faa-vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;max-width:460px}
+.faa-vs div{border-radius:18px;padding:16px;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(255,255,255,.1) inset}
+.faa-vs b{display:block;font-size:clamp(1.7rem,2.6vw,2.2rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.faa-vs div:last-child b{color:#5EE0A0}
+.faa-vs small{display:block;margin-top:8px;color:#AEB8D6;font-size:13.5px;line-height:1.35}
+.faa-bill{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(20px,2.4vw,28px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);font-size:15px}
+.faa-bill h3{font-size:1.05rem;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.faa-bill dl{margin:14px 0 0;display:grid}
+.faa-bill dl div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:13px 0;border-top:1px dashed rgba(13,19,38,.16)}
+.faa-bill dt{color:var(--ink2);min-width:0}
+.faa-bill dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.faa-bill .faa-total{border-top:2px solid var(--ink);margin-top:4px}
+.faa-bill .faa-total dt{color:var(--ink);font-weight:600}
+.faa-bill .faa-total dd{font-size:1.7rem;letter-spacing:-.04em}
+.faa-bill p{margin-top:8px;padding:12px 14px;border-radius:14px;background:linear-gradient(100deg,#EEF3FF,#E9F0FF 60%,#FFE3D6);font-weight:500;font-size:14.5px}
+
+/* proof */
+.faa-proof{background:#fff;border-radius:28px;box-shadow:var(--sh1);display:grid;grid-template-columns:1.1fr repeat(4,minmax(0,1fr));overflow:hidden}
+.faa-proof>div{padding:clamp(20px,2.4vw,30px);border-left:1px solid var(--line);display:grid;gap:4px;align-content:start;min-width:0}
+.faa-proof>div:first-child{align-content:center}
+.faa-proof>div:first-child{border:0;background:linear-gradient(150deg,#EEF3FF,#E9F0FF 60%,#FFE3D6)}
+.faa-proof h2{font-size:clamp(1.3rem,1.9vw,1.6rem);letter-spacing:-.03em;line-height:1.12}
+.faa-proof b{font-size:clamp(1.7rem,2.6vw,2.25rem);font-weight:600;letter-spacing:-.045em;color:var(--blue);line-height:1}
+.faa-proof small{color:var(--ink3);font-size:13.5px}
+.faa-proof span{font-weight:600;letter-spacing:-.015em;margin-top:8px;line-height:1.25}
+
+@media (max-width:1060px){
+  .faa-rb{grid-template-columns:1fr}
+  .faa-side{grid-template-columns:minmax(0,300px);justify-content:center}
+  .faa-proof{grid-template-columns:1fr 1fr}
+  .faa-proof>div:first-child{grid-column:1/-1}
+  .faa-proof>div{border-left:0;border-top:1px solid var(--line)}
+  .faa-proof>div:nth-child(odd):not(:first-child){border-left:1px solid var(--line)}
+}
+@media (max-width:980px){
+  .faa-area{grid-column:1/-1}
+  .faa-back,.faa-cost{grid-template-columns:1fr}
+  .faa-lead{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .faa-a7{grid-template-columns:1fr}
+  .faa-checks{grid-template-columns:1fr}
+  .faa-rh .faa-who{display:none}
+  .faa-track{gap:4px;padding-inline:16px}.faa-seg{font-size:0;gap:0}
+  .faa-rb{padding:12px}.faa-rh{padding:14px 16px}.faa-rf{padding:0 16px 16px}.faa-rf p{margin-left:0}
+  .faa-area{padding:22px;border-radius:24px}
+  .faa-form{grid-template-columns:1fr}.faa-form label:nth-of-type(3){grid-column:auto}
+  .faa-phtag{left:-96px;top:150px}
+  .faa-doc{max-width:100%}
+  .faa-out{padding-bottom:236px}
+  .faa-ph{right:14px;bottom:-26px}
+  .faa-ph{width:170px}
+  .faa-doc{padding:16px}
+  .faa-fix .faa-tag{display:none}
+  .faa-finds li{align-items:flex-start}
+}
+</style>
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="line">
+
+<div class="nav wrap"><div class="bar">
+  <a class="brand" href="home.html"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a>
+  <nav aria-label="Main">
+    <div class="dd wide"><button type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu mega live"><div class="lgrid"><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></div><a class="lphoto" href="home.html#top"><img src="assets/live/menu-kitchen.jpg" alt="Restaurant kitchen team" loading="lazy"><span><b>Powered by Antler AI</b><small>Run my free AI audit →</small></span></a></div></div>
+    <a href="home.html#results">Results</a><a href="home.html#math">Pricing</a>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Partners <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></div></div>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></div></div>
+  </nav>
+  <div class="r"><a class="tel" href="tel:+16506293578">(650) 629-3578</a><a class="login" href="login.html">Log in</a><a class="btn dark" href="home.html#top">Free AI audit</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</div>
+<div class="mnav" hidden><details open><summary>Services</summary><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></details><a class="ml" href="home.html#results">Results</a><a class="ml" href="home.html#math">Pricing</a><details><summary>Partners</summary><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></details><details><summary>Resources</summary><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></details><a class="ml" href="login.html">Log in</a><a class="ml" href="tel:+16506293578">(650) 629-3578</a></div></div>
+
+<main>
+<header class="faa-hero wrap" id="top">
+  <div class="faa-eyebrow"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg></i>Free AI audit</div>
+  <h1>Find out what is <span class="grad">costing you orders</span></h1>
+  <p class="sub">Type your restaurant’s name. Antler AI reads your Google profile, compares nearby competitors, checks your website and delivery fees, then builds a working demo of your new site.</p>
+  <form class="ask faa-ask" id="faa-run" onsubmit="return false">
+    <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>
+    <label class="sr" for="name">Your restaurant’s name</label>
+    <input id="name" type="text" placeholder="Your restaurant’s name" autocomplete="organization">
+    <button class="btn" type="submit">Run my free AI audit</button>
+  </form>
+  <p class="faa-fine"><span>Free audit</span><span>Working demo of your new site</span><span>No card needed</span></p>
+
+  <div class="faa-stage" id="faa-stage">
+    <div class="faa-rep" id="faa-rep" aria-label="Audit by Antler AI">
+      <div class="faa-rh"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg><b>Antler AI</b><span class="faa-who">auditing <em>Maira Mediterranean Grill</em></span><button class="faa-replay" type="button" id="faa-replay">Replay</button></div>
+      <div class="faa-track" aria-hidden="true"><span class="faa-seg">Google profile</span><span class="faa-seg">Reviews</span><span class="faa-seg">Website</span><span class="faa-seg">Competitors</span><span class="faa-seg">Demo site</span></div>
+      <div class="faa-echo" id="faa-echo" hidden><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg><span>This run is an audit of Maira Mediterranean Grill. The audit for <b id="faa-echo-name">your restaurant</b> is the next step.</span></div>
+      <div class="faa-rb">
+        <div class="faa-checks">
+          <div class="faa-chk">
+            <div class="faa-ch"><span class="faa-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><div><b>Google profile</b><small>Hours, photos, menu, categories</small></div><span class="faa-status"><i></i><span>3 fixes</span></span></div>
+            <ul class="faa-finds">
+              <li><em class="faa-tag">Fix first</em><span>Point the menu link to your own ordering page</span></li>
+              <li><em class="faa-tag faa-q">Quick win</em><span>Add hours for public holidays</span></li>
+              <li><em class="faa-tag faa-n">Next</em><span>Add recent photos of your best dishes</span></li>
+              <div class="faa-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+            </ul>
+          </div>
+          <div class="faa-chk">
+            <div class="faa-ch"><span class="faa-tile faa-o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.500 2.600 5.300 5.900.9-4.250 4.100 1 5.800L12 16.900l-5.250 2.700 1-5.800L3.500 9.700l5.900-.9z"/></svg></span><div><b>Reviews</b><small>Replies, recent reviews, what guests say</small></div><span class="faa-status"><i></i><span>3 fixes</span></span></div>
+            <ul class="faa-finds">
+              <li><em class="faa-tag">Fix first</em><span>Reply to recent reviews that have no answer</span></li>
+              <li><em class="faa-tag faa-q">Quick win</em><span>Ask guests for a review after they order</span></li>
+              <li><em class="faa-tag faa-n">Next</em><span>Feature the dishes guests praise most</span></li>
+              <div class="faa-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+            </ul>
+          </div>
+          <div class="faa-chk">
+            <div class="faa-ch"><span class="faa-tile faa-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M3 9.500h18M7 7h.01M10 7h.01"/></svg></span><div><b>Website</b><small>Ordering, search pages, phone experience</small></div><span class="faa-status"><i></i><span>3 fixes</span></span></div>
+            <ul class="faa-finds">
+              <li><em class="faa-tag">Fix first</em><span>Take orders on your own site, not a delivery app link</span></li>
+              <li><em class="faa-tag faa-q">Quick win</em><span>Add a page for each dish people search for</span></li>
+              <li><em class="faa-tag faa-n">Next</em><span>Make the menu easier to use on a phone</span></li>
+              <div class="faa-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+            </ul>
+          </div>
+          <div class="faa-chk">
+            <div class="faa-ch"><span class="faa-tile faa-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><div><b>Competitors</b><small>Nearby Mediterranean spots, delivery fees</small></div><span class="faa-status"><i></i><span>3 fixes</span></span></div>
+            <ul class="faa-finds">
+              <li><em class="faa-tag">Fix first</em><span>Move delivery app orders to direct, 0% commission</span></li>
+              <li><em class="faa-tag faa-q">Quick win</em><span>Match the menu detail nearby listings show</span></li>
+              <li><em class="faa-tag faa-n">Next</em><span>Show up for the dishes nearby spots rank for</span></li>
+              <div class="faa-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+            </ul>
+          </div>
+        </div>
+        <div class="faa-side">
+          <div class="faa-demo" id="faa-demo">
+            <div class="faa-dbar"><i></i><i></i><i></i><span>mairamediterraneangrill.com</span></div>
+            <div class="faa-site">
+              <div class="faa-pb faa-shd" data-s="0"><b>Maira Mediterranean Grill</b><span>Open now</span> <em>· Pickup or delivery</em></div>
+              <img class="faa-pb" data-s="0" src="assets/food/kabob-plate.jpg" alt="">
+              <div class="faa-pb faa-cats" data-s="1"><span>Popular</span><span>Kabobs</span><span>Shawarma</span></div>
+              <div class="faa-pb faa-dish" data-s="1"><img src="assets/food/kabob-plate.jpg" alt=""><div><b>Mixed grill kabob plate</b><span>Pickup or delivery</span></div><u>+</u></div>
+              <div class="faa-pb faa-dish" data-s="2"><img src="assets/food/shawarma.jpg" alt=""><div><b>Chicken shawarma plate</b><span>Pickup or delivery</span></div><u>+</u></div>
+              <div class="faa-pb faa-cart" data-s="2"><span>Order direct</span><span>0% commission</span></div>
+              <div class="faa-wait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M3 9.500h18M7.500 14h5M7.500 16.500h3"/></svg><span>The demo site builds once the checks finish</span></div>
+              <div class="faa-scan" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="faa-dcap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>Working demo of the new website</p>
+          <div class="faa-fee faa-sidefee"><div><span>Delivery apps keep</span><b>up to 30%</b><s style="--w:100%"></s></div><div><span>Orders on your own site</span><b>0% commission</b><s style="--w:0%"></s></div></div>
+        </div>
+      </div>
+      <div class="faa-rf"><span class="faa-chip">Audit ready · 12 fixes in priority order</span><span class="faa-chip">Demo site built</span><p>The kind of findings an audit returns.</p></div>
+      <div class="faa-lead" id="faa-lead" hidden>
+        <div>
+          <span class="faa-lstep">Last step</span>
+          <h2 id="faa-lead-h">Get the real audit for your restaurant</h2>
+          <p>Tell us where to send it. Antler AI runs these checks on your restaurant and builds your demo site.</p>
+        </div>
+        <div>
+          <form class="faa-form" id="faa-form" onsubmit="return false" novalidate>
+            <label>Your name<input name="faa-n" type="text" placeholder="First and last name" autocomplete="name" required></label>
+            <label>Phone<input name="faa-p" type="tel" placeholder="(555) 000-0000" autocomplete="tel" required></label>
+            <label>Email<input name="faa-e" type="email" placeholder="you@yourrestaurant.com" autocomplete="email" required></label>
+            <button class="btn" type="submit">Get my real audit</button>
+            <small>Free. You only pay if you decide to go live.</small>
+          </form>
+          <div class="faa-thanks" id="faa-thanks" role="status" hidden><i></i><div><b id="faa-thanks-h">Thank you.</b><p id="faa-thanks-p"></p><small>Prototype: this form did not send anything.</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="checks">
+  <div class="head"><h2>What the audit checks</h2><p class="sub">Four places where independent restaurants lose orders without noticing. Antler AI goes through each one and tells you what it found.</p></div>
+  <div class="faa-areas">
+    <div class="faa-area faa-a7 rv">
+      <div class="faa-atx"><span class="faa-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><h3>Your Google profile</h3><p>Most guests meet your restaurant here first. Antler AI reads the profile the way a hungry guest does.</p>
+        <ul class="faa-spec"><li>Hours, including holidays</li><li>Photos of the food and the room</li><li>Menu and ordering links</li><li>Categories, address and phone</li></ul>
+        <div class="faa-links"><a class="faa-link" href="service-google-business-profile.html">Google Business Profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.400"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="faa-mock" aria-label="Google profile check">
+        <div class="faa-cover"><img src="assets/food/kabob-plate.jpg" alt="" loading="lazy"><img src="assets/food/shawarma.jpg" alt="" loading="lazy"><img src="assets/food/falafel.jpg" alt="" loading="lazy"></div>
+        <div class="faa-mh"><img src="assets/live/maira.png" alt=""><div><b>Maira Mediterranean Grill</b><small>Google profile</small></div></div>
+        <div class="faa-rows" style="--h:228px"><div class="faa-row"><span>Opening hours</span><em class="faa-pill">Checked</em></div><div class="faa-row"><span>Holiday hours</span><em class="faa-pill faa-w">To fix</em></div><div class="faa-row"><span>Photos</span><em class="faa-pill">Checked</em></div><div class="faa-row"><span>Menu link</span><em class="faa-pill faa-w">To fix</em></div><div class="faa-row"><span>Categories</span><em class="faa-pill">Checked</em></div><div class="faa-sweep" aria-hidden="true"></div></div>
+      </div>
+    </div>
+    <div class="faa-area faa-a5 rv" style="--i:1">
+      <div class="faa-atx"><span class="faa-tile faa-o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.500 2.600 5.300 5.900.9-4.250 4.100 1 5.800L12 16.900l-5.250 2.700 1-5.800L3.500 9.700l5.900-.9z"/></svg></span><h3>Your reviews</h3><p>What guests say, and whether anyone answers them.</p>
+        <ul class="faa-spec" style="--dot:#C8381A"><li>Reviews waiting for a reply</li><li>What guests praise and what they complain about</li></ul>
+        <div class="faa-links"><a class="faa-link" href="service-reviews-management.html">Reviews management <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.400"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="faa-mock" aria-label="Review check">
+        <div class="faa-rvw"><header><span class="faa-stars">★★★★★</span><em class="faa-pill">Replied</em></header><p>“Best shawarma in town, and ordering from their site was easy.”</p></div>
+        <div class="faa-rvw"><header><span class="faa-stars">★★★★☆</span><em class="faa-pill faa-w">No reply yet</em></header><p>“Loved the mixed grill kabob plate. Pickup took a while.”</p></div>
+        <div class="faa-sum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.500h11l-2 4 2 4H5"/></svg><span>Reviews without a reply are flagged first</span></div>
+      </div>
+    </div>
+    <div class="faa-area faa-a5 rv">
+      <div class="faa-atx"><span class="faa-tile faa-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M3 9.500h18M7 7h.01M10 7h.01"/></svg></span><h3>Your website and search</h3><p>Whether guests can find you, and order once they do.</p>
+        <ul class="faa-spec" style="--dot:#2456D6"><li>Ordering on your own site, or a link out to an app</li><li>Pages for the dishes people search for</li><li>How the menu works on a phone</li></ul>
+        <div class="faa-links"><a class="faa-link" href="service-restaurant-seo.html">Restaurant SEO <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.400"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="faa-link" href="service-ai-search-visibility.html">AI search visibility <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.400"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="faa-mock" aria-label="Website check">
+        <div class="faa-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg><span>Current website</span></div>
+        <div class="faa-rows" style="--h:136px"><div class="faa-row"><span>Online ordering on the site</span><em class="faa-pill faa-w">To fix</em></div><div class="faa-row"><span>Dish pages for search</span><em class="faa-pill faa-w">To fix</em></div><div class="faa-row"><span>Menu on a phone</span><em class="faa-pill">Checked</em></div><div class="faa-sweep" style="animation-delay:-2s;background:linear-gradient(180deg,transparent,rgba(139,92,246,.13));border-color:rgba(139,92,246,.5)" aria-hidden="true"></div></div>
+      </div>
+    </div>
+    <div class="faa-area faa-a7 rv" style="--i:1">
+      <div class="faa-atx"><span class="faa-tile faa-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><h3>Your competitors and delivery fees</h3><p>How you look next to the restaurants a guest sees beside you, and what the delivery apps take from each order.</p>
+        <ul class="faa-spec" style="--dot:#157A52"><li>Nearby restaurants serving the same food</li><li>Where their listings show more than yours</li><li>What delivery app commission costs you</li></ul>
+        <div class="faa-links"><a class="faa-link" href="service-business-insights.html">Business Insights <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.400"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="faa-mock" aria-label="Competitor comparison">
+        <div class="faa-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.300-4.300"/></svg><span>mediterranean near me</span></div>
+        <table class="faa-cmp"><thead><tr><th></th><th>Photos</th><th>Replies</th><th>Menu</th></tr></thead><tbody>
+          <tr class="faa-you"><td>Your restaurant</td><td><span class="faa-dots"><i class="faa-f"></i><i class="faa-f"></i><i></i></span></td><td><span class="faa-dots"><i class="faa-f"></i><i></i><i></i></span></td><td><span class="faa-dots"><i class="faa-f"></i><i class="faa-f"></i><i></i></span></td></tr>
+          <tr><td>A grill nearby</td><td><span class="faa-dots"><i class="faa-f"></i><i class="faa-f"></i><i class="faa-f"></i></span></td><td><span class="faa-dots"><i class="faa-f"></i><i class="faa-f"></i><i></i></span></td><td><span class="faa-dots"><i class="faa-f"></i><i class="faa-f"></i><i class="faa-f"></i></span></td></tr>
+          <tr><td>A kabob house nearby</td><td><span class="faa-dots"><i class="faa-f"></i><i class="faa-f"></i><i></i></span></td><td><span class="faa-dots"><i class="faa-f"></i><i class="faa-f"></i><i class="faa-f"></i></span></td><td><span class="faa-dots"><i class="faa-f"></i><i></i><i></i></span></td></tr></tbody></table>
+        <div class="faa-fee"><div><span>Delivery apps keep</span><b>up to 30%</b><s style="--w:100%"></s></div><div><span>Orders on your own site</span><b>0% commission</b><s style="--w:0%"></s></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="back" style="padding-top:0">
+  <div class="faa-back">
+    <div class="rv">
+      <h2>What you get back</h2>
+      <p class="sub">Two things you can use right away, whether or not you ever go live with Antler.</p>
+      <ul class="faa-gets">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.500h10M10 12h10M10 17.500h10M4 6.500l1.200 1.200L7.300 5.500M4 12l1.200 1.200L7.300 11M4 17.500l1.200 1.200 2.100-2.200"/></svg></i><b>A list of fixes, in priority order</b><span>What is costing you orders across Google, reviews, your website and delivery apps, sorted so you know what to fix first.</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M3 9.500h18M7.500 14h5M7.500 16.500h3"/></svg></i><b>A working demo of your new website</b><span>Built by Antler AI from your Google listing, so you can click through it before you decide anything.</span></li>
+      </ul>
+    </div>
+    <div class="faa-out rv" aria-label="Audit report and demo site">
+      <div class="faa-doc">
+        <header><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg><div><b>AI audit report</b><small>Maira Mediterranean Grill</small></div></header>
+        <ol class="faa-fix">
+          <li><b>Take orders on your own site</b><small>Website · Delivery fees</small><em class="faa-tag">Fix first</em></li>
+          <li><b>Reply to unanswered reviews</b><small>Reviews</small><em class="faa-tag">Fix first</em></li>
+          <li><b>Fix the menu link on Google</b><small>Google profile</small><em class="faa-tag faa-q">Quick win</em></li>
+          <li><b>Add pages for searched dishes</b><small>Website · Search</small><em class="faa-tag faa-q">Quick win</em></li>
+          <li><b>Add recent dish photos</b><small>Google profile · Competitors</small><em class="faa-tag faa-n">Next</em></li>
+        </ol>
+      </div>
+      <div class="faa-ph" aria-hidden="true">
+        <span class="faa-phtag">Your demo site</span>
+        <div class="faa-site">
+          <div class="faa-shd"><b>Maira Mediterranean Grill</b><span>Open now</span></div>
+          <img src="assets/food/kabob-plate.jpg" alt="" loading="lazy">
+          <div class="faa-cats"><span>Popular</span><span>Kabobs</span><span>Shawarma</span></div>
+          <div class="faa-dish"><img src="assets/food/shawarma.jpg" alt="" loading="lazy"><div><b>Chicken shawarma plate</b><span>Pickup or delivery</span></div><u>+</u></div>
+          <div class="faa-cart"><span>Order direct</span><span>0%</span></div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="how" style="padding-top:0">
+  <div class="head"><h2>See it before you decide</h2></div>
+  <div class="steps">
+    <div class="st"><h3>Type your restaurant’s name</h3><p>That is all Antler AI needs to find your Google profile, website and menu.</p></div>
+    <div class="st"><h3>Get your AI audit and demo site</h3><p>Antler AI shows what is costing you orders and builds a working demo of your new website.</p></div>
+    <div class="st"><h3>Go live</h3><p>If you like it, your site and ordering launch, and the three agents keep working from there.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="cost" style="padding-top:0">
+  <div class="faa-cost rv">
+    <div>
+      <h2>What it costs: nothing</h2>
+      <p class="sub">The audit is free and so is the demo site. No card needed. You only pay if you decide to go live.</p>
+      <div class="faa-vs"><div><b>up to 30%</b><small>kept by delivery apps on every order</small></div><div><b>0%</b><small>commission on direct orders from your own site</small></div></div>
+    </div>
+    <div class="faa-bill">
+      <h3>Your free AI audit</h3>
+      <dl>
+        <div><dt>Audit of your Google profile, reviews, website and competitors</dt><dd>$0</dd></div>
+        <div><dt>List of fixes in priority order</dt><dd>$0</dd></div>
+        <div><dt>Working demo of your new website</dt><dd>$0</dd></div>
+        <div><dt>Card needed</dt><dd>No</dd></div>
+        <div class="faa-total"><dt>Due today</dt><dd>$0.00</dd></div>
+      </dl>
+      <p>You only pay if you decide to go live.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="proof" style="padding-top:0">
+  <div class="faa-proof rv">
+    <div><h2>Trusted by 1,000+ restaurants</h2><small>Online sales at restaurants on Antler</small></div>
+    <div><b>+$4.5M</b><small>online sales</small><span>Wicked Sushi</span><small>4 locations</small></div>
+    <div><b>+$2.8M</b><small>online sales</small><span>Tulsi Indian Cuisine</span><small>3 locations</small></div>
+    <div><b>+$2.5M</b><small>online sales</small><span>Aunthentikka Indian Cuisine</span><small>4 locations</small></div>
+    <div><b>+$2.3M</b><small>online sales</small><span>Maira Mediterranean Grill</span><small>3 locations</small></div>
+  </div>
+</section>
+
+<section class="wrap" id="faq" style="padding-top:0">
+  <div class="head c"><h2>Questions about the audit</h2></div>
+  <div class="faq">
+    <details open><summary>Is the audit and demo site really free?</summary><p>Yes. Antler AI audits your Google profile, reviews, website and delivery fees, and builds a demo of your new site. You only pay if you decide to go live.</p></details>
+    <details><summary>What do I need to give you?</summary><p>Your restaurant’s name. That is all Antler AI needs to find your Google profile, website and menu. We then ask for your name, phone and email so we know where to send the audit.</p></details>
+    <details><summary>What does the audit look at?</summary><p>Your Google profile (reviews, hours, photos and menu), the competitors near you, your website and what delivery apps are costing you.</p></details>
+    <details><summary>What do I get at the end?</summary><p>A list of what is costing you orders, in the order to fix it, and a working demo of your new website built by Antler AI.</p></details>
+    <details><summary>What happens if I like the demo?</summary><p>Your site and ordering launch, and Antler’s three AI agents keep working from there. Orders placed on your own site carry 0% commission.</p></details>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><div class="cta">
+  <h2>See what your restaurant could keep</h2>
+  <p class="sub">A free AI audit and a working demo of your new site.</p>
+  <form class="ask" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.500"/></svg><label class="sr" for="name2">Your restaurant’s name</label><input id="name2" type="text" placeholder="Your restaurant’s name"><button class="btn" type="submit">Run my free AI audit</button></form>
+</div></div>
+
+<div class="wrap"><form class="news" onsubmit="return false"><div><h3>Stay connected with our newsletter</h3><p>The latest updates and insights, straight to your inbox.</p></div><div class="ask"><label class="sr" for="email">Email</label><input id="email" type="email" placeholder="Enter email" autocomplete="email"><button class="btn" type="submit">Submit</button></div></form></div>
+<footer class="wrap foot">
+  <div><a class="brand" href="home.html" style="color:var(--ink)"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a><p style="margin-top:14px;max-width:30ch">The AI that builds your website, runs your marketing and grows direct orders.</p></div>
+  <div><b>Services</b><a href="service-delivery-ordering.html">Delivery &amp; Ordering</a><a href="service-high-converting-website.html">High Converting Website</a><a href="service-customer-loyalty-engine.html">Customer Loyalty Engine</a><a href="service-business-insights.html">Business Insights</a><a href="service-instant-menu-control.html">Instant Menu Control</a><a href="service-social-media-automation.html">Social Media Automation</a><a href="service-smart-retargeting-campaigns.html">Smart Retargeting Campaigns</a></div>
+  <div><b>Company</b><a href="partners.html">Partner program</a><a href="white-label.html">White label</a><a href="login.html">Log in</a><a href="#">Pricing</a><a href="#">Blog</a><a href="#">Help and support</a><a href="#">Refund and cancellation policy</a></div>
+  <div><b>Contact</b><a href="tel:+16506293578">(650) 629-3578</a><a href="mailto:restaurants@tryantler.com">restaurants@tryantler.com</a></div>
+</footer>
+
+
+<script>
+/* Free AI audit: scripted sample run. Prototype only: nothing here calls the network. */
+(function(){
+const rep=document.getElementById('faa-rep');if(!rep)return;
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const checks=[...rep.querySelectorAll('.faa-chk')],segs=[...rep.querySelectorAll('.faa-seg')],pbs=[...rep.querySelectorAll('.faa-pb')],chips=[...rep.querySelectorAll('.faa-chip')];
+const demo=$('faa-demo'),lead=$('faa-lead'),form=$('faa-form'),thanks=$('faa-thanks'),stage=$('faa-stage');
+let timers=[],real=false,typed='';
+const at=(fn,ms)=>timers.push(setTimeout(fn,reduce?0:ms));
+const status=(c,t)=>{c.querySelector('.faa-status span').textContent=t};
+function reset(){
+  timers.forEach(clearTimeout);timers=[];
+  checks.forEach(c=>{c.classList.remove('faa-go','faa-ok');status(c,'Waiting')});
+  segs.forEach(s=>s.classList.remove('faa-on','faa-fin'));
+  pbs.concat(chips).forEach(e=>e.classList.remove('faa-show'));
+  demo.classList.remove('faa-building');rep.classList.remove('faa-done');
+  lead.hidden=true;
+}
+function run(){
+  reset();rep.classList.add('faa-live');
+  let t=500;
+  checks.forEach((c,i)=>{
+    at(()=>{c.classList.add('faa-go');segs[i].classList.add('faa-on');status(c,'Checking')},t);t+=1250;
+    at(()=>{c.classList.remove('faa-go');c.classList.add('faa-ok');segs[i].classList.add('faa-fin');status(c,'3 fixes')},t);t+=300;
+  });
+  at(()=>{demo.classList.add('faa-building');segs[4].classList.add('faa-on')},t);
+  [0,1,2].forEach(s=>{t+=650;at(()=>pbs.forEach(p=>{if(+p.dataset.s===s)p.classList.add('faa-show')}),t)});
+  t+=700;
+  at(()=>{demo.classList.remove('faa-building');segs[4].classList.add('faa-fin');rep.classList.add('faa-done');chips[0].classList.add('faa-show')},t);
+  at(()=>chips[1].classList.add('faa-show'),t+250);
+  at(()=>{if(!real)return;lead.hidden=false;lead.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})},t+900);
+}
+function start(v){
+  typed=(v||'').trim();real=true;
+  $('faa-echo-name').textContent=typed?'“'+typed+'”':'your restaurant';
+  $('faa-echo').hidden=false;
+  $('faa-lead-h').textContent='Get the real audit for '+(typed||'your restaurant');
+  form.hidden=false;thanks.hidden=true;
+  stage.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+  run();
+}
+$('faa-run').addEventListener('submit',e=>{e.preventDefault();start($('name').value)});
+const cta=document.querySelector('.cta form');
+if(cta)cta.addEventListener('submit',e=>{e.preventDefault();start(cta.querySelector('input').value)});
+$('faa-replay').addEventListener('click',run);
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  const f=n=>form.elements[n].value.trim();
+  $('faa-thanks-h').textContent='Thank you, '+f('faa-n').split(/\s+/)[0]+'.';
+  $('faa-thanks-p').textContent='We have your details. Your audit and demo site for '+(typed||'your restaurant')+' will be sent to '+f('faa-e')+'.';
+  form.hidden=true;thanks.hidden=false;
+});
+run();
+})();
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/line.js"></script>
+</body>
+</html>

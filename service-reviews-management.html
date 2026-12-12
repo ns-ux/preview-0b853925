@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reviews Management | Antler AI for restaurants</title>
+<meta name="description" content="Antler AI drafts a reply to every review on your restaurant's Google profile, flags the urgent ones and shows what guests keep mentioning. You approve every word. Run a free AI audit.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kit/tokens.css">
+<link rel="stylesheet" href="assets/line.css">
+<link rel="stylesheet" href="assets/agents.css">
+<link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml">
+<style>
+/* Reviews Management page (prefix srv-) */
+.agp-smp,.agb-tx small,.agn-out small,.agx-url,.agb-fl,.agb-sync .chip-status,.agx-list .chip-status{font-size:13px}
+.srv-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-weight:600;font-size:14.5px;color:var(--blue-700);letter-spacing:-.01em}
+.srv-tile{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--blue-50);color:var(--blue-700)}
+.srv-tile svg{width:17px;height:17px}
+.srv-hero::before{background:radial-gradient(36% 44% at 80% 28%,rgba(47,107,255,.20),transparent 70%),radial-gradient(30% 40% at 97% 64%,rgba(47,107,255,.12),transparent 70%)}
+.srv-sample{flex:none;margin-left:auto;padding:5px 10px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:13px;letter-spacing:0;white-space:nowrap}
+.srv-stars{color:#FFB627;letter-spacing:1px;font-size:14px;line-height:1;white-space:nowrap}
+.srv-stars i{font-style:normal;color:#D9DCE3}
+.srv-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:99px;background:var(--blue-100);color:var(--blue-800);font-weight:600;font-size:13px;white-space:nowrap}
+.srv-tag svg{width:13px;height:13px;color:var(--blue-button)}
+.srv-a{color:var(--blue-700);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(47,107,255,.35)}
+.srv-ai{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff}
+.srv-ai svg{width:13px;height:13px}
+/* hero: review inbox */
+.srv-stage{position:relative;padding-bottom:30px}
+.srv-inbox{background:rgba(255,255,255,.92);border-radius:30px;box-shadow:var(--sh2),0 0 0 1px rgba(255,255,255,.8) inset;overflow:hidden;animation:rise .9s var(--ease) .2s backwards;font-size:14px;line-height:1.4}
+.srv-ih{display:flex;align-items:center;gap:9px;padding:15px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.srv-ih b{font-weight:600;letter-spacing:-.02em;flex:none}
+.srv-ih>span:not(.srv-sample){color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.srv-ih em{font-style:normal;color:var(--ink);font-weight:500}
+.srv-tabs{display:flex;gap:6px;padding:14px 18px 0}
+.srv-tabs span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:#F3F4F7;color:var(--ink2);font-weight:500;font-size:13px;white-space:nowrap}
+.srv-tabs span.srv-on{background:var(--ink);color:#fff}
+.srv-tabs u{text-decoration:none;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--blue-button);color:#fff;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.srv-list{padding:14px 18px 20px;display:grid;gap:12px}
+.srv-rvw{display:grid;gap:10px;padding:14px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 18px -12px rgba(13,19,38,.25);transition:opacity .6s var(--ease),transform .6s var(--ease),box-shadow .4s}
+.srv-who{display:flex;align-items:center;gap:10px;min-width:0}
+.srv-av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue-100);color:var(--blue-800);font-weight:600;font-size:13px}
+.srv-av.srv-bl{background:var(--navy);color:#fff}.srv-av.srv-g{background:var(--canvas-2);color:var(--ink)}
+.srv-who>div{flex:1;min-width:0}
+.srv-who b{display:block;font-weight:600;font-size:14px;letter-spacing:-.012em}
+.srv-who small{display:flex;align-items:center;gap:8px;margin-top:3px;color:var(--slate);font-size:13px;white-space:nowrap;overflow:hidden}
+.srv-badge{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--blue-50);color:var(--blue-700);font-weight:600;font-size:13px;white-space:nowrap}
+.srv-badge.srv-warn{background:var(--navy);color:#fff}
+.srv-badge.srv-ok{background:var(--blue-button);color:#fff}
+.srv-badge svg{width:12px;height:12px}
+.srv-txt{font-size:14px;color:var(--ink)}
+.srv-draft{display:grid;gap:8px;padding:12px 13px;border-radius:16px;background:linear-gradient(180deg,#F4F7FF,var(--blue-50));box-shadow:0 0 0 1px rgba(45,104,247,.16) inset;transition:opacity .5s var(--ease),background .4s}
+.srv-draft>p{font-size:13.5px;color:var(--ink)}
+.srv-dh{display:flex;align-items:center;gap:8px;min-height:24px}
+.srv-dots{display:none;gap:4px;align-items:center}
+.srv-dots i{width:5px;height:5px;border-radius:50%;background:var(--blue-button);animation:srv-dot 1s ease-in-out infinite}
+.srv-dots i:nth-child(2){animation-delay:.15s}.srv-dots i:nth-child(3){animation-delay:.3s}
+@keyframes srv-dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.srv-acts{display:grid;align-items:center}
+.srv-acts>*{grid-area:1/1;transition:opacity .35s}
+.srv-btns{display:flex;justify-content:flex-end;gap:8px}
+.srv-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 15px;border:0;border-radius:99px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(13,19,38,.12);font:600 13px/1 var(--font-text);cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.srv-b.srv-pri{background:var(--blue-button);color:#fff;box-shadow:0 6px 14px -6px rgba(47,107,255,.6)}
+.srv-done{display:flex;justify-content:flex-end;align-items:center;gap:7px;min-height:34px;color:var(--blue-700);font-weight:600;font-size:13px;opacity:0;visibility:hidden}
+.srv-done svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--blue-button);color:#fff}
+.srv-lbl-wait{display:none}
+.srv-rvw[data-s="0"]{opacity:0;transform:translateY(-14px) scale(.98)}
+.srv-rvw[data-s="0"] .srv-draft,.srv-rvw[data-s="1"] .srv-draft{opacity:0}
+.srv-rvw[data-s="2"] .srv-dots{display:inline-flex}
+.srv-rvw[data-s="2"] .srv-lbl-wait,.srv-rvw[data-s="3"] .srv-lbl-wait{display:inline}
+.srv-rvw[data-s="2"] .srv-lbl-done,.srv-rvw[data-s="3"] .srv-lbl-done{display:none}
+.srv-rvw[data-s="0"] .srv-btns,.srv-rvw[data-s="1"] .srv-btns,.srv-rvw[data-s="2"] .srv-btns,.srv-rvw[data-s="3"] .srv-btns,.srv-rvw[data-s="5"] .srv-btns{opacity:0}
+.srv-rvw[data-s="3"] .srv-typed::after{content:"";display:inline-block;width:2px;height:1em;margin-left:1px;vertical-align:-2px;background:var(--blue)}
+.srv-rvw.srv-press .srv-pri{transform:scale(.92);box-shadow:0 0 0 6px rgba(47,107,255,.22)}
+.srv-rvw[data-s="5"]{box-shadow:0 0 0 1.5px rgba(45,104,247,.5),0 6px 18px -12px rgba(13,19,38,.25)}
+.srv-rvw[data-s="5"] .srv-done{opacity:1;visibility:visible}
+.srv-chip{position:absolute;left:-26px;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;border-radius:99px;background:#fff;box-shadow:var(--sh2);font-weight:600;font-size:14px;letter-spacing:-.01em;animation:pop .6s var(--ease) 1.2s backwards,bob 7s ease-in-out -2s infinite}
+.srv-chip i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--blue-button);box-shadow:0 0 0 5px rgba(45,104,247,.18)}
+.srv-chip b{font-weight:600;font-variant-numeric:tabular-nums}
+/* problem */
+.srv-prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.srv-prob h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+.srv-prob .sub{margin-top:18px;max-width:46ch}
+.srv-pub{position:relative;border-radius:36px;padding:clamp(16px,3vw,36px);background:linear-gradient(150deg,var(--canvas-2),var(--blue-50))}
+.srv-pubc{background:#fff;border-radius:24px;box-shadow:var(--sh2);overflow:hidden;font-size:14px;line-height:1.4}
+.srv-pubp{position:relative;height:104px}
+.srv-pubp img{width:100%;height:100%;object-fit:cover;display:block}
+.srv-pubp div{position:absolute;inset:0;display:flex;align-items:flex-end;gap:10px;padding:14px 18px;background:linear-gradient(180deg,rgba(10,15,35,.1),rgba(10,15,35,.8));color:#fff}
+.srv-pubp b{font:500 22px/1.1 var(--font-display);min-width:0}
+.srv-pubb{padding:4px clamp(16px,2.2vw,22px) 10px}
+.srv-prow{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.srv-prow:first-of-type{border-top:0}
+.srv-prow p{font-size:14px}
+.srv-none{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;border:1.5px dashed rgba(13,19,38,.18);color:var(--slate);font-size:13px;font-weight:500}
+.srv-none u{text-decoration:none;color:var(--ink);font-weight:600;white-space:nowrap}
+.srv-prow:last-child{opacity:.55}
+/* scenes */
+.srv-x .agx-st{height:440px}
+.srv-x .agx-card{flex:none}
+.srv-x .agx-card p{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.srv-dish{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:99px;background:#fff;border:1px solid var(--line);align-self:flex-start;font:600 13px/1.2 var(--font-text);color:var(--ink)}
+.srv-dish img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.srv-dish small{display:block;font-weight:500;font-size:13px;color:var(--slate)}
+.srv-x .srv-draft{flex:none}
+.srv-x .srv-draft p{margin:0}
+.srv-ph{align-self:center;width:min(100%,290px);flex:none;border-radius:28px;background:var(--navy);padding:8px;box-shadow:var(--sh-3)}
+.srv-phi{border-radius:21px;background:#fff;padding:14px;display:grid;gap:10px}
+.srv-phh{display:flex;align-items:center;gap:8px;font:600 13.5px/1.2 var(--font-text);color:var(--ink)}
+.srv-phh .srv-badge{margin-left:auto}
+.srv-mini{padding:10px 12px;border-radius:14px;background:var(--canvas);font-size:13.5px;line-height:1.4}
+.srv-mini b{font-weight:600}
+.srv-sw{display:grid}
+.srv-sw>*{grid-area:1/1}
+.srv-sw .srv-done{opacity:1;visibility:visible}
+.agx-sc.on .srv-tap{animation:srv-tap .55s ease both;animation-delay:calc(var(--d,0)*1s)}
+@keyframes srv-tap{0%{transform:none;box-shadow:0 0 0 0 rgba(45,104,247,.5)}50%{transform:scale(.92);box-shadow:0 0 0 9px rgba(45,104,247,.2)}100%{transform:none;box-shadow:0 0 0 0 rgba(45,104,247,0)}}
+.srv-gp{padding:0;overflow:hidden;box-shadow:var(--sh-2)}
+.srv-gp .agx-hero{height:92px}
+.srv-gp .agx-hero small{font-size:13px;opacity:.85}
+.srv-gtabs{display:flex;gap:16px;padding:0 14px;border-bottom:1px solid var(--line);font:600 13px/1 var(--font-text);color:var(--slate)}
+.srv-gtabs span{padding:11px 0}
+.srv-gtabs .on{color:var(--blue-700);box-shadow:0 -2px 0 var(--blue-button) inset}
+.srv-gb{padding:12px 14px 14px}
+.srv-own{margin:10px 0 0 14px;padding:2px 0 2px 12px;border-left:2px solid var(--blue-button)}
+.srv-own b{display:block;font:600 13px/1.3 var(--font-text);color:var(--ink)}
+.srv-x .srv-own p{margin-top:3px;color:var(--slate)}
+/* showcase */
+.srv-exg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.srv-ex{position:relative;margin:0;display:flex;flex-direction:column;border-radius:26px;background:#fff;box-shadow:var(--sh-1);overflow:hidden;transition:transform .3s var(--ease-out)}
+@media(hover:hover){.srv-ex:hover{transform:translateY(-5px)}}
+.srv-exr{position:relative;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.srv-exk{font:600 13px/1 var(--font-text);letter-spacing:0;color:var(--blue-700)}
+.srv-exr blockquote{margin:0;font:500 23px/1.18 var(--font-display);letter-spacing:-.01em}
+.srv-exw{display:flex;align-items:center;gap:8px;font:600 13.5px/1 var(--font-text)}
+.srv-exw .srv-stars{font-size:15px}
+.srv-exp{margin:auto 14px 14px;padding:14px 16px;border-radius:18px;background:var(--canvas);display:grid;gap:8px}
+.srv-exp p{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.srv-exp .srv-tag{justify-self:start}
+.srv-ex1 .srv-exr{min-height:230px;justify-content:flex-end;color:#fff}
+.srv-ex1 .srv-exr>img,.srv-ex5 .srv-exr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.srv-ex1 .srv-exr::after,.srv-ex5 .srv-exr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,32,.55) 0,rgba(8,12,32,.15) 35%,rgba(8,12,32,.9) 100%)}
+.srv-ex1 .srv-exr>*:not(img),.srv-ex5 .srv-exr>*:not(img){position:relative;z-index:1}
+.srv-ex1 .srv-exk,.srv-ex5 .srv-exk{color:#fff;margin-bottom:auto}
+.srv-ex1 .srv-exp{margin-top:14px}
+.srv-ex2{background:radial-gradient(120% 90% at 100% 0,#1c3a9c 0,transparent 55%),var(--navy);color:#fff}
+.srv-ex2 .srv-exk,.srv-ex6 .srv-exk{color:var(--blue-300)}
+.srv-ex2 .srv-exp{background:rgba(255,255,255,.1)}
+.srv-ex2 .srv-exp p{color:#eef1ff}
+.srv-ex2 .srv-stars i{color:rgba(255,255,255,.28)}
+.srv-flag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:#fff;color:var(--navy);font:600 13px/1 var(--font-text)}
+.srv-flag svg{width:13px;height:13px}
+.srv-ex3{background:var(--blue-100)}
+.srv-ex3 .srv-exr{padding-right:112px;min-height:150px}
+.srv-ex3 .srv-exr>img{position:absolute;right:-26px;top:-26px;width:140px;height:140px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:var(--sh-2)}
+.srv-ex3 .srv-exp{background:#fff}
+.srv-ex4{background:#F4EFE6}
+.srv-ex4 .srv-big{font:500 clamp(44px,5vw,62px)/1 var(--font-display);color:#FFB627;letter-spacing:.04em}
+.srv-ex4 blockquote{font-style:italic;color:var(--slate)}
+.srv-ex4 .srv-exp{background:#fff}
+.srv-ex5 .srv-exr{min-height:230px;justify-content:flex-end;color:#fff}
+.srv-ex5 .srv-exp{margin-top:14px;background:var(--blue-50)}
+.srv-ex6{background:var(--blue-button);color:#fff}
+.srv-ex6 .srv-exk{color:#dbe5ff}
+.srv-ex6 .srv-stars i{color:rgba(255,255,255,.35)}
+.srv-ex6 .srv-q{position:absolute;right:14px;top:-12px;font:500 150px/1 var(--font-display);color:#fff;opacity:.16;pointer-events:none}
+.srv-ex6 .srv-exp{background:#fff}
+/* included grid mocks */
+.srv-quote{display:grid;gap:8px;padding:14px;border-radius:16px;background:var(--canvas)}
+.srv-quote p{font-size:14.5px}
+.srv-link{display:block;width:2px;height:16px;margin:0 0 0 30px;background:repeating-linear-gradient(var(--blue-button) 0 4px,transparent 4px 8px)}
+.srv-reply{display:grid;gap:10px;padding:16px;border-radius:18px;background:#fff;border:1.5px solid var(--blue-button);box-shadow:0 14px 30px -20px rgba(45,104,247,.7)}
+.srv-reply p{font-size:15px;line-height:1.5}
+.srv-reply mark{color:inherit;padding:1px 3px;margin:0 -3px;border-radius:5px;background:linear-gradient(var(--blue-100),var(--blue-100)) left/100% 100% no-repeat;transition:background-size .9s var(--ease) .5s}
+.srv-reply mark:nth-of-type(2){transition-delay:.9s}
+.js .rv:not(.in) .srv-reply mark{background-size:0 100%}
+.srv-reply small{color:var(--slate);font-size:13.5px}
+.srv-v-voice{padding:6px 6px 6px 0;font-size:14px;line-height:1.4;gap:10px}
+.srv-dish2{margin-left:16px;box-shadow:var(--sh-1)}
+.agb-w7 .agb-tx{align-self:center}
+.srv-v-voice .agb-fl1{top:-2px;right:-6px}.srv-v-voice .agb-fl2{left:auto;right:-8px;bottom:-4px}
+.srv-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:var(--canvas);margin-bottom:14px}
+.srv-seg button{height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:var(--slate);font:600 13.5px/1 var(--font-text);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.srv-seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.srv-rows{display:grid;gap:12px}
+.srv-rows[hidden]{display:none}
+.srv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline}
+.srv-row b{font-weight:600;font-size:14px;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srv-row u{text-decoration:none;color:var(--slate);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.srv-track{grid-column:1/-1;display:block;height:10px;border-radius:99px;background:var(--canvas);overflow:hidden}
+.srv-track i{display:block;height:100%;width:var(--v);border-radius:99px;background:linear-gradient(90deg,var(--blue-400),var(--blue-button));transform-origin:left;animation:srv-grow .9s var(--ease) backwards;animation-delay:calc(var(--k,0)*80ms)}
+.srv-rows.srv-neg .srv-track i{background:linear-gradient(90deg,var(--navy-3),var(--navy))}
+@keyframes srv-grow{from{transform:scaleX(0)}}
+.srv-cardh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.srv-cardh b{font:600 15px/1.2 var(--font-text)}
+.srv-note{display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding:11px 12px;border-radius:14px;background:var(--blue-50);color:var(--ink);font-size:13.5px;line-height:1.4}
+.srv-note .spark{flex:none;width:15px;height:15px;color:var(--blue-button);margin-top:2px}
+.srv-note b{font-weight:600}
+.srv-q{display:grid;gap:8px}
+.srv-qr{display:grid;gap:7px;padding:12px 14px;border-radius:16px;background:var(--canvas);font-size:14px;line-height:1.35}
+.srv-qr>span{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.srv-qr b{font-weight:500}
+.srv-qr.srv-urgent{background:#fff;box-shadow:0 0 0 1.5px var(--navy) inset,var(--sh-2)}
+.srv-fixes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.srv-fixes li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--canvas);font-size:14px;line-height:1.35}
+.srv-fixes li>img,.srv-fixes li>svg{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.srv-fixes li>svg{padding:13px;background:var(--navy);color:#fff}
+.srv-fixes b{display:block;font-weight:600;letter-spacing:-.012em}
+.srv-fixes small{display:block;color:var(--slate);font-size:13px;margin-top:2px}
+.srv-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--blue-700);font-weight:600;font-size:15px}
+.srv-more::after{content:"→";transition:transform .3s var(--ease)}
+.srv-more:hover::after{transform:translateX(4px)}
+.srv-edit{display:grid;gap:12px;background:#fff;color:var(--ink);border-radius:20px;box-shadow:var(--sh-3);padding:16px;font-size:14px;line-height:1.4}
+.srv-edit label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
+.srv-edit textarea{display:block;width:100%;min-height:112px;overflow:hidden;padding:13px 14px;border:0;border-radius:16px;background:var(--blue-50);box-shadow:0 0 0 1px rgba(45,104,247,.2) inset;color:var(--ink);font:400 16px/1.5 var(--font-text);resize:none;outline:0;transition:box-shadow .25s,background .25s}
+.srv-edit textarea:not([readonly]){background:#fff;box-shadow:0 0 0 2px var(--blue) inset}
+.srv-edit.srv-approved textarea{background:#fff;box-shadow:0 0 0 1.5px var(--blue-button) inset}
+.srv-foot{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.srv-status{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:8px;color:var(--slate);font-size:13px;line-height:1.35}
+.srv-status::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--mist);box-shadow:0 0 0 4px rgba(169,178,199,.25)}
+.srv-edit.srv-editing .srv-status::before,.srv-edit.srv-approved .srv-status::before{background:var(--blue);box-shadow:0 0 0 4px rgba(47,107,255,.18)}
+.srv-edit.srv-approved .srv-status{color:var(--blue-700);font-weight:600}
+.srv-edit .srv-b{flex:1;height:44px;padding:0 18px;font-size:14px}
+.srv-edit .srv-b:hover{transform:translateY(-1px)}
+.srv-edit .srv-b:active{transform:scale(.96)}
+.srv-edit.srv-approved .srv-pri{background:var(--navy);box-shadow:none;pointer-events:none}
+.srv-try{display:block;margin-top:10px;text-align:center;color:#c9d2f5;font-size:13px}
+.agb-dk .agb-jobs{margin-top:4px}
+.agn-in output{white-space:nowrap;flex:none}
+.srv-calc b i{font:italic 500 .38em/1 var(--font-display);letter-spacing:0;margin-left:.18em;color:var(--blue-300)}
+/* related */
+.srv-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.srv-rl{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:28px;padding:26px;box-shadow:var(--sh1);transition:transform .5s var(--ease),box-shadow .4s}
+.srv-rl:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.srv-rl .srv-tile{width:46px;height:46px;border-radius:14px;margin-bottom:8px}
+.srv-rl .srv-tile svg{width:22px;height:22px}
+.srv-rl b{font-weight:600;font-size:1.25rem;letter-spacing:-.025em}
+.srv-rl small{color:var(--ink2);font-size:15.5px;line-height:1.45}
+.srv-rl span:last-child{margin-top:auto;padding-top:14px;color:var(--blue-700);font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.srv-rl span:last-child::after{content:"→";transition:transform .3s var(--ease)}
+.srv-rl:hover span:last-child::after{transform:translateX(4px)}
+@media (max-width:980px){
+  .srv-stage{padding-bottom:0}
+  .srv-chip{position:relative;left:auto;bottom:auto;width:max-content;max-width:100%;margin:14px 0 0;animation:pop .6s var(--ease) 1.2s backwards}
+  .srv-prob,.srv-rel{grid-template-columns:minmax(0,1fr)}
+  .srv-exg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){.srv-v-voice{padding:0}.srv-v-voice .agb-fl{display:none}}
+@media (max-width:640px){.srv-exg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .srv-ih>span:not(.srv-sample){display:none}
+  .srv-ih,.srv-tabs{padding-inline:14px}.srv-list{padding:12px 12px 14px}
+  .srv-rvw{padding:12px}
+  .srv-pub{border-radius:28px}
+}
+@media(prefers-reduced-motion:reduce){.srv-tap,.srv-track i{animation:none!important}}
+</style>
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="line trim">
+
+<div class="nav wrap"><div class="bar">
+  <a class="brand" href="home.html"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a>
+  <nav aria-label="Main">
+    <div class="dd wide"><button type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu mega live"><div class="lgrid"><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></div><a class="lphoto" href="home.html#top"><img src="assets/live/menu-kitchen.jpg" alt="Restaurant kitchen team" loading="lazy"><span><b>Powered by Antler AI</b><small>Run my free AI audit →</small></span></a></div></div>
+    <a href="home.html#results">Results</a><a href="home.html#math">Pricing</a>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Partners <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></div></div>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></div></div>
+  </nav>
+  <div class="r"><a class="tel" href="tel:+16506293578">(650) 629-3578</a><a class="login" href="login.html">Log in</a><a class="btn dark" href="home.html#top">Free AI audit</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</div>
+<div class="mnav" hidden><details open><summary>Services</summary><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></details><a class="ml" href="home.html#results">Results</a><a class="ml" href="home.html#math">Pricing</a><details><summary>Partners</summary><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></details><details><summary>Resources</summary><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></details><a class="ml" href="login.html">Log in</a><a class="ml" href="tel:+16506293578">(650) 629-3578</a></div></div>
+
+<main>
+<header class="hero wrap srv-hero" id="top">
+  <div class="hgrid">
+    <div class="hl">
+      <h1>Every review gets a reply <em>that sounds like you.</em></h1>
+      <p class="sub">Antler AI reads each new review on your Google profile and drafts a reply in your restaurant’s voice. You read it, tap Approve and get back to service.</p>
+      <form class="ask" onsubmit="return false">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8zM19 15.500c.25 1.900 1.100 2.900 3 3.150-1.900.25-2.750 1.250-3 3.150-.25-1.900-1.100-2.900-3-3.150 1.900-.25 2.750-1.250 3-3.150z"/></svg>
+        <label class="sr" for="name">Your restaurant’s name</label>
+        <input id="name" type="text" placeholder="Your restaurant’s name" autocomplete="organization">
+        <button class="btn" type="submit">Run my free AI audit</button>
+      </form>
+      <p class="fine"><b>Free AI audit</b> of your Google profile, reviews, website and competitors.</p>
+    </div>
+
+    <div class="srv-stage" aria-label="Antler review inbox">
+      <div class="srv-inbox">
+        <div class="srv-ih"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg><b>Reviews</b><span>for <em data-name>Wicked Sushi</em></span></div>
+        <div class="srv-tabs" aria-hidden="true"><span class="srv-on">Needs reply <u data-srv-count>3</u></span><span>Replied</span><span>All</span></div>
+        <div class="srv-list">
+          <div class="srv-rvw" id="srv-live">
+            <div class="srv-who"><span class="srv-av">DR</span><div><b>Dana R.</b><small><span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span> Just now</small></div><span class="srv-badge" id="srv-badge">New</span></div>
+            <p class="srv-txt">Best chef’s sushi set we have had in a long time. Generous portions, and the staff remembered our order from last visit.</p>
+            <div class="srv-draft">
+              <div class="srv-dh"><span class="srv-tag"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg><span class="srv-lbl-done">Reply drafted by Antler AI</span><span class="srv-lbl-wait">Antler AI is drafting</span></span><span class="srv-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <p><span class="srv-typed" id="srv-typed">Thank you, Dana. The chef’s sushi set is a kitchen favourite, so this means a lot to all of us. We will have your usual ready next time you are in.</span><span id="srv-rest" style="visibility:hidden"></span></p>
+              <div class="srv-acts" aria-hidden="true">
+                <div class="srv-btns"><span class="srv-b">Edit</span><span class="srv-b srv-pri">Approve</span></div>
+                <div class="srv-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 12.500 3.500 3.500L17 9"/></svg>Approved by you</div>
+              </div>
+            </div>
+          </div>
+          <div class="srv-rvw">
+            <div class="srv-who"><span class="srv-av srv-bl">MT</span><div><b>Marcus T.</b><small><span class="srv-stars" role="img" aria-label="2 out of 5 stars">★★<i>★★★</i></span> Yesterday</small></div><span class="srv-badge srv-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V5M6 5h11l-2 4 2 4H6"/></svg>Needs your eye</span></div>
+            <p class="srv-txt">Food was good, but we waited 40 minutes for a pickup order on Friday and nobody told us why.</p>
+            <div class="srv-draft">
+              <div class="srv-dh"><span class="srv-tag"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg>Careful draft by Antler AI</span></div>
+              <p>Marcus, thank you for telling us, and we are sorry about the wait on Friday. That is not the pickup experience we want for you. Please ask for the manager next time you order so we can make it right.</p>
+              <div class="srv-btns" aria-hidden="true"><span class="srv-b">Edit</span><span class="srv-b srv-pri">Approve</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="srv-chip"><i></i><span><b data-srv-count>3</b> new reviews need a reply</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="action" style="padding-top:0">
+  <div class="head"><h2>Watch one review get its reply</h2><p class="sub">Three moments, replayed: the review lands, you approve the draft, the reply goes live on Google.</p></div>
+  <div class="agx srv-x">
+    <article class="agx-sc"><div class="agx-top"><span class="srv-ai"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>Antler AI</b> · drafting a reply</span></div>
+      <div class="agx-st">
+        <div class="agx-card agx-a" style="--d:.3"><div class="srv-who"><span class="srv-av ">DR</span><div><b>Dana R.</b><small><span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span> Just now</small></div><span class="srv-badge">New</span></div><p>Best chef’s sushi set we have had in a long time. Generous portions.</p></div>
+        <div class="srv-dish agx-a agx-pop" style="--d:1.2"><img src="assets/food/sushi-set.jpg" alt=""><span>Chef’s sushi set<small>The dish Dana mentions</small></span></div>
+        <div class="srv-draft agx-a" style="--d:2"><span class="srv-tag"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg>Reply drafted by Antler AI</span><p><span class="agx-a" style="--d:2.4">Thank you, Dana. The chef’s sushi set is a kitchen favourite, so this means a lot to all of us.</span> <span class="agx-a" style="--d:3">We will have your usual ready next time you are in.</span></p></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.4">Reading the review</span><span class="chip-status chip-positive agx-a" style="--d:3.6">Draft ready</span><span class="chip-status chip-new agx-a" style="--d:4">Names the dish</span></div>
+      </div>
+      <div class="agx-cap"><h3>A draft as each review lands</h3><p>Antler AI reads every new Google review and writes a reply around what the guest said, down to the dish.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="agx-pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg></span><span><b>You</b> · approving on your phone</span></div>
+      <div class="agx-st">
+        <div class="srv-ph"><div class="srv-phi">
+          <div class="srv-phh">Reviews<span class="srv-badge">1 draft waiting</span></div>
+          <div class="srv-mini agx-a" style="--d:.3"><b>Dana R.</b> <span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span><br>Best chef’s sushi set we have had in a long time.</div>
+          <div class="srv-draft agx-a" style="--d:.9"><span class="srv-tag"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg>Draft reply</span><p>Thank you, Dana. The chef’s sushi set is a kitchen favourite, so this means a lot to all of us. We will have your usual ready next time you are in.</p></div>
+          <div class="srv-sw agx-a" style="--d:1.4"><div class="srv-btns agx-out" style="--d:3.1"><span class="srv-b">Edit</span><span class="srv-b srv-pri srv-tap" style="--d:2.5">Approve</span></div><div class="srv-done agx-a" style="--d:3.3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 12.500 3.500 3.500L17 9"/></svg>Approved by you</div></div>
+        </div></div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.1">Waiting for your OK</span><span class="chip-status chip-positive agx-a" style="--d:3.3">Approved by you</span><span class="chip-status chip-new agx-a" style="--d:3.8">Posting to Google</span></div>
+      </div>
+      <div class="agx-cap"><h3>You approve before it posts</h3><p>Read it, change a word if you like, then tap Approve. Nothing goes on Google until you do.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="srv-ai"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>Google</b> · what the next guest sees</span></div>
+      <div class="agx-st">
+        <div class="agx-card srv-gp">
+          <div class="agx-hero"><img src="assets/food/sushi-set.jpg" alt=""><div><b>Wicked Sushi</b><small>Google profile</small></div></div>
+          <div class="srv-gtabs"><span>Overview</span><span class="on">Reviews</span><span>Menu</span></div>
+          <div class="srv-gb"><div class="srv-who"><span class="srv-av ">DR</span><div><b>Dana R.</b><small><span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span> Today</small></div></div><p>Best chef’s sushi set we have had in a long time. Generous portions.</p>
+            <div class="srv-own agx-a" style="--d:1.2"><b>Response from the owner</b><p>Thank you, Dana. The chef’s sushi set is a kitchen favourite, so this means a lot to all of us. We will have your usual ready next time you are in.</p></div></div>
+        </div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:1.2">No reply yet</span><span class="chip-status chip-positive agx-a" style="--d:1.6">Reply live on your profile</span></div>
+      </div>
+      <div class="agx-cap"><h3>Every guest sees you answered</h3><p>The reply sits under the review on your Google profile, where the next guest deciding where to eat will read it.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="what" style="padding-top:0">
+  <div class="head"><h2>Everything Antler AI does with your reviews</h2><p class="sub">It reads all of them, so you can stop checking. Every reply waits for your OK.</p></div>
+  <div class="agb">
+    <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>Replies in your voice</small><h3>A draft for every review, ready when you are</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A reply drafted for every new review on your Google profile</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Written around what the guest mentioned, down to the dish</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>In the tone your restaurant uses</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nothing goes out until you approve it</span></li></ul></div>
+      <div class="agb-vis srv-v-voice">
+        <div class="srv-quote"><div class="srv-who"><span class="srv-av srv-g">LK</span><div><b>Lena K.</b><small><span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span> Google review</small></div></div><p>The salmon nigiri was perfect and came out fast. We will be back with the whole family.</p></div>
+        <div class="srv-dish srv-dish2"><img src="assets/food/sushi.jpg" alt=""><span>Salmon nigiri<small>The dish Lena mentions</small></span></div>
+        <div class="srv-reply"><p>Thank you, Lena. We are so glad the <mark>salmon nigiri</mark> hit the spot and reached you quickly. <mark>Bring the whole family</mark> next time, we would love to cook for all of you.</p><small>Wicked Sushi</small></div>
+        <span class="agb-fl agb-fl1">Names the dish</span><span class="agb-fl agb-fl2">Answers what they said</span>
+      </div></article>
+    <article class="agb-c agb-w5 agb-dk rv"><div class="agb-tx"><small>You stay in control</small><h3>Every word is yours to change</h3></div>
+      <div class="agb-vis"><div class="srv-edit" id="srv-edit">
+        <div class="srv-who"><span class="srv-av ">SP</span><div><b>Sam P.</b><small><span class="srv-stars" role="img" aria-label="4 out of 5 stars">★★★★<i>★</i></span> Google review</small></div></div>
+        <p class="srv-txt">Great nigiri and friendly staff. Parking was a little tight.</p>
+        <label for="srv-ta"><span class="srv-tag"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg>Draft reply</span></label>
+        <textarea id="srv-ta" rows="5" readonly>Thank you, Sam. Glad the nigiri and the staff looked after you. Parking does get tight at peak hours, so thank you for bearing with it. We hope to see you again soon.</textarea>
+        <div class="srv-foot"><span class="srv-status" id="srv-status" aria-live="polite">Draft waiting for you. Nothing is posted until you approve.</span><button class="srv-b" type="button" id="srv-btn-edit">Edit</button><button class="srv-b srv-pri" type="button" id="srv-btn-ok">Approve</button></div>
+      </div><small class="srv-try">Try it: edit the draft, then approve.</small></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read every draft before it is posted</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Edit a word or rewrite the whole reply</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Antler AI replies to reviews. It never writes or removes them.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every guest stays free to review you</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>Urgent ones first</small><h3>The reviews that need you, flagged</h3></div>
+      <div class="agb-vis"><div class="srv-q">
+        <div class="srv-qr srv-urgent"><span><span class="srv-stars" role="img" aria-label="2 out of 5 stars">★★<i>★★★</i></span><span class="srv-badge srv-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V5M6 5h11l-2 4 2 4H6"/></svg>Needs your eye</span></span><b>“Waited 40 minutes for a pickup order”</b></div>
+        <div class="srv-qr"><span><span class="srv-stars" role="img" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="srv-badge">Draft ready</span></span><b>“Best chef’s sushi set in a long time”</b></div>
+        <div class="srv-qr"><span><span class="srv-stars" role="img" aria-label="4 out of 5 stars">★★★★<i>★</i></span><span class="srv-badge">Draft ready</span></span><b>“Great nigiri, parking was a little tight”</b></div>
+      </div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A low rating or a serious complaint is marked so you see it first</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A careful reply is still drafted, for you to read closely</span></li></ul></article>
+    <article class="agb-c agb-w4 agb-bl rv"><div class="agb-tx"><small>What guests keep saying</small><h3>Praise and complaints, grouped</h3></div>
+      <div class="agb-vis"><div class="agx-card" id="srv-themes">
+        <div class="srv-cardh"><b>What guests mention</b></div>
+        <div class="srv-seg" role="group" aria-label="Show themes"><button type="button" aria-pressed="true" data-srv-tab="pos">Praise</button><button type="button" aria-pressed="false" data-srv-tab="neg">Complaints</button></div>
+        <div class="srv-rows" data-srv-pane="pos">
+          <div class="srv-row"><b>Chef’s sushi set</b><u>18 mentions</u><span class="srv-track"><i style="--v:100%"></i></span></div>
+          <div class="srv-row"><b>Friendly staff</b><u>14 mentions</u><span class="srv-track"><i style="--v:78%;--k:1"></i></span></div>
+          <div class="srv-row"><b>Salmon nigiri</b><u>11 mentions</u><span class="srv-track"><i style="--v:61%;--k:2"></i></span></div>
+        </div>
+        <div class="srv-rows srv-neg" data-srv-pane="neg" hidden>
+          <div class="srv-row"><b>Pickup wait on Fridays</b><u>6 mentions</u><span class="srv-track"><i style="--v:100%"></i></span></div>
+          <div class="srv-row"><b>Parking</b><u>4 mentions</u><span class="srv-track"><i style="--v:67%;--k:1"></i></span></div>
+          <div class="srv-row"><b>Noise at peak hours</b><u>2 mentions</u><span class="srv-track"><i style="--v:33%;--k:2"></i></span></div>
+        </div>
+        <div class="srv-note"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg><span id="srv-note"><b>Antler AI:</b> guests name the chef’s sushi set more than any other dish.</span></div>
+      </div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Themes pulled from all your reviews</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The dishes guests name most</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Complaints that keep coming back</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>Feeds Business Insights</small><h3>Reviews turn into things to fix</h3></div>
+      <div class="agb-vis"><ul class="srv-fixes">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg><div><b>Friday pickup waits keep coming up</b><small>Worth a look at Friday evening prep</small></div></li>
+        <li><img src="assets/food/sushi-set.jpg" alt=""><div><b>Guests keep naming the chef’s sushi set</b><small>Give it the top spot on your menu page</small></div></li>
+      </ul><a class="srv-more" href="service-business-insights.html">See Business Insights</a></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>What guests mention goes into your Business Insights, next to your orders and menu data</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Feedback becomes a short list of what to do next</span></li></ul></article>
+  </div>
+</section>
+
+<section class="wrap" id="faq" style="padding-top:0">
+  <div class="head c"><h2>Questions owners ask</h2></div>
+  <div class="faq">
+    <details open><summary>Does Antler AI post replies without asking me?</summary><p>No. Antler AI drafts the reply and you see it first. You can approve it as written, edit it, or write your own.</p></details>
+    <details><summary>Will the replies sound like my restaurant?</summary><p>That is the aim. Each draft is written around what the guest said, including the dishes they mention, in the tone your restaurant uses. If a draft is not quite right, change it before it is posted.</p></details>
+    <details><summary>What happens when someone leaves a bad review?</summary><p>Antler AI flags it so you see it first, and drafts a calm, careful reply for you to read closely. You decide what goes out. Antler does not hide, filter or remove reviews.</p></details>
+    
+    
+    
+    
+  </div>
+</section>
+</main>
+
+<div class="wrap"><div class="cta">
+  <h2>See what your restaurant could keep</h2>
+  <p class="sub">A free AI audit and a working demo of your new site.</p>
+  <form class="ask" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.500"/></svg><label class="sr" for="name2">Your restaurant’s name</label><input id="name2" type="text" placeholder="Your restaurant’s name"><button class="btn" type="submit">Run my free AI audit</button></form>
+</div></div>
+
+<div class="wrap"><form class="news" onsubmit="return false"><div><h3>Stay connected with our newsletter</h3><p>The latest updates and insights, straight to your inbox.</p></div><div class="ask"><label class="sr" for="email">Email</label><input id="email" type="email" placeholder="Enter email" autocomplete="email"><button class="btn" type="submit">Submit</button></div></form></div>
+<footer class="wrap foot">
+  <div><a class="brand" href="home.html" style="color:var(--ink)"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a><p style="margin-top:14px;max-width:30ch">The AI that builds your website, runs your marketing and grows direct orders.</p></div>
+  <div><b>Services</b><a href="service-delivery-ordering.html">Delivery &amp; Ordering</a><a href="service-high-converting-website.html">High Converting Website</a><a href="service-customer-loyalty-engine.html">Customer Loyalty Engine</a><a href="service-business-insights.html">Business Insights</a><a href="service-instant-menu-control.html">Instant Menu Control</a><a href="service-social-media-automation.html">Social Media Automation</a><a href="service-smart-retargeting-campaigns.html">Smart Retargeting Campaigns</a></div>
+  <div><b>Company</b><a href="partners.html">Partner program</a><a href="white-label.html">White label</a><a href="login.html">Log in</a><a href="#">Pricing</a><a href="#">Blog</a><a href="#">Help and support</a><a href="#">Refund and cancellation policy</a></div>
+  <div><b>Contact</b><a href="tel:+16506293578">(650) 629-3578</a><a href="mailto:restaurants@tryantler.com">restaurants@tryantler.com</a></div>
+</footer>
+
+
+<script>
+// Reviews Management: hero inbox sequence, themes toggle, approve/edit sample. Nothing is sent anywhere.
+(function(){
+  var card=document.getElementById('srv-live'),typed=document.getElementById('srv-typed'),rest=document.getElementById('srv-rest'),badge=document.getElementById('srv-badge');
+  var counts=document.querySelectorAll('[data-srv-count]');
+  if(card&&typed&&rest&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var full=typed.textContent,tick;
+    var count=function(n){counts.forEach(function(e){e.textContent=n})};
+    var badgeSet=function(t,ok){badge.textContent=t;badge.classList.toggle('srv-ok',!!ok)};
+    var run=function(){
+      clearInterval(tick);card.classList.remove('srv-press');
+      card.dataset.s='0';count(2);badgeSet('New');typed.textContent='';rest.textContent=full;
+      setTimeout(function(){card.dataset.s='1';count(3)},900);
+      setTimeout(function(){card.dataset.s='2'},1900);
+      setTimeout(function(){
+        card.dataset.s='3';var n=0;
+        tick=setInterval(function(){
+          n=Math.min(full.length,n+3);typed.textContent=full.slice(0,n);rest.textContent=full.slice(n);
+          if(n>=full.length){clearInterval(tick);card.dataset.s='4';
+            setTimeout(function(){card.classList.add('srv-press')},1500);
+            setTimeout(function(){card.classList.remove('srv-press');card.dataset.s='5';count(2);badgeSet('Approved',true)},1850);
+            setTimeout(run,7200);}
+        },32);
+      },3100);
+    };
+    run();
+  }
+
+  var box=document.getElementById('srv-themes');
+  if(box){
+    var note=document.getElementById('srv-note'),notes={
+      pos:'<b>Antler AI:</b> guests name the mixed grill kabob plate more than any other dish.',
+      neg:'<b>Antler AI:</b> most complaints are about Friday pickup waits, not the food.'};
+    box.querySelectorAll('[data-srv-tab]').forEach(function(b){b.addEventListener('click',function(){
+      var k=b.getAttribute('data-srv-tab');
+      box.querySelectorAll('[data-srv-tab]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      box.querySelectorAll('[data-srv-pane]').forEach(function(p){p.hidden=p.getAttribute('data-srv-pane')!==k});
+      note.innerHTML=notes[k];
+    })});
+  }
+
+  var ed=document.getElementById('srv-edit');
+  if(ed){
+    var ta=document.getElementById('srv-ta'),st=document.getElementById('srv-status'),be=document.getElementById('srv-btn-edit'),bo=document.getElementById('srv-btn-ok'),orig=ta.value;
+    var idle='Draft waiting for you. Nothing is posted until you approve.';
+    var fit=function(){ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px'};
+    fit();ta.addEventListener('input',fit);addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    be.addEventListener('click',function(){
+      if(ed.classList.contains('srv-approved')){
+        ed.classList.remove('srv-approved');ta.value=orig;fit();ta.readOnly=true;be.textContent='Edit';bo.textContent='Approve';st.textContent=idle;return;
+      }
+      ed.classList.add('srv-editing');ta.readOnly=false;ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);st.textContent='Editing. Change anything you like.';
+    });
+    bo.addEventListener('click',function(){
+      ed.classList.remove('srv-editing');ed.classList.add('srv-approved');ta.readOnly=true;be.textContent='Undo';bo.textContent='Approved';
+      st.textContent='Approved by you.';
+    });
+  }
+})();
+
+(function(){
+  var sc=[].slice.call(document.querySelectorAll('.agx-sc'));if(!sc.length)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){sc.forEach(function(s){s.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var s=e.target;
+    if(e.isIntersecting){if(!s._t){s.classList.add('on');s._t=setInterval(function(){s.classList.remove('on');void s.offsetWidth;s.classList.add('on')},9000)}}
+    else{clearInterval(s._t);s._t=0;s.classList.remove('on')}
+  })},{threshold:.35});
+  sc.forEach(function(s){io.observe(s)});
+})();
+(function(){
+  var a=document.getElementById('srv-n'),b=document.getElementById('srv-m');if(!a||!b)return;
+  var f=function(h){var r=h<10?Math.round(h*10)/10:Math.round(h);return r.toLocaleString('en-US')+'<i>'+(r===1?'hr':'hrs')+'</i>'};
+  function up(){var h=a.value*b.value/60;
+    document.getElementById('srv-n-o').textContent=a.value;document.getElementById('srv-m-o').textContent=b.value+' min';
+    document.getElementById('srv-mo').innerHTML=f(h);document.getElementById('srv-yr').innerHTML=f(h*12)}
+  a.addEventListener('input',up);b.addEventListener('input',up);up();
+})();
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/line.js"></script>
+</body>
+</html>

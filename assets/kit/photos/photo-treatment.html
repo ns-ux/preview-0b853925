@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Antler food photo treatment</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;background:var(--canvas);color:var(--ink);font-family:var(--font-text);-webkit-font-smoothing:antialiased}
+.page{padding:56px 64px}
+h1{font:500 44px/1.06 var(--font-display);letter-spacing:-.015em}
+.sub{color:var(--slate);font-size:16px;margin-top:10px;max-width:860px}
+h2{font:600 16px/1.3 var(--font-text);margin:40px 0 16px}
+.crops{display:flex;gap:20px;align-items:flex-end}
+.crops figure{display:flex;flex-direction:column;gap:10px}
+.crops figcaption,.cap{font-size:13px;color:var(--slate)}
+.crops b{font-weight:600;color:var(--ink)}
+.uses{display:grid;grid-template-columns:300px 1fr 1fr;gap:24px;align-items:start}
+.panel{background:#fff;border-radius:20px;box-shadow:var(--sh-1);overflow:hidden}
+.menu .it{display:flex;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.menu .it:first-child{border-top:0}
+.menu .photo{width:64px;flex:none}
+.menu .t{font-weight:600;font-size:15px}
+.menu .d{font-size:13px;color:var(--slate)}
+.menu .p{margin-left:auto;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.menu .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:600}
+.chip-sample{background:var(--ink);color:#fff;font:600 12px/1 var(--font-text);border-radius:999px;padding:6px 9px}
+.listing .body{padding:16px 18px 18px}
+.listing h3{font:600 18px/1.3 var(--font-text)}
+.listing p{font-size:14px;color:var(--slate);margin-top:4px}
+.overlaycard{position:relative}
+.overlaycard .photo-caption h3{font:500 26px/1.15 var(--font-display)}
+.overlaycard .photo-caption p{font-size:14px;color:#E3E8F2;margin-top:4px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+.rules div{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:var(--sh-1);font-size:14.5px;line-height:1.55}
+.rules h3{font:600 15px var(--font-text);margin-bottom:8px}
+.rules ul{margin-left:18px}
+.ph-row{display:flex;gap:24px;align-items:flex-end}
+.photo-placeholder svg{width:28px;height:28px}
+.photo-placeholder span{font-size:12px;margin-top:6px}
+.photo-placeholder .in{display:flex;flex-direction:column;align-items:center}
+</style></head><body><div class="page">
+<h1>Food photo treatment</h1>
+<p class="sub">Dish photos carry most mock-ups, so they share one crop, radius and overlay system. Photos here are the site's own CC0 food photos (see photos/credits.json). Classes and tokens are in tokens.css.</p>
+
+<h2>Crop ratios by use</h2>
+<div class="crops">
+  <figure><div class="photo photo-thumb" style="width:96px"><img src="kabob-plate.jpg" alt="Kabob plate"></div><figcaption><b>1:1</b> thumb, 8px radius<br>menu rows, 48 to 96px</figcaption></figure>
+  <figure><div class="photo photo-square" style="width:190px"><img src="falafel.jpg" alt="Falafel plate"></div><figcaption><b>1:1</b> square card, 16px<br>dish grids on phone</figcaption></figure>
+  <figure><div class="photo" style="width:240px"><img src="shawarma.jpg" alt="Shawarma wrap"></div><figcaption><b>4:3</b> default card, 16px<br>listing photos, dish cards</figcaption></figure>
+  <figure><div class="photo photo-wide" style="width:270px"><img src="plated.jpg" alt="Plated dish"></div><figcaption><b>3:2</b> wide, 16px<br>feature photos</figcaption></figure>
+  <figure><div class="photo photo-hero" style="width:320px"><img src="salad.jpg" alt="Salad bowl"></div><figcaption><b>16:9</b> hero, 24px<br>banners</figcaption></figure>
+</div>
+
+<h2>In product mock-ups</h2>
+<div class="uses">
+  <div class="panel menu">
+    <div class="hd">Maira Mediterranean Grill <span class="chip-sample">Sample</span></div>
+    <div class="it"><div class="photo photo-thumb"><img src="kabob-plate.jpg" alt=""></div><div><div class="t">Mixed grill kabob plate</div><div class="d">Pickup or delivery</div></div></div>
+    <div class="it"><div class="photo photo-thumb"><img src="shawarma.jpg" alt=""></div><div><div class="t">Chicken shawarma plate</div><div class="d">Pickup or delivery</div></div></div>
+    <div class="it"><div class="photo photo-thumb"><img src="falafel.jpg" alt=""></div><div><div class="t">Falafel plate</div><div class="d">Vegetarian</div></div></div>
+  </div>
+  <div>
+  <div class="panel listing">
+    <div class="photo" style="border-radius:0"><img src="kabob-plate.jpg" alt="Kabob plate"></div>
+    <div class="body"><h3>Maira Mediterranean Grill <span class="chip-sample" style="vertical-align:2px">Sample</span></h3><p>Mediterranean, dine-in, pickup and delivery</p></div>
+  </div>
+  <p class="cap" style="margin-top:10px">Photos on a listing sit flush to the card edge; the card's own radius clips them.</p>
+  </div>
+  <div class="overlaycard">
+    <div class="photo photo-story photo-overlay" style="border-radius:24px"><img src="plated.jpg" alt="Plated dish"><div class="photo-caption"><h3>Kabob night, sorted</h3><p>Text sits in the bottom third, over the navy gradient.</p></div></div>
+    <p class="cap" style="margin-top:10px"><b style="color:var(--ink)">4:5</b> tall crop for phone-first posts and stories, with overlay</p>
+  </div>
+</div>
+
+<h2>Placeholder and tall crop</h2>
+<div class="ph-row">
+  <div class="photo photo-placeholder" style="width:260px"><div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.4-2h5.6l1.4 2h2.3A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.2"/></svg><span>Photo coming</span></div></div>
+  <div class="photo photo-thumb photo-placeholder" style="width:72px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.4-2h5.6l1.4 2h2.3A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.2"/></svg></div>
+  <div><div class="photo photo-story" style="width:180px"><img src="falafel.jpg" alt="Falafel"></div><p class="cap" style="margin-top:8px">4:5, no overlay</p></div>
+  <div class="rules" style="flex:1;margin-top:0;grid-template-columns:1fr 1fr">
+    <div><h3>Do</h3><ul><li>Use object-fit: cover and keep the dish centred.</li><li>Use real restaurant photos when a restaurant supplies them.</li><li>Keep the overlay only where text sits on the photo.</li><li>Label mock-up data "Sample".</li></ul></div>
+    <div><h3>Don't</h3><ul><li>No colour tints, duotones or filters on food.</li><li>No text over the middle of a dish.</li><li>No rounded photos inside rounded cards with a second radius.</li><li>Don't present stock photos as a real Antler customer's food.</li></ul></div>
+  </div>
+</div>
+</div></body></html>

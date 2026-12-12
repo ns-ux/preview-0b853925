@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Social Media Automation for Restaurants | Antler</title>
+<meta name="description" content="Antler AI creates and schedules your restaurant's social media posts across Instagram, Facebook and Google Business. You approve them from your phone.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kit/tokens.css">
+<link rel="stylesheet" href="assets/line.css">
+<link rel="stylesheet" href="assets/agents.css">
+<link rel="icon" href="assets/kit/logo/favicon-32.png" sizes="32x32"><link rel="icon" href="assets/kit/logo/favicon.svg" type="image/svg+xml">
+<style>
+/* Social Media Automation page (prefix ssm-) */
+.ssm-hero::before{background:radial-gradient(38% 46% at 78% 30%,rgba(47,107,255,.18),transparent 70%),radial-gradient(30% 40% at 97% 64%,rgba(47,107,255,.10),transparent 70%),radial-gradient(34% 44% at 56% 72%,rgba(47,107,255,.08),transparent 70%)}
+.ssm-hero h1{font-size:clamp(2.3rem,3.9vw,3.5rem);max-width:15ch}
+.ssm-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;box-shadow:var(--sh1);font-weight:600;font-size:14.5px;color:var(--blue-700)}
+.ssm-eyebrow .ic{width:30px;height:30px;border-radius:10px;background:var(--blue-50);color:var(--blue-700)}
+.ssm-eyebrow .ic svg{width:17px;height:17px}
+.ssm-sample{font-style:normal;flex:none;padding:5px 10px;border-radius:99px;background:#F1F2F5;color:var(--ink2);font-weight:500;font-size:12px;line-height:1}
+
+/* hero mock-up */
+.ssm-stage{position:relative;padding-bottom:112px;min-width:0}
+.ssm-con{background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:32px;box-shadow:var(--sh2),0 0 0 1px rgba(255,255,255,.8) inset;overflow:hidden;animation:rise .9s var(--ease) .2s backwards}
+.ssm-ch{display:flex;align-items:center;gap:9px;padding:16px 20px;font-size:15px;border-bottom:1px solid var(--line)}
+.ssm-ch b{font-weight:600;letter-spacing:-.02em}
+.ssm-ch span{color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.ssm-ch em{font-style:normal;color:var(--ink);font-weight:500}
+.ssm-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:18px 20px 14px}
+.ssm-day{display:grid;gap:7px;justify-items:center;min-width:0}
+.ssm-day small{color:var(--ink3);font-weight:500;font-size:12.5px;line-height:1}
+.ssm-day em{font-style:normal;color:var(--ink2);font-size:11px;line-height:1;height:11px;white-space:nowrap;transition:opacity .4s}
+.ssm-slot{position:relative;width:100%;aspect-ratio:1/1.12;border-radius:14px;background:#F4F5F8;border:1.5px dashed #D9DCE4}
+.ssm-slot.ssm-has{border:0;background:#E9ECF2}
+.ssm-slot img{width:100%;height:100%;object-fit:cover;border-radius:14px;transition:opacity .6s,filter .6s}
+.ssm-slot u{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2.5px #fff;color:#fff;text-decoration:none;transition:scale .5s var(--ease),opacity .3s}
+.ssm-slot u svg{width:13px;height:13px}
+.ssm-slot u.ssm-ok{background:var(--blue-700)}.ssm-slot u.ssm-sch{background:var(--blue)}
+.ssm-slot.ssm-next{display:grid;place-items:center;border-color:rgba(47,107,255,.4);background:var(--sky);color:var(--blue)}
+.ssm-slot.ssm-next svg{width:18px;height:18px;animation:ssm-tw 2.4s ease-in-out infinite}
+.ssm-slot s{position:absolute;inset:0;border-radius:14px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) 0 0/250% 100%;opacity:0;pointer-events:none}
+.ssm-fri .ssm-slot{transition:box-shadow .4s}
+[data-s=draft] .ssm-fri img{opacity:.35;filter:blur(3px)}
+[data-s=draft] .ssm-fri s{opacity:1;animation:ssm-sh 1.3s linear infinite}
+[data-s=draft] .ssm-fri u,[data-s=ready] .ssm-fri u,[data-s=tap] .ssm-fri u{scale:0;opacity:0}
+[data-s=draft] .ssm-fri em,[data-s=ready] .ssm-fri em,[data-s=tap] .ssm-fri em{opacity:0}
+[data-s=ready] .ssm-fri .ssm-slot,[data-s=tap] .ssm-fri .ssm-slot{box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--blue-300)}
+[data-s=ok] .ssm-fri .ssm-slot{box-shadow:0 0 0 2.5px #fff,0 0 0 5px rgba(47,107,255,.55)}
+.ssm-draft{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;margin:0 20px 20px;padding:14px;border-radius:22px;background:#fff;box-shadow:var(--sh1),0 0 0 1px var(--line)}
+.ssm-draft>img{width:132px;height:100%;min-height:132px;object-fit:cover;border-radius:14px}
+.ssm-dx{display:grid;gap:10px;align-content:start;min-width:0}
+.ssm-dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ssm-dh b{font-weight:600;font-size:15px;letter-spacing:-.015em}
+.ssm-status{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--sky);color:var(--blue-d);font-weight:600;font-size:12.5px;line-height:1;white-space:nowrap;transition:background .3s,color .3s}
+.ssm-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+[data-s=draft] .ssm-status::before{animation:ssm-tw 1s ease-in-out infinite}
+[data-s=ready] .ssm-status,[data-s=tap] .ssm-status{background:var(--blue-100);color:var(--blue-700)}
+[data-s=ok] .ssm-status{background:var(--blue-50);color:var(--blue-700)}
+.ssm-cap{position:relative;font-size:14px;line-height:1.45;color:var(--ink)}
+.ssm-ghost{visibility:hidden}
+.ssm-typed{position:absolute;inset:0}
+[data-s=draft] .ssm-typed::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--blue);animation:ssm-tw .8s steps(2) infinite}
+.ssm-nets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ssm-nets span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;background:#F4F5F8;font-size:12px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.ssm-nets svg{width:18px;height:18px;flex:none}
+.ssm-push{position:absolute;left:-28px;bottom:0;width:318px;padding:14px 16px;border-radius:22px;background:#fff;box-shadow:var(--sh2),0 0 0 1px var(--line);font-size:14px;line-height:1.4;transition:opacity .5s,transform .7s var(--ease)}
+[data-s=draft] .ssm-push{opacity:0;transform:translateY(18px) scale(.96)}
+.ssm-ph{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12.5px}
+.ssm-ph img{width:22px;height:22px;padding:4px;border-radius:7px;background:var(--sky);object-fit:contain}
+.ssm-ph b{font-weight:600}.ssm-ph small{margin-left:auto;color:var(--ink3)}
+.ssm-push p{color:var(--ink2)}.ssm-push p b{color:var(--ink);font-weight:600}
+.ssm-pa{display:grid;margin-top:12px}
+.ssm-pa>*{grid-area:1/1;transition:opacity .35s,transform .5s var(--ease)}
+.ssm-btns{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.ssm-btns span{display:grid;place-items:center;height:40px;border-radius:99px;background:#F1F2F5;font-weight:600;font-size:14px;color:var(--ink);transition:transform .2s var(--ease),background .2s}
+.ssm-btns .ssm-ap{background:var(--blue);color:#fff;box-shadow:0 6px 16px -6px rgba(47,107,255,.6)}
+[data-s=tap] .ssm-push .ssm-ap{transform:scale(.93);background:var(--blue-d)}
+.ssm-done{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px 0 6px;border-radius:99px;background:var(--blue-50);color:var(--blue-700);font-weight:600;font-size:13.5px;white-space:nowrap;opacity:0;transform:scale(.96)}
+.ssm-done u{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue-700);color:#fff}
+.ssm-done svg{width:15px;height:15px}
+[data-s=ok] .ssm-push .ssm-btns{opacity:0;transform:scale(.96)}
+[data-s=ok] .ssm-push .ssm-done{opacity:1;transform:none}
+@keyframes ssm-sh{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes ssm-tw{50%{opacity:.25}}
+
+/* related */
+.ssm-rel .tm{transition:transform .5s var(--ease),box-shadow .4s}
+.ssm-rel .tm:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.ssm-rel .ic.ssm-o{background:var(--blue-50);color:var(--blue-700)}.ssm-rel .ic.ssm-p{background:var(--blue-50);color:var(--blue-700)}
+.ssm-rel .ic svg{width:24px;height:24px}
+.ssm-go{color:var(--blue);font-weight:600;font-size:15px;margin-top:4px}
+.ssm-go::after{content:" \2192";display:inline-block;margin-left:4px;transition:transform .3s var(--ease)}
+.tm:hover .ssm-go::after{transform:translateX(4px)}
+
+/* ===== v2: scenes, posts band, included grid, numbers ===== */
+.ssm-sp{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue-700)}
+.ssm-sp svg{width:13px;height:13px}
+.ssm-pi{flex:none;width:26px;height:26px}
+.ssm-mini{position:relative;display:block;flex:none;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.16);overflow:hidden;box-shadow:var(--sh-1)}
+.ssm-mini>.sp{position:absolute;left:0;top:0;width:260px;height:260px;transform:scale(var(--k));transform-origin:0 0}
+.ssm-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;flex:none}
+.ssm-wk span{display:grid;place-items:center;gap:5px;padding:8px 0;border-radius:12px;background:#fff;border:1px solid var(--line);font:600 13px/1 var(--font-text);color:var(--slate)}
+.ssm-wk span i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.ssm-wk span.on{border-color:var(--blue-300);color:var(--ink)}
+.ssm-wk span.on i{background:var(--blue-button)}
+.agx-sc.on .ssm-wk span.on i{animation:agx-pop .4s var(--ease-out) both;animation-delay:calc(var(--d,0)*1s)}
+.ssm-sl{flex:none}
+.ssm-sl{gap:8px}.ssm-sl .agx-row{padding:9px 10px;gap:12px}
+.ssm-sl .chip-status{flex:none}
+.ssm-rev{display:flex;flex-direction:column;gap:10px;flex:none}
+.ssm-rev>p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.ssm-bt{display:grid}
+.ssm-bt>*{grid-area:1/1}
+.ssm-bt>div{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.ssm-bt>div span{display:grid;place-items:center;height:38px;border-radius:99px;background:var(--canvas);font:600 13.5px/1 var(--font-text);color:var(--ink)}
+.ssm-bt>div span:last-child{background:var(--blue-button);color:#fff}
+.ssm-bt>b{display:flex;align-items:center;justify-content:center;gap:8px;height:38px;border-radius:99px;background:var(--blue-100);color:var(--blue-700);font:600 13.5px/1 var(--font-text)}
+.ssm-bt>b svg{width:15px;height:15px}
+.ssm-ds{display:flex;flex-direction:column;gap:6px;flex:none}
+.ssm-ds div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:#fff;border:1px solid var(--line);font:600 14px/1.2 var(--font-text);color:var(--ink)}
+.ssm-ds .chip-status{margin-left:auto;flex:none;font-size:12px;padding:5px 8px}
+/* posts band */
+.ssm-fc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px!important}
+.ssm-fc>span:first-child{display:block;font:600 15px/1.25 var(--font-text);color:var(--ink)}
+.ssm-fc>span:first-child small{display:block;font:500 13px/1.3 var(--font-text);color:var(--slate)}
+.ssm-fc .chip-status{flex:none}
+.spg figure>.sp{transition:box-shadow .3s}
+.spg figure.ssm-live>.sp{box-shadow:0 0 0 4px var(--blue-300),var(--sh-2)}
+.ssm-leg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font:500 15px/1.3 var(--font-text);color:var(--slate)}
+.ssm-leg span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:#fff;box-shadow:var(--sh-1);font-weight:600;color:var(--ink)}
+/* included */
+.agb-w4>.agb-vis,.agb-w5>.agb-vis{flex:1}
+.ssm-fan2{position:relative;min-height:270px}
+.ssm-fan2 .ssm-mini{position:absolute;top:50%;left:50%;box-shadow:var(--sh-3)}
+.ssm-fan2 .ssm-mini:nth-child(1){translate:-112% -58%;rotate:-8deg}
+.ssm-fan2 .ssm-mini:nth-child(2){translate:12% -44%;rotate:7deg}
+.ssm-fan2 .ssm-mini:nth-child(3){translate:-50% -50%;z-index:1}
+.ssm-fo{display:grid;grid-template-columns:auto 36px minmax(0,1fr);align-items:center}
+.ssm-fo>svg{width:36px;height:150px;fill:none;stroke:var(--blue-300);stroke-width:2;stroke-dasharray:4 5}
+.ssm-fo .ssm-ds div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff;padding:10px 12px}
+.ssm-cal .agx-row{padding:9px 0;border-top:1px solid var(--line)}
+.ssm-cal .agx-row:first-child{border:0;padding-top:0}.ssm-cal .agx-row:last-child{padding-bottom:0}
+.ssm-cal .agx-row>div{flex:1;min-width:0}
+.ssm-cal .chip-status{flex:none;font-size:12px;padding:5px 8px}
+.ssm-tr{display:flex;flex-direction:column;gap:8px}
+.ssm-tr .agx-card{display:flex;align-items:center;gap:10px}
+.ssm-tr>i{align-self:center;width:2px;height:14px;border-radius:2px;background:var(--blue-button)}
+.ssm-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff}
+.ssm-ic svg{width:18px;height:18px}
+.ssm-kinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ssm-kinds span{padding:7px 11px;border-radius:99px;background:#fff;font:600 13px/1 var(--font-text);color:var(--blue-700)}
+.ssm-ph2{align-self:center;width:min(100%,230px);padding:10px;border-radius:26px;background:var(--navy);box-shadow:var(--sh-3)}
+.ssm-ph2>div{border-radius:18px;background:#fff;padding:10px;display:flex;flex-direction:column;gap:9px}
+.ssm-ph2 header{display:flex;justify-content:space-between;font:600 13px/1 var(--font-text);color:var(--slate)}
+.ssm-ph2 header b{color:var(--ink)}
+.ssm-ph2 .ssm-mini{align-self:center}
+.ssm-ph2>div>p{margin:0;font-size:13px;line-height:1.4;color:var(--ink)}
+/* numbers */
+.ssm-calc .agn-out b{white-space:nowrap}
+.ssm-calc .agn-out b small{display:inline;font:italic 500 .32em/1 var(--font-display);letter-spacing:0;color:var(--blue-300);text-transform:none;margin:0 0 0 .2em}
+.ssm-t1k b{font-size:clamp(56px,6vw,84px)}
+@media (max-width:1180px){.ssm-push{left:0}}
+@media (max-width:980px){.ssm-hero h1{max-width:none}}
+@media (max-width:900px){.agn-in label{align-items:flex-end}.ssm-fan2{min-height:240px}}
+@media (max-width:560px){
+  .ssm-stage{padding-bottom:0}
+  .ssm-ch{padding:14px 16px}.ssm-ch span{display:none}.ssm-ch .ssm-sample{margin-left:auto}
+  .ssm-week{gap:6px;padding:14px 14px 12px}
+  .ssm-slot,.ssm-slot img,.ssm-slot s{border-radius:10px}
+  .ssm-slot u{width:17px;height:17px;right:-4px;bottom:-4px;box-shadow:0 0 0 2px #fff}.ssm-slot u svg{width:10px;height:10px}
+  .ssm-day em{font-size:0;height:0}
+  .ssm-draft{grid-template-columns:1fr;margin:0 14px 14px;padding:12px}
+  .ssm-draft>img{width:100%;height:150px;min-height:0}
+  .ssm-push{position:relative;left:auto;width:auto;margin:12px 0 0}
+  .ssm-fc{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.ssm-wk span.on i{animation:none!important}}
+</style>
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="line trim">
+
+<div class="nav wrap"><div class="bar">
+  <a class="brand" href="home.html"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a>
+  <nav aria-label="Main">
+    <div class="dd wide"><button type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu mega live"><div class="lgrid"><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></div><a class="lphoto" href="home.html#top"><img src="assets/live/menu-kitchen.jpg" alt="Restaurant kitchen team" loading="lazy"><span><b>Powered by Antler AI</b><small>Run my free AI audit →</small></span></a></div></div>
+    <a href="home.html#results">Results</a><a href="home.html#math">Pricing</a>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Partners <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></div></div>
+    <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Resources <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu"><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></div></div>
+  </nav>
+  <div class="r"><a class="tel" href="tel:+16506293578">(650) 629-3578</a><a class="login" href="login.html">Log in</a><a class="btn dark" href="home.html#top">Free AI audit</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</div>
+<div class="mnav" hidden><details open><summary>Services</summary><a class="mi k-o" href="service-delivery-ordering.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 10h10l3-7H6.200"/><circle cx="9" cy="18.500" r="1.500"/><circle cx="17" cy="18.500" r="1.500"/></svg></span><span><b>Delivery &amp; Ordering</b><small>Streamline your delivery process with our advanced ordering system and real-time tracking.</small></span></a><a class="mi k-p" href="service-high-converting-website.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.500h17"/></svg></span><span><b>High Converting Website</b><small>Build websites that convert visitors into customers with proven, automated campaigns.</small></span></a><a class="mi k-g" href="service-customer-loyalty-engine.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.300-7-9.200A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2.300c0 4.900-7 9.200-7 9.200z"/></svg></span><span><b>Customer Loyalty Engine</b><small>Build loyalty with a rewards program inspired by the big brands.</small></span></a><a class="mi k-o" href="service-business-insights.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span><b>Business Insights</b><small>Get actionable insights with comprehensive analytics and reporting tools.</small></span></a><a class="mi k-p" href="service-instant-menu-control.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span><b>Instant Menu Control</b><small>Update your menu instantly across all platforms with our centralized control system.</small></span></a><a class="mi k-g" href="service-social-media-automation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/></svg></span><span><b>Social Media Automation</b><small>Automate your social media presence with smart scheduling and content management.</small></span></a><a class="mi k-o" href="service-smart-retargeting-campaigns.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z"/></svg></span><span><b>Smart Retargeting Campaigns</b><small>Re-engage your customers with intelligent retargeting campaigns that drive conversions.</small></span></a></details><a class="ml" href="home.html#results">Results</a><a class="ml" href="home.html#math">Pricing</a><details><summary>Partners</summary><a class="mi" href="partners.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="10" r="2.500"/><path d="M3 19c.5-3 2.500-4.500 5-4.500s4.500 1.500 5 4.500M14.500 14.800c2.500-.4 5 .8 5.500 4.200"/></svg></span><span><b>Partner program</b><small>Refer restaurants or sell Antler alongside your services.</small></span></a><a class="mi" href="white-label.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.500 3.300 7.800 8 9 4.700-1.200 8-4.500 8-9V7z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg></span><span><b>White label</b><small>Antler AI under your own brand, for agencies and resellers.</small></span></a></details><details><summary>Resources</summary><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h9a3 3 0 0 1 3 3V19H8a3 3 0 0 1-3-3z"/><path d="M17 8.500h2V19"/></svg></span><span><b>Blog</b><small>Guides for restaurant owners.</small></span></a><a class="mi" href="home.html#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.500h14v9H10l-4 3.500v-3.500H5z"/></svg></span><span><b>FAQ</b><small>Answers to common questions.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.800a2.300 2.300 0 1 1 3.300 2c-.7.400-1.100.9-1.100 1.700M12 16.500h.01"/></svg></span><span><b>Help and support</b><small>Get help with your account.</small></span></a><a class="mi" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="6" width="17" height="12" rx="3"/><path d="m4.500 8 7.500 5 7.500-5"/></svg></span><span><b>Contact us</b><small>(650) 629-3578</small></span></a></details><a class="ml" href="login.html">Log in</a><a class="ml" href="tel:+16506293578">(650) 629-3578</a></div></div>
+
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ssm-ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#0D1326"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="15.6" cy="8.4" r=".9" fill="#fff"/></symbol>
+  <symbol id="ssm-fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2D68F7"/><path d="M13.3 19.5v-6h2l.4-2.5h-2.4V9.4c0-.8.3-1.3 1.4-1.3h1.1V5.9c-.5-.1-1.2-.2-1.9-.2-2 0-3.3 1.200-3.300 3.400V11H8.500v2.500h2.100v6z" fill="#fff"/></symbol>
+  <symbol id="ssm-gb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.4" fill="#fff" stroke="#C9D6F5" stroke-width="1.2"/><path d="M16.400 9.300A5.300 5.300 0 1 0 17.300 12.300H12.300" fill="none" stroke="#0D1326" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ssm-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.300 2.400 6.400 7 7-4.600.6-6.400 2.700-7 7-.6-4.300-2.400-6.400-7-7 4.600-.6 6.400-2.700 7-7z" fill="currentColor"/></symbol>
+  <symbol id="ssm-check" viewBox="0 0 24 24"><path d="m6.500 12.500 3.500 3.500 7.500-8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ssm-clock" viewBox="0 0 24 24"><path d="M12 7.500V12l3 2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="hero wrap ssm-hero" id="top">
+  <div class="hgrid">
+    <div class="hl">
+      <h1>Stay active on social media without spending hours on posts.</h1>
+      <p class="sub">Antler AI creates and schedules posts about your dishes, deals and announcements. You approve them from your phone, and your restaurant stays visible, consistent and engaging.</p>
+      <form class="ask" onsubmit="return false">
+        <svg class="spark" viewBox="0 0 24 24"><use href="#ssm-spark"/></svg>
+        <label class="sr" for="name">Your restaurant’s name</label>
+        <input id="name" type="text" placeholder="Your restaurant’s name" autocomplete="organization">
+        <button class="btn" type="submit">Run my free AI audit</button>
+      </form>
+      <p class="fine"><b>Free AI audit</b> plus <b>a working demo of your new site</b>, before you pay anything.</p>
+    </div>
+
+    <div class="ssm-stage" data-s="draft" role="img" aria-label="Antler AI plans a week of posts, drafts Friday’s post and the owner approves it from a phone">
+      <div class="ssm-con">
+        <div class="ssm-ch"><svg class="spark" viewBox="0 0 24 24"><use href="#ssm-spark"/></svg><b>Antler AI</b><span>this week for <em data-name>Thai Ginger</em></span></div>
+        <div class="ssm-week">
+          <div class="ssm-day"><small>Mon</small><div class="ssm-slot ssm-has"><img src="assets/food/thai-tom-yum.jpg" alt=""><u class="ssm-ok"><svg viewBox="0 0 24 24"><use href="#ssm-check"/></svg></u></div><em>Published</em></div>
+          <div class="ssm-day"><small>Tue</small><div class="ssm-slot"></div><em></em></div>
+          <div class="ssm-day"><small>Wed</small><div class="ssm-slot ssm-has"><img src="assets/food/thai-green-curry.jpg" alt=""><u class="ssm-sch"><svg viewBox="0 0 24 24"><use href="#ssm-clock"/></svg></u></div><em>5:30 PM</em></div>
+          <div class="ssm-day"><small>Thu</small><div class="ssm-slot"></div><em></em></div>
+          <div class="ssm-day ssm-fri"><small>Fri</small><div class="ssm-slot ssm-has"><img src="assets/food/thai-pad-thai.jpg" alt=""><u class="ssm-sch"><svg viewBox="0 0 24 24"><use href="#ssm-clock"/></svg></u><s></s></div><em>5:30 PM</em></div>
+          <div class="ssm-day"><small>Sat</small><div class="ssm-slot ssm-next"><svg viewBox="0 0 24 24"><use href="#ssm-spark"/></svg></div><em>Next up</em></div>
+          <div class="ssm-day"><small>Sun</small><div class="ssm-slot"></div><em></em></div>
+        </div>
+        <div class="ssm-draft">
+          <img src="assets/food/thai-pad-thai.jpg" alt="">
+          <div class="ssm-dx">
+            <div class="ssm-dh"><b>Friday’s post</b><span class="ssm-status" id="ssmStatus">Drafting</span></div>
+            <p class="ssm-cap"><span class="ssm-ghost">Friday night, sorted. Our pad thai is coming off the grill. Order direct from our site for pickup or delivery.</span><span class="ssm-typed" id="ssmCap"></span></p>
+            <div class="ssm-nets"><span><svg viewBox="0 0 24 24"><use href="#ssm-ig"/></svg>Instagram</span><span><svg viewBox="0 0 24 24"><use href="#ssm-fb"/></svg>Facebook</span><span><svg viewBox="0 0 24 24"><use href="#ssm-gb"/></svg>Google Business</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ssm-push">
+        <div class="ssm-ph"><img src="assets/antler-mark-black.png" alt=""><b>Antler AI</b><small>Ready for your OK</small></div>
+        <p><b>Friday’s post is ready.</b> Take a look and approve it when you are happy.</p>
+        <div class="ssm-pa">
+          <div class="ssm-btns"><span>Edit</span><span class="ssm-ap">Approve</span></div>
+          <div class="ssm-done"><u><svg viewBox="0 0 24 24"><use href="#ssm-check"/></svg></u>Approved. Scheduled for Fri, 5:30 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="action">
+  <div class="head"><h2>Watch a week of posts <em>make itself</em></h2><p class="sub">Antler AI does the creating and the scheduling. You keep the final say.</p></div>
+  <div class="agx">
+    <article class="agx-sc"><div class="agx-top"><span class="ssm-sp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>Antler AI</b> · designing your posts</span></div>
+      <div class="agx-st agx-st-ig">
+        <div class="agx-ig">
+          <div class="agx-igh"><span class="agx-av">M</span><div><b data-name>Thai Ginger</b><small>This week’s posts</small></div><span class="agx-dots"><i></i><i></i><i></i></span></div>
+          <div class="agx-art agx-rot"><div class="sp sp1"><img src="assets/food/thai-pad-thai.jpg" alt=""><span class="sp-tag"><span data-name>Thai Ginger</span></span><span class="sp-stk">Every<br><b>Friday</b></span><div class="sp-b"><b><span>green curry</span></b><em>Fridays.</em><small>Every Friday · order direct from our site</small></div></div><div class="sp sp2"><span class="sp-tag"><span data-name>Thai Ginger</span></span><b class="sp-xl">New<i>.</i></b><p>On the menu this week</p><strong>Green curry</strong><img class="sp-round" src="assets/food/thai-green-curry.jpg" alt=""></div><div class="sp sp3"><i class="sp-q">“</i><p>Best <span>green curry</span> in town. We will be back.</p><span class="sp-stars">★★★★★</span><small>Jordan, on Google</small><div class="sp-strip"><img src="assets/food/thai-pad-thai.jpg" alt=""><img src="assets/food/thai-green-curry.jpg" alt=""><img src="assets/food/thai-tom-yum.jpg" alt=""></div><span class="sp-tag"><span data-name>Thai Ginger</span></span></div></div>
+          <div class="agx-iga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.5L6 21Z"/></svg></div>
+        </div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3.7">Designing from your menu</span><span class="chip-status chip-positive agx-a" style="--d:3.9">Posts ready</span><span class="chip-status chip-neutral agx-a" style="--d:4.3">One voice and look</span></div>
+      </div>
+      <div class="agx-cap"><h3>It learns your restaurant and designs the posts</h3><p>It works from your menu items, deals and announcements, so every post is about your food and your offers.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="ssm-sp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.700 2.700 7.400 8 8-5.300.6-7.400 3.300-8 8-.6-4.700-2.700-7.400-8-8 5.300-.6 7.400-3.300 8-8z"/></svg></span><span><b>Antler AI</b> · scheduling the week</span></div>
+      <div class="agx-st">
+        <div class="ssm-wk"><span class="on" style="--d:.5">Mon<i></i></span><span>Tue<i></i></span><span class="on" style="--d:1.3">Wed<i></i></span><span>Thu<i></i></span><span class="on" style="--d:2.1">Fri<i></i></span><span>Sat<i></i></span><span>Sun<i></i></span></div>
+        <div class="agx-list ssm-sl">
+          <div class="agx-row agx-a" style="--d:.6"><span class="ssm-mini " style="--s:64px;--k:0.2462"><div class="sp sp2"><span class="sp-tag"><span data-name>Thai Ginger</span></span><b class="sp-xl">New<i>.</i></b><p>On the menu this week</p><strong>Green curry</strong><img class="sp-round" src="assets/food/thai-green-curry.jpg" alt=""></div></span><div><div class="agx-t">New dish</div><div class="agx-s">Mon · 12:00 PM</div></div><span class="chip-status chip-new" style="margin-left:auto">Scheduled</span></div>
+          <div class="agx-row agx-a" style="--d:1.4"><span class="ssm-mini " style="--s:64px;--k:0.2462"><div class="sp sp5"><span class="sp-tag"><span data-name>Thai Ginger</span></span><b>The top <em>three</em></b><ol><li><img src="assets/food/thai-pad-thai.jpg" alt=""><span>Pad thai</span></li><li><img src="assets/food/thai-green-curry.jpg" alt=""><span>Green curry</span></li><li><img src="assets/food/thai-tom-yum.jpg" alt=""><span>Tom yum soup</span></li></ol></div></span><div><div class="agx-t">Menu picks</div><div class="agx-s">Wed · 5:30 PM</div></div><span class="chip-status chip-new" style="margin-left:auto">Scheduled</span></div>
+          <div class="agx-row agx-a" style="--d:2.2"><span class="ssm-mini " style="--s:64px;--k:0.2462"><div class="sp sp1"><img src="assets/food/thai-pad-thai.jpg" alt=""><span class="sp-tag"><span data-name>Thai Ginger</span></span><span class="sp-stk">Every<br><b>Friday</b></span><div class="sp-b"><b><span>green curry</span></b><em>Fridays.</em><small>Every Friday · order direct from our site</small></div></div></span><div><div class="agx-t">Weekly special</div><div class="agx-s">Fri · 5:30 PM</div></div><span class="chip-status chip-new" style="margin-left:auto">Scheduled</span></div>
+        </div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:3">Placing posts on the calendar</span><span class="chip-status chip-positive agx-a" style="--d:3.2">Week scheduled</span><span class="chip-status chip-neutral agx-a" style="--d:3.6">No manual planning</span></div>
+      </div>
+      <div class="agx-cap"><h3>It drafts and schedules the week</h3><p>Posts are created in your brand voice and look, then placed on a calendar at times chosen for engagement.</p></div></article>
+    <article class="agx-sc"><div class="agx-top"><span class="agx-pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg></span><span><b>You</b> · approving from your phone</span></div>
+      <div class="agx-st">
+        <div class="agx-card ssm-rev"><div class="agx-row"><span class="ssm-mini " style="--s:84px;--k:0.3231"><div class="sp sp6"><img src="assets/food/thai-green-curry.jpg" alt=""><div class="sp-b"><small>Skip the app fees</small><b>Order<br><em>direct.</em></b><span class="sp-pill">Link in bio →</span></div><span class="sp-tag"><span data-name>Thai Ginger</span></span></div></span><div><div class="agx-t">Saturday’s post</div><div class="agx-s">Sat · 11:00 AM · 3 profiles</div><div class="agx-s" style="margin-top:5px;color:var(--ink)">Skip the app fees. Order direct from our site.</div></div></div>
+          <div class="ssm-bt"><div class="agx-out" style="--d:1.6"><span>Edit</span><span>Approve</span></div><b class="agx-a agx-pop" style="--d:1.7"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ssm-check"/></svg>Approved</b></div></div>
+        <div class="ssm-ds">
+          <div><svg class="ssm-pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ssm-ig"/></svg>Instagram<span class="chip-status chip-positive agx-a agx-pop" style="--d:2.3">Posted</span></div>
+          <div><svg class="ssm-pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ssm-fb"/></svg>Facebook<span class="chip-status chip-positive agx-a agx-pop" style="--d:2.7">Posted</span></div>
+          <div><svg class="ssm-pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ssm-gb"/></svg>Google Business<span class="chip-status chip-positive agx-a agx-pop" style="--d:3.1">Posted</span></div>
+        </div>
+        <div class="agx-foot"><span class="chip-status chip-neutral agx-out" style="--d:1.6">Waiting for your OK</span><span class="chip-status chip-positive agx-a" style="--d:3.5">Published everywhere</span><span class="chip-status chip-neutral agx-a" style="--d:3.9">One approval</span></div>
+      </div>
+      <div class="agx-cap"><h3>You approve, and it posts everywhere</h3><p>Review each post, change anything you like and approve it. Antler publishes it across your profiles.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap" id="features">
+  <div class="head"><h2>What’s included: automated posting that works</h2><p class="sub">Stay consistent, save time and grow your following without the daily grind.</p></div>
+  <div class="agb">
+    <article class="agb-c agb-w7 rv"><div class="agb-tx"><small>Auto-created posts</small><h3>Posts written and designed for you</h3><ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Highlights your menu items, deals and announcements</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Built around your own dishes and photos</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>One consistent brand voice and look</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Yours to edit before anything goes out</span></li></ul></div>
+      <div class="agb-vis ssm-fan2"><span class="ssm-mini " style="--s:156px;--k:0.6"><div class="sp sp1"><img src="assets/food/thai-pad-thai.jpg" alt=""><span class="sp-tag"><span data-name>Thai Ginger</span></span><span class="sp-stk">Every<br><b>Friday</b></span><div class="sp-b"><b><span>green curry</span></b><em>Fridays.</em><small>Every Friday · order direct from our site</small></div></div></span><span class="ssm-mini " style="--s:156px;--k:0.6"><div class="sp sp5"><span class="sp-tag"><span data-name>Thai Ginger</span></span><b>The top <em>three</em></b><ol><li><img src="assets/food/thai-pad-thai.jpg" alt=""><span>Pad thai</span></li><li><img src="assets/food/thai-green-curry.jpg" alt=""><span>Green curry</span></li><li><img src="assets/food/thai-tom-yum.jpg" alt=""><span>Tom yum soup</span></li></ol></div></span><span class="ssm-mini " style="--s:184px;--k:0.7077"><div class="sp sp2"><span class="sp-tag"><span data-name>Thai Ginger</span></span><b class="sp-xl">New<i>.</i></b><p>On the menu this week</p><strong>Green curry</strong><img class="sp-round" src="assets/food/thai-green-curry.jpg" alt=""></div></span></div></article>
+    <article class="agb-c agb-w5 agb-dk rv"><div class="agb-tx"><small>Multi-platform publishing</small><h3>One approval, every profile</h3></div>
+      <div class="agb-vis"><div class="ssm-fo"><span class="ssm-mini " style="--s:104px;--k:0.4"><div class="sp sp6"><img src="assets/food/thai-green-curry.jpg" alt=""><div class="sp-b"><small>Skip the app fees</small><b>Order<br><em>direct.</em></b><span class="sp-pill">Link in bio →</span></div><span class="sp-tag"><span data-name>Thai Ginger</span></span></div></span><svg viewBox="0 0 36 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 75C18 75 18 25 36 25M0 75h36M0 75c18 0 18 50 36 50"/></svg>
+        <div class="ssm-ds"><div><svg class="ssm-pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ssm-ig"/></svg>Instagram<span class="chip-status chip-positive">Posted</span></div><div><svg class="ssm-pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ssm-fb"/></svg>Facebook<span class="chip-status chip-positive">Posted</span></div><div><svg class="ssm-pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ssm-gb"/></svg>Google Business<span class="chip-status chip-positive">Posted</span></div></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Publishes to Instagram, Facebook and Google Business</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything managed from one dashboard</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Points followers straight at your own ordering</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>Scheduled posting calendar</small><h3>A full calendar without the planning</h3></div>
+      <div class="agb-vis"><div class="agx-card ssm-cal">
+        <div class="agx-row"><span class="ssm-mini " style="--s:40px;--k:0.1538"><div class="sp sp2"><span class="sp-tag"><span data-name>Thai Ginger</span></span><b class="sp-xl">New<i>.</i></b><p>On the menu this week</p><strong>Green curry</strong><img class="sp-round" src="assets/food/thai-green-curry.jpg" alt=""></div></span><div><div class="agx-t">New dish</div><div class="agx-s">Mon · 12:00 PM</div></div><span class="chip-status chip-positive">Published</span></div>
+        <div class="agx-row"><span class="ssm-mini " style="--s:40px;--k:0.1538"><div class="sp sp5"><span class="sp-tag"><span data-name>Thai Ginger</span></span><b>The top <em>three</em></b><ol><li><img src="assets/food/thai-pad-thai.jpg" alt=""><span>Pad thai</span></li><li><img src="assets/food/thai-green-curry.jpg" alt=""><span>Green curry</span></li><li><img src="assets/food/thai-tom-yum.jpg" alt=""><span>Tom yum soup</span></li></ol></div></span><div><div class="agx-t">Menu picks</div><div class="agx-s">Wed · 5:30 PM</div></div><span class="chip-status chip-neutral">Scheduled</span></div>
+        <div class="agx-row"><span class="ssm-mini " style="--s:40px;--k:0.1538"><div class="sp sp1"><img src="assets/food/thai-pad-thai.jpg" alt=""><span class="sp-tag"><span data-name>Thai Ginger</span></span><span class="sp-stk">Every<br><b>Friday</b></span><div class="sp-b"><b><span>green curry</span></b><em>Fridays.</em><small>Every Friday · order direct from our site</small></div></div></span><div><div class="agx-t">Weekly special</div><div class="agx-s">Fri · 5:30 PM</div></div><span class="chip-status chip-neutral">Scheduled</span></div>
+        <div class="agx-row"><span class="ssm-mini " style="--s:40px;--k:0.1538"><div class="sp sp6"><img src="assets/food/thai-green-curry.jpg" alt=""><div class="sp-b"><small>Skip the app fees</small><b>Order<br><em>direct.</em></b><span class="sp-pill">Link in bio →</span></div><span class="sp-tag"><span data-name>Thai Ginger</span></span></div></span><div><div class="agx-t">Order direct</div><div class="agx-s">Sat · 11:00 AM</div></div><span class="chip-status chip-new">Needs approval</span></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Scheduled and published automatically at the best times</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Keeps your profiles active without daily effort</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A steady rhythm that keeps you visible every week</span></li></ul></article>
+    <article class="agb-c agb-w4 agb-bl rv"><div class="agb-tx"><small>Offers and new items</small><h3>New dishes get promoted automatically</h3></div>
+      <div class="agb-vis"><div class="ssm-tr"><div class="agx-card"><span class="ssm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><div><div class="agx-t">New item on the menu</div><div class="agx-s">Green curry</div></div></div><i></i>
+        <div class="agx-card"><span class="ssm-mini " style="--s:52px;--k:0.2"><div class="sp sp2"><span class="sp-tag"><span data-name>Thai Ginger</span></span><b class="sp-xl">New<i>.</i></b><p>On the menu this week</p><strong>Green curry</strong><img class="sp-round" src="assets/food/thai-green-curry.jpg" alt=""></div></span><div><div class="agx-t">Antler AI drafted a post</div><div class="agx-s">Waiting for your approval</div></div></div>
+        <div class="ssm-kinds"><span>New dishes</span><span>Limited-time offers</span><span>Seasonal specials</span><span>Events</span></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Picks up new dishes, limited-time offers, seasonal specials and events</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Turns each one into a post for your audience</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sends it to your phone for a quick approval</span></li></ul></article>
+    <article class="agb-c agb-w4 rv"><div class="agb-tx"><small>Your approval</small><h3>You keep the final say</h3></div>
+      <div class="agb-vis"><div class="ssm-ph2"><div><header><b>Review post</b><span>1 of 2</span></header><span class="ssm-mini " style="--s:150px;--k:0.5769"><div class="sp sp3"><i class="sp-q">“</i><p>Best <span>green curry</span> in town. We will be back.</p><span class="sp-stars">★★★★★</span><small>Jordan, on Google</small><div class="sp-strip"><img src="assets/food/thai-pad-thai.jpg" alt=""><img src="assets/food/thai-green-curry.jpg" alt=""><img src="assets/food/thai-tom-yum.jpg" alt=""></div><span class="sp-tag"><span data-name>Thai Ginger</span></span></div></span><p>Kind words from a guest, ready to share. Wed, 5:30 PM.</p><div class="ssm-bt"><div><span>Edit</span><span>Approve</span></div></div></div></div></div>
+      <ul class="agb-jobs"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every post is sent to you first</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Change anything you like from your phone</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Approve it and Antler handles the publishing</span></li></ul></article>
+  </div>
+</section>
+
+<section class="wrap" id="faq" style="padding-top:0">
+  <div class="head c"><h2>Questions owners ask</h2></div>
+  <div class="faq">
+    <details open><summary>Do I have to write or design the posts myself?</summary><p>No. Antler AI creates the posts from your menu items, deals and announcements. You can edit any post before it goes out.</p></details>
+    <details><summary>Does anything get posted without my approval?</summary><p>Each post is sent to you first. You review it on your phone, change what you like and approve it, and Antler handles the scheduling and publishing.</p></details>
+    <details><summary>Which platforms does Antler post to?</summary><p>Antler publishes across platforms like Instagram, Facebook and Google Business, all from one dashboard.</p></details>
+    
+    
+    
+  </div>
+</section>
+</main>
+
+<div class="wrap"><div class="cta">
+  <h2>See what your restaurant could keep</h2>
+  <p class="sub">A free AI audit and a working demo of your new site.</p>
+  <form class="ask" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.500"/></svg><label class="sr" for="name2">Your restaurant’s name</label><input id="name2" type="text" placeholder="Your restaurant’s name"><button class="btn" type="submit">Run my free AI audit</button></form>
+</div></div>
+
+<div class="wrap"><form class="news" onsubmit="return false"><div><h3>Stay connected with our newsletter</h3><p>The latest updates and insights, straight to your inbox.</p></div><div class="ask"><label class="sr" for="email">Email</label><input id="email" type="email" placeholder="Enter email" autocomplete="email"><button class="btn" type="submit">Submit</button></div></form></div>
+<footer class="wrap foot">
+  <div><a class="brand" href="home.html" style="color:var(--ink)"><img src="assets/antler-mark-black.png" width="221" height="240" alt="">Antler</a><p style="margin-top:14px;max-width:30ch">The AI that builds your website, runs your marketing and grows direct orders.</p></div>
+  <div><b>Services</b><a href="service-delivery-ordering.html">Delivery &amp; Ordering</a><a href="service-high-converting-website.html">High Converting Website</a><a href="service-customer-loyalty-engine.html">Customer Loyalty Engine</a><a href="service-business-insights.html">Business Insights</a><a href="service-instant-menu-control.html">Instant Menu Control</a><a href="service-social-media-automation.html">Social Media Automation</a><a href="service-smart-retargeting-campaigns.html">Smart Retargeting Campaigns</a></div>
+  <div><b>Company</b><a href="partners.html">Partner program</a><a href="white-label.html">White label</a><a href="login.html">Log in</a><a href="#">Pricing</a><a href="#">Blog</a><a href="#">Help and support</a><a href="#">Refund and cancellation policy</a></div>
+  <div><b>Contact</b><a href="tel:+16506293578">(650) 629-3578</a><a href="mailto:restaurants@tryantler.com">restaurants@tryantler.com</a></div>
+</footer>
+
+
+<script>
+(function(){
+  // hero: draft, review, approve
+  var st=document.querySelector('.ssm-stage');if(!st)return;
+  var cap=document.getElementById('ssmCap'),status=document.getElementById('ssmStatus');
+  var T=st.querySelector('.ssm-ghost').textContent,timers=[];
+  var at=function(ms,f){timers.push(setTimeout(f,ms))};
+  var set=function(s,l){st.dataset.s=s;status.textContent=l};
+  function run(){
+    timers.forEach(clearTimeout);timers=[];cap.textContent='';set('draft','Drafting');
+    var i=0;(function type(){
+      cap.textContent=T.slice(0,i);
+      if(i<T.length){i+=2;at(30,type)}
+      else{at(500,function(){set('ready','Ready for review')});at(2700,function(){set('tap','Ready for review')});at(3050,function(){set('ok','Approved')});at(9000,run)}
+    })();
+  }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){cap.textContent=T;set('ok','Approved')}
+  else at(900,run);
+})();
+</script>
+<script>
+// numbers: posts a week x minutes each = hours saved
+(function(){var p=document.getElementById('ssm-p'),m=document.getElementById('ssm-m');if(!p)return;
+function up(){var yr=p.value*m.value*52/60,mo=yr/12;[p,m].forEach(function(e){e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')});
+document.getElementById('ssm-p-o').textContent=p.value;document.getElementById('ssm-m-o').textContent=m.value+' min';
+document.getElementById('ssm-h').textContent=mo<10?(Math.round(mo*10)/10).toString():Math.round(mo).toString();
+document.getElementById('ssm-y').textContent=Math.round(yr).toLocaleString('en-US')}
+[p,m].forEach(function(e){e.addEventListener('input',up)});up()})();
+// posts band: scheduled posts go out one by one while the band is on screen
+(function(){var g=document.getElementById('ssm-band');if(!g||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+var f=[].slice.call(g.querySelectorAll('figure')).slice(0,5),i=0,t=0,on=false;
+function set(el,k){var c=el.querySelector('.chip-status');c.className='chip-status '+(k===2?'chip-positive':k===1?'chip-new':'chip-neutral');c.textContent=k===2?'Posted':k===1?'Posting':'Scheduled';el.classList.toggle('ssm-live',k===1)}
+function step(){if(!on)return;
+if(i>=f.length){i=0;f.forEach(function(e){set(e,0)});t=setTimeout(step,1400);return}
+var el=f[i];set(el,1);t=setTimeout(function(){set(el,2);i++;t=setTimeout(step,i>=f.length?4200:700)},900)}
+new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!on){on=true;i=f.length;t=setTimeout(step,1200)}else if(!v&&on){on=false;clearTimeout(t)}},{threshold:.25}).observe(g)})();
+// scenes: play while on screen, replay on a loop
+(function(){var sc=document.querySelectorAll('.agx-sc');if(!sc.length)return;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(rm||!('IntersectionObserver' in window)){sc.forEach(function(s){s.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;
+if(e.isIntersecting){if(!s._t){s.classList.add('on');s._t=setInterval(function(){s.classList.remove('on');void s.offsetWidth;s.classList.add('on')},9000)}}
+else{clearInterval(s._t);s._t=0;s.classList.remove('on')}})},{threshold:.35});
+sc.forEach(function(s){io.observe(s)})})();
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/line.js"></script>
+</body>
+</html>
