@@ -101,3 +101,8 @@ var mn=document.querySelector('.mnav .mg .mpi');if(mn&&!mn.querySelector('.agm-a
 (function(){var L='Your restaurant’s name',S='Restaurant name',c=document.createElement('canvas').getContext('2d');
 function fit(){document.querySelectorAll('input[placeholder]').forEach(function(i){var p=i.getAttribute('placeholder');if(p!==L&&p!==S)return;if(!i.clientWidth)return;var s=getComputedStyle(i);c.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;i.setAttribute('placeholder',c.measureText(L).width+6>i.clientWidth?S:L)})}
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+
+/* round 14: Stag Cloche icons only animate while they are on screen */
+(function(){var m=document.querySelectorAll('.sc-m');if(!m.length||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('sc-off',!e.isIntersecting)})},{rootMargin:'80px'});
+m.forEach(function(e){o.observe(e)})})();

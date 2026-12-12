@@ -803,20 +803,32 @@ body .nav .menu a:focus-visible,body .nav .menu button:focus-visible{box-shadow:
   #platform .bento>.b1 .hm-lg{gap:4px}
   #platform .bento>.b1 .hm-aih .hm-lg img{width:26px;height:26px;padding:5px}
 }
-/* ---- round 13, 13 Dec: Stag Cloche beside every Antler AI label. Working-icon motion copied from assets/brand/stag-cloche/ai/antler-working.css (its typing-dot part is left out: its aw-dot keyframes share a name with the agent cards). ---- */
-.sc-i{flex:none;overflow:visible}
-.aw-d{animation:aw-lift 1.8s infinite both}
-.aw-t{stroke-dasharray:1 2;animation:aw-tine 1.8s infinite both}
-@keyframes aw-lift{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}28%{transform:translateY(-6px)}47%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.22,1,.36,1)}78%,100%{transform:translateY(0)}}
-@keyframes aw-tine{0%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.65,0,.35,1)}28%,47%{stroke-dashoffset:.55;animation-timing-function:cubic-bezier(.22,1,.36,1)}78%,100%{stroke-dashoffset:0}}
+/* ---- rounds 13-14, 13 Dec: animated Stag Cloche beside every Antler AI label. Moves 04, 05 and 09 from assets/brand/stag-cloche/motion/, inlined; their styles live here once (class and keyframe names all start m4-, m5-, m9-). ---- */
 .sc-av{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--blue-300)}
-.sc-i.sc-in{width:15px;height:15px}
-.sbi-aic .sc-in,.srv-ai .sc-in,.shw-av .sc-in,.smc-avt.ai .sc-in,.sc-av .sc-in{color:var(--blue-300)}
-.sc-i.sc-ink{width:22px;height:22px;color:var(--ink)}
-.sc-i.sc-ink.sc-24{width:24px;height:24px}
-.pp-stack .add .sc-ink{margin-top:1px}
 .ssm-ph img.sc-b{width:22px;height:22px;padding:0;border-radius:50%;background:none}
-.sc-dual .aw-d,.sc-dual .aw-t{animation:none}
-.srv-rvw[data-s="2"] .sc-dual .aw-d,.srv-rvw[data-s="3"] .sc-dual .aw-d{animation:aw-lift 1.8s infinite both}
-.srv-rvw[data-s="2"] .sc-dual .aw-t,.srv-rvw[data-s="3"] .sc-dual .aw-t{animation:aw-tine 1.8s infinite both}
-@media(prefers-reduced-motion:reduce){.aw-d,.aw-t,.srv-rvw .sc-dual .aw-d,.srv-rvw .sc-dual .aw-t{animation:none!important}}
+i.sc-m{--s:18px;--z:1;--yc:48;--antler-fg:var(--blue);--antler-glow:var(--blue-300);flex:none!important;display:inline-block!important;position:relative!important;width:var(--s)!important;height:var(--s)!important;min-width:0!important;margin-left:0!important;margin-right:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;opacity:1!important;transform:none!important;font-size:calc(var(--s)*var(--z))!important;font-style:normal;line-height:0!important;vertical-align:middle}
+.sc-m.sc-s13{--s:13px}.sc-m.sc-s15{--s:15px}.sc-m.sc-s22{--s:22px}.sc-m.sc-s24{--s:24px}
+.sc-m.sc-z{--z:1.087;--yc:52}
+.sc-m.sc-c{--antler-fg:var(--blue-300)}
+.sc-m.sc-note{margin-top:2px}.sc-m.sc-top{margin-top:1px}
+.sc-m>svg{position:absolute;display:block;overflow:visible;pointer-events:none;max-width:none;color:inherit}
+.sc-m>svg.m5{width:1.12em!important;height:1.12em!important;left:calc(50% - .56em);top:calc(50% + (-6 - var(--yc))*.01em)}
+.sc-m>svg.m9{width:1.26em!important;height:1.26em!important;left:calc(50% - .63em);top:calc(50% + (-18 - var(--yc))*.01em)}
+.sc-m>svg.m4{width:1.28em!important;height:1.28em!important;left:calc(50% - .64em);top:calc(50% + (-10 - var(--yc))*.01em)}
+.m4-pl,.m4-do{fill:var(--antler-fg,#2F6BFF)}.m4-do{stroke:var(--antler-fg,#2F6BFF);stroke-width:4;stroke-linejoin:round}.m4-an path{fill:none;stroke:var(--antler-fg,#2F6BFF);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}.m4-s0{stop-color:var(--antler-glow,#7EA2FF);stop-opacity:.8}.m4-s1{stop-color:var(--antler-glow,#7EA2FF);stop-opacity:.3}.m4-s2{stop-color:var(--antler-glow,#7EA2FF);stop-opacity:0}.m4-glow{transform-box:view-box;transform-origin:50px 55px;opacity:.55;animation:m4-g 3.2s ease-in-out infinite}.m4-b{transform-box:view-box;transform-origin:50px 55.7px;animation:m4-b 3.2s ease-in-out infinite}@keyframes m4-g{0%{transform:scale(.84);opacity:0.4}50%{transform:scale(1.08);opacity:1}100%{transform:scale(.84);opacity:0.4}}@keyframes m4-b{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+.m5-pl,.m5-do{fill:var(--antler-fg,#2F6BFF)}.m5-do{stroke:var(--antler-fg,#2F6BFF);stroke-width:4;stroke-linejoin:round}.m5-an path{fill:none;stroke:var(--antler-fg,#2F6BFF);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}.m5-dm{animation:m5-l 1.8s infinite}.m5-an path{stroke-dasharray:1 3}.m5-bL{animation:m5-f 1.8s 0s infinite}.m5-tL{animation:m5-f 1.8s 0.13s infinite}.m5-tR{animation:m5-f 1.8s 0.26s infinite}.m5-bR{animation:m5-f 1.8s 0.39s infinite}@keyframes m5-l{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}26%{transform:translateY(-7px)}62%{transform:translateY(-7px);animation-timing-function:cubic-bezier(.22,1,.36,1)}90%{transform:translateY(0)}100%{transform:translateY(0)}}@keyframes m5-f{0%{stroke-dashoffset:0;opacity:1}10%{stroke-dashoffset:0;opacity:1;animation-timing-function:cubic-bezier(.5,0,.75,0)}22%{stroke-dashoffset:0.42;opacity:0.35;animation-timing-function:cubic-bezier(.22,1,.36,1)}36%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.m9-pl,.m9-do{fill:var(--antler-fg,#2F6BFF)}.m9-do{stroke:var(--antler-fg,#2F6BFF);stroke-width:4;stroke-linejoin:round}.m9-an path{fill:none;stroke:var(--antler-fg,#2F6BFF);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}.m9-tk{fill:none;stroke:var(--antler-fg,#2F6BFF);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 3;stroke-dashoffset:1;opacity:0;animation:m9-t 3.2s infinite}.m9-dm{animation:m9-d 3.2s infinite}@keyframes m9-d{0%{transform:translateY(0);opacity:1}10%{transform:translateY(0);opacity:1;animation-timing-function:cubic-bezier(.3,0,.2,1)}34%{transform:translateY(-24px);opacity:0}76%{transform:translateY(-24px);opacity:0;animation-timing-function:cubic-bezier(.22,1,.36,1)}94%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:1}}@keyframes m9-t{0%{stroke-dashoffset:1;opacity:0}24%{stroke-dashoffset:1;opacity:0;animation-timing-function:cubic-bezier(.22,1,.36,1)}24.6%{stroke-dashoffset:0.99;opacity:1}44%{stroke-dashoffset:0;opacity:1}66%{stroke-dashoffset:0;opacity:1;animation-timing-function:cubic-bezier(.5,0,.75,0)}80%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+/* states: thinking by default, the success check once the demo is done */
+.sc-st>.sc-done{display:none}
+.srv-rvw .sc-st-srv>.sc-think,.faa-done .sc-st-faa>.sc-think,body:has(#sgbp-list.sgbp-f4) .sc-st-gbp>.sc-think{display:none}
+.srv-rvw .sc-st-srv>.sc-done,.faa-done .sc-st-faa>.sc-done,body:has(#sgbp-list.sgbp-f4) .sc-st-gbp>.sc-done{display:block}
+.srv-rvw[data-s="2"] .sc-st-srv>.sc-think,.srv-rvw[data-s="3"] .sc-st-srv>.sc-think{display:block}
+.srv-rvw[data-s="2"] .sc-st-srv>.sc-done,.srv-rvw[data-s="3"] .sc-st-srv>.sc-done{display:none}
+.sc-st-shw>.sc-done{display:block;visibility:hidden}
+.shw-play .sc-st-shw>.sc-think{animation:sc-hide .01s 3.5s forwards}
+.shw-play .sc-st-shw>.sc-done{animation:sc-show .01s 3.5s forwards}
+.shw-play .sc-st-shw .m9-dm,.shw-play .sc-st-shw .m9-tk{animation-delay:3.5s}
+@keyframes sc-hide{to{visibility:hidden}}@keyframes sc-show{to{visibility:visible}}
+.sc-m.sc-off *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.sc-m,.sc-m *{animation:none!important;transition:none!important}}
+.srt-sp .sc-m.sc-c,.ssm-sp .sc-m.sc-c{--antler-fg:var(--blue)}
