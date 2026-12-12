@@ -37,6 +37,29 @@ ins.forEach(i=>i.addEventListener('input',()=>{ins.forEach(o=>{if(o!==i)o.value=
 
 
 const navEl=document.querySelector('.nav');const stick=()=>navEl.classList.toggle('stuck',scrollY>8);addEventListener('scroll',stick,{passive:true});stick();
+// round 10: the bar turns to its on-dark style while a dark section sits under it.
+// Dark sections carry data-nav="dark": written in the page, or set here for any wide block with a dark fill (data-nav="light" opts a block out).
+(function(){if(!('IntersectionObserver' in window))return;
+const lin=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},L=c=>.2126*lin(c[0])+.7152*lin(c[1])+.0722*lin(c[2]);
+const dark=e=>{const s=getComputedStyle(e),c=(s.backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+  if(c.length>=3&&(c.length<4||c[3]>.9))return L(c)<.2;
+  const g=s.backgroundImage;if(g.indexOf('gradient')<0)return false;
+  const cs=(g.match(/rgba?\([^)]+\)/g)||[]).map(x=>x.match(/[\d.]+/g).map(Number)).filter(c=>c.length<4||c[3]>.9);
+  return cs.length>0&&cs.reduce((a,c)=>a+L(c),0)/cs.length<.2};
+const hit=new Set();let io2=null,lw=0;
+const live=e=>!(e.classList.contains('aw-card')&&!e.classList.contains('on'));
+const upd=()=>{let d=false;hit.forEach(e=>{if(live(e))d=true});navEl.classList.toggle('on-dark',d)};
+function tag(){document.querySelectorAll('[data-nav-auto]').forEach(e=>{e.removeAttribute('data-nav');e.removeAttribute('data-nav-auto')});
+  const w=innerWidth*.8;document.body.querySelectorAll('*').forEach(e=>{if(!(e.offsetWidth>=w)||e.offsetHeight<100||e.hasAttribute('data-nav')||navEl.contains(e))return;
+    if(dark(e)){e.setAttribute('data-nav','dark');e.setAttribute('data-nav-auto','')}})}
+function watch(){if(io2)io2.disconnect();hit.clear();const m=Math.round(navEl.offsetHeight/2);
+  io2=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?hit.add(x.target):hit.delete(x.target));upd()},{rootMargin:'-'+m+'px 0px -'+Math.max(0,innerHeight-m-1)+'px 0px'});
+  document.querySelectorAll('[data-nav=dark]').forEach(e=>io2.observe(e));upd()}
+function setup(){if(innerWidth!==lw){lw=innerWidth;tag()}watch()}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(setup,150)});
+if(document.readyState==='complete')setup();else{setup();addEventListener('load',()=>{lw=0;setup()})}
+if('MutationObserver' in window){const mo=new MutationObserver(upd);document.querySelectorAll('.aw-card').forEach(c=>mo.observe(c,{attributes:true,attributeFilter:['class']}))}
+})();
 // dropdowns: open on hover, click, Enter; close on Escape, on leaving and on a click elsewhere
 const dds=[...document.querySelectorAll('.dd')];
 dds.forEach(d=>{const b=d.querySelector('button');let t,hov=false;

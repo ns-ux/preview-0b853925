@@ -733,3 +733,30 @@ body .nav .menu.mega.grp .mi{padding:9px 10px;gap:12px}
 body .nav .menu.mega.grp .mi b{font-size:14px}
 body .nav .menu.agmenu{width:340px}
 body .nav .menu .agm-all b{white-space:nowrap}
+
+/* ---- round 10, 13 Dec: the bar is clear at the top of the page, blurred canvas once scrolled, navy glass over dark sections; bigger logo ---- */
+body .nav.wrap{background:transparent;border-bottom:1px solid transparent;transition:background-color .3s cubic-bezier(.38,.005,.215,1),border-color .3s cubic-bezier(.38,.005,.215,1),-webkit-backdrop-filter .3s cubic-bezier(.38,.005,.215,1),backdrop-filter .3s cubic-bezier(.38,.005,.215,1)}
+body .nav.wrap.stuck{background:rgba(246,244,240,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom-color:var(--line)}
+body .nav.wrap.stuck.on-dark{background:rgba(10,18,48,.62);border-bottom-color:rgba(255,255,255,.12)}
+body .nav.wrap.open,body .nav.wrap.stuck.open{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--line)}
+body .nav .bar{height:calc(var(--nav-h) - 1px)}
+body .nav .brand{position:relative}
+body .nav .brand .ln-logo,body .nav .brand img{height:38px;transition:opacity .3s cubic-bezier(.38,.005,.215,1)}
+body .nav .brand .ln-logo-w{position:absolute;left:0;top:0;opacity:0}
+body .nav nav>a,body .nav .dd>button,body .nav .login{transition:background-color .15s,color .3s cubic-bezier(.38,.005,.215,1)}
+body .nav .r .btn{transition:background-color .3s cubic-bezier(.38,.005,.215,1),color .3s cubic-bezier(.38,.005,.215,1),box-shadow .2s}
+body .nav.on-dark:not(.open) .brand .ln-logo{opacity:0}
+body .nav.on-dark:not(.open) .brand .ln-logo-w{opacity:1}
+body .nav.on-dark:not(.open) nav>a,body .nav.on-dark:not(.open) .dd>button,body .nav.on-dark:not(.open) .login,body .nav.on-dark:not(.open) .login:hover{color:#fff}
+body .nav.on-dark:not(.open) nav>a:hover,body .nav.on-dark:not(.open) .dd>button:hover,body .nav.on-dark:not(.open) .dd.open>button{background:rgba(255,255,255,.14);color:#fff}
+body .nav.on-dark:not(.open) .r .btn{background:#fff;color:var(--ink)}
+body .nav.on-dark:not(.open) .r .btn:hover{background:var(--canvas);box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+body .nav.on-dark:not(.open) .burger i{background:#fff}
+body .nav.on-dark:not(.open) a:focus-visible,body .nav.on-dark:not(.open) button:focus-visible{box-shadow:0 0 0 2px rgba(10,18,48,.9),0 0 0 4px #fff}
+body .nav .menu a:focus-visible,body .nav .menu button:focus-visible{box-shadow:var(--focus)!important}
+@media(max-width:1023px){
+  body .nav .brand .ln-logo,body .nav .brand img{height:34px}
+  body .nav .burger i{transition:transform .25s var(--ease),top .25s var(--ease),background-color .3s}
+  body .nav .mnav{top:calc(100% + 1px)}
+}
+@media(prefers-reduced-motion:reduce){body .nav .brand img,body .nav nav>a,body .nav .dd>button,body .nav .login,body .nav .r .btn{transition:none!important}}
